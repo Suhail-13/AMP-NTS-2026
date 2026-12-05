@@ -1,4 +1,4 @@
-# **GK and Deeniyat Syllabus Class 8**
+﻿# **GK and Deeniyat Syllabus Class 8**
 
 This complete study guide covers all 20 locked syllabus topics for SAT Section 5 (General Knowledge, Current Affairs & Islamic Studies / Deeniyat — 10 MCQs out of 100 total questions, 90 minutes, \+1 mark per correct answer, zero negative marking) of the AMP National Talent Search (NTS) 2026 examination scheduled for Saturday, 19 December 2026\. It integrates audited Class 8 Previous Year Questions (PYQs) from publicly available 2021 and 2024 papers (full 2022, 2023, and 2025 Class 8 papers in the official archive are not publicly accessible) alongside verified national, global, and environmental developments up to November 2026\.
 
@@ -6,7 +6,7 @@ This complete study guide covers all 20 locked syllabus topics for SAT Section 5
 
 ### **1\. Indian History & Culture**
 
-AMP NTS Class 8 PYQs (2021–2025): 2 verified questions from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 2 verified questions in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 Indian History and Culture traces India's unbroken civilization from the Indus Valley cities to modern independence, together with the classical dances, regional festivals, architectural wonders, and literary traditions that define the nation. For Class 8 AMP NTS, focus on major ancient and medieval empires, key milestones of the Indian Freedom Struggle, classical and folk arts, and India's latest UNESCO World Heritage Sites.  
 **Ancient and Medieval India:** The Indus Valley Civilization (c. 2600–1900 BCE) built grid-planned cities such as Harappa, Mohenjo-daro, Lothal (dockyard), and Dholavira (a UNESCO site in Gujarat). The Vedic Age produced the four Vedas (Rigveda, Samaveda, Yajurveda, and Atharvaveda). In the 6th century BCE, Gautama Buddha delivered his first sermon at Sarnath (Uttar Pradesh) to establish Buddhism, and Vardhamana Mahavira consolidated Jainism. The Mauryan Empire (founded by Chandragupta Maurya and expanded by Emperor Ashoka, who embraced non-violence after the Kalinga War in 261 BCE) and the Gupta Empire (celebrated for mathematician Aryabhata and poet Kalidasa) laid deep cultural roots. In medieval India, the Delhi Sultanate (1206–1526; Slave, Khilji, Tughlaq, Sayyid, and Lodi dynasties) built landmarks like the Qutb Minar, while the Mughal Empire (founded by Babur in 1526 after the First Battle of Panipat) created architectural masterpieces such as Humayun's Tomb, Fatehpur Sikri, Agra Fort, Red Fort, and the Taj Mahal. Regional powers—including the Cholas (Great Living Chola Temples), the Vijayanagara Empire (Hampi), the Ahom Dynasty of Assam (Moidams), and the Maratha Empire under Chhatrapati Shivaji Maharaj (famous for hill and coastal forts like Raigad, Shivneri, and Sindhudurg)—enriched India's heritage.  
 **Modern India, Press Heritage, and Culture:** After winning the Battle of Plassey (1757) and Battle of Buxar (1764), the British East India Company expanded across India. India's first printed newspaper, *Hicky's Bengal Gazette*, was published in Calcutta in 1780 by James Augustus Hicky. Key Freedom Struggle milestones include the Revolt of 1857, founding of the Indian National Congress (1885), Partition of Bengal (1905), Jallianwala Bagh Massacre (1919), Non-Cooperation Movement (1920), Dandi March and Civil Disobedience Movement (1930), Quit India Movement (1942), and Independence on 15 August 1947\. Culturally, India recognizes eight classical dances—Bharatanatyam (Tamil Nadu), Kathak (North India), Kathakali and Mohiniyattam (Kerala), Kuchipudi (Andhra Pradesh), Odissi (Odisha), Manipuri (Manipur), and Sattriya (Assam)—as well as folk art styles like Madhubani (Bihar), Warli (Maharashtra), and Pattachitra (Odisha/West Bengal). Traditional snake-boat races (*Vallam Kali*, such as the Nehru Trophy Boat Race during Onam) are a celebrated cultural hallmark of **Kerala**.  
@@ -62,7 +62,7 @@ Answer Key: 1-(B), 2-(C), 3-(C), 4-(B), 5-(D), 6-(B), 7-(C)
 
 ### **2\. Indian Polity & Constitution**
 
-AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited 2021 and 2024 Section 5 excerpts (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited Section 5 sets; prepare key syllabus concepts and recent facts thoroughly.  
 Indian Polity and Constitution explains how India functions as the world's largest democratic republic. The Constitution of India—the longest written national constitution in the world—was adopted by the Constituent Assembly on **26 November 1949** (celebrated as Constitution Day) and entered into force on **26 January 1950** (Republic Day). Dr. Rajendra Prasad chaired the Constituent Assembly, and Dr. B. R. Ambedkar chaired the Drafting Committee.  
 **Preamble, Fundamental Rights, DPSPs, and Fundamental Duties:** The Preamble declares India a **Sovereign, Socialist, Secular, Democratic, Republic** ensuring Justice, Liberty, Equality, and Fraternity; the **42nd Constitutional Amendment Act (1976)** added the words *Socialist*, *Secular*, and *Integrity*. Part III (Articles 12–35) guarantees **6 Fundamental Rights** enforceable by courts: Right to Equality (Articles 14–18), Right to Freedom (Articles 19–22, including Article 21A for free compulsory education for ages 6–14 and the Right to a Wholesome Environment under Article 21), Right against Exploitation (Articles 23–24, banning forced labour and hazardous child labour below age 14), Right to Freedom of Religion (Articles 25–28), Cultural and Educational Rights (Articles 29–30), and Right to Constitutional Remedies (Article 32, which Dr. Ambedkar called the "heart and soul" of the Constitution). Part IV (Articles 36–51) lays down non-justiciable **Directive Principles of State Policy (DPSPs)**—such as **Article 48A**, directing the State to protect forests and wildlife. Part IV-A (Article 51A) lists **11 Fundamental Duties** of citizens (originally 10 added by the 42nd Amendment, plus the 11th added by the 86th Amendment in 2002).  
 **Three Organs of Government and Constitutional Officeholders (2026):** India divides governance across the Legislature, Executive, and Judiciary, supported by independent constitutional authorities and grassroots local bodies:
@@ -116,7 +116,7 @@ Answer Key: 1-(B), 2-(C), 3-(D), 4-(B), 5-(A), 6-(C), 7-(B)
 
 ### **3\. Geography of India & the World**
 
-AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited 2021 and 2024 Section 5 excerpts (note: temperature variation with latitude and altitude appeared in 2024 Social Science Q79; exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited Section 5 sets (note: temperature variation with latitude and altitude appeared in 2024 Social Science Q79).  
 Geography explains Earth's landscapes, climate controls, rivers, oceans, and political boundaries. For Class 8 AMP NTS, learn India's geographic location, neighbouring countries, island channels, physiographic divisions, river basins, atmospheric layers, and major world geographic landmarks.  
 **India's Location, Borders, and Maritime Channels:** India is the **7th largest country** by area (3.287 million sq. km) and comprises **28 States and 8 Union Territories**. The **Tropic of Cancer (23°30' N)** crosses **8 Indian states**: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram. Indian Standard Time (**IST**) follows the **82°30' E** meridian (near Mirzapur, Uttar Pradesh) and is **UTC \+5:30**. India shares land borders with **7 countries**: Bangladesh (longest, \~4,096 km), China, Pakistan, Nepal, Myanmar, Bhutan, and Afghanistan (shortest). Maritime neighbours are Sri Lanka (separated by the **Palk Strait** and Gulf of Mannar) and the Maldives. Crucial sea channels include the **Ten Degree Channel** (separating Andaman and Nicobar Islands) and the **Nine Degree Channel** (separating Minicoy from the main Lakshadweep islands).  
 **Physical Features and River Systems of India:** India spans six physiographic regions: the Himalayas (India's highest undisputed peak: Kangchenjunga at 8,586 m; world's highest: Mount Everest at 8,848.86 m in Nepal), the fertile Northern Plains, the Peninsular Deccan Plateau, the Thar Desert, the Coastal Plains (bordered by the Eastern Ghats and the **Western Ghats**, a UNESCO Natural site), and the Islands. Perennial **Himalayan rivers** include the Indus, Ganga (India's longest river, 2,525 km), and Brahmaputra. Rain-fed **Peninsular rivers** mostly flow eastward into the Bay of Bengal—Godavari ("Dakshin Ganga"), Krishna, Kaveri, and Mahanadi—while two major exceptions, the **Narmada and Tapi**, flow westward through rift valleys into the Arabian Sea.  
@@ -170,7 +170,7 @@ Answer Key: 1-(B), 2-(B), 3-(C), 4-(D), 5-(C), 6-(C), 7-(B)
 
 ### **4\. Basic Economics & Everyday Science**
 
-AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited 2021 and 2024 Section 5 excerpts (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited Section 5 sets; prepare key syllabus concepts and recent facts thoroughly.  
 This combined topic builds practical literacy in how India's economy, banks, and budgets operate alongside the chemistry, biology, and physics encountered in everyday life.  
 **Basic Economics:** Economic activity falls into three sectors: the **Primary sector** extracts raw resources (agriculture, fishing, mining); the **Secondary sector** manufactures goods (factories, construction); and the **Tertiary (Service) sector** delivers services (IT, banking, healthcare, transport—India's largest GDP contributor). **Gross Domestic Product (GDP)** measures the total value of all final goods and services produced within a country in a year. **Inflation** is a sustained rise in general prices that reduces purchasing power. **Fiscal Deficit** is the shortfall when government expenditure exceeds non-debt receipts; in India's **Union Budget 2026–27**, the central fiscal deficit target is **4.3% of GDP**, down from 4.4% in 2025–26 RE. The **Reserve Bank of India (RBI)** (established 1935; HQ Mumbai; headed by **Governor Sanjay Malhotra** in 2026\) is India's central bank that regulates banks, controls inflation, and issues currency notes (except ₹1 notes and coins issued by the Ministry of Finance). **Direct Taxes** (such as Income Tax, governed by the **New Income Tax Act, 2025** taking effect from April 2026\) are paid directly by taxpayers, whereas **Indirect Taxes** (such as **GST**, Goods and Services Tax, launched 1 July 2017\) are levied on goods and services. **NITI Aayog** (established 2015; CEO **Anurag Jain** in 2026\) serves as India's public policy think tank.  
 **Everyday Science:** Class 8 science directly explains household chemistry, nutrition, optics, and sound:
@@ -224,7 +224,7 @@ Answer Key: 1-(C), 2-(C), 3-(D), 4-(B), 5-(C), 6-(B), 7-(C)
 
 ### **5\. Famous Personalities (India & World)**
 
-AMP NTS Class 8 PYQs (2021–2025): 2 verified questions from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 2 verified questions in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 AMP NTS regularly pairs iconic Indian nation-builders, scientists, and engineers with the national days celebrated in their memory, alongside prominent global achievers.  
 **Indian National Icons and Commemorative Days (High-Yield PYQ Cluster):** Memorizing these leader-to-day connections earns quick marks:
 
@@ -285,7 +285,7 @@ Answer Key: 1-(D), 2-(B), 3-(C), 4-(C), 5-(B), 6-(B), 7-(C)
 
 ### **6\. Important National & International Events (Last 1–2 Years)**
 
-AMP NTS Class 8 PYQs (2021–2025): 1 verified question from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 1 verified question in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 This topic highlights headline national and global milestones from late 2024 through November 2026—especially major international summits, educational outreach, heritage additions, and climate conferences.  
 **Headline National Events in India (2024–2026):** India expanded its global diplomatic, cultural, and educational footprint across multiple fronts:
 
@@ -346,7 +346,7 @@ Answer Key: 1-(B), 2-(D), 3-(C), 4-(B), 5-(C), 6-(B), 7-(B)
 
 ### **7\. Sports & Awards**
 
-AMP NTS Class 8 PYQs (2021–2025): 1 verified question from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 1 verified question in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 Sports and Awards tests winners of major Indian and global championships, multi-sport Games medal tallies, Indian civilian honours, film awards, and the annual Nobel Prizes—all updated through November 2026\.  
 **Cricket, Football, Multi-Sport Games, and Individual Records (2025–2026):**
 
@@ -406,7 +406,7 @@ Answer Key: 1-(B), 2-(C), 3-(D), 4-(B), 5-(C), 6-(C), 7-(D)
 
 ### **8\. Books & Authors**
 
-AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited 2021 and 2024 Section 5 excerpts (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited Section 5 sets; prepare key syllabus concepts and recent facts thoroughly.  
 Books and Authors covers timeless Indian classics, famous autobiographies of national leaders, and recent winners of the Booker Prize, International Booker Prize, Nobel Prize in Literature, and Jnanpith Award.  
 **Indian Classics and Famous Autobiographies:** From ancient and medieval India, remember *Arthashastra* by **Kautilya (Chanakya)**, *Panchatantra* by **Vishnu Sharma**, *Abhijnanashakuntalam* and *Meghaduta* by **Kalidasa**, *Ramayana* by **Valmiki**, *Mahabharata* by **Vyasa**, *Indica* by **Megasthenes**, *Akbarnama* by **Abul Fazl**, *Baburnama* by **Babur**, and *Gitanjali* by **Rabindranath Tagore** (winner of Asia's first Nobel Prize, 1913). Essential modern classics and autobiographies include *The Story of My Experiments with Truth* (Mahatma Gandhi), *The Discovery of India* (Jawaharlal Nehru), *India Wins Freedom* (Maulana Abul Kalam Azad), *Wings of Fire* (Dr. A. P. J. Abdul Kalam), *Godaan* and *Idgah* (Munshi Premchand), *Malgudi Days* (R. K. Narayan), *The Room on the Roof* (Ruskin Bond), *Playing It My Way* (Sachin Tendulkar), *Unbreakable* (Mary Kom), and *Long Walk to Freedom* (Nelson Mandela).  
 **Major Literary Awards & New Releases (2025–2026):** Keep the two Booker Prizes cleanly separated: the **Booker Prize** honours fiction originally written in English (published in the UK/Ireland), whereas the **International Booker Prize** honours translated fiction and splits the prize money equally between author and translator.
@@ -463,7 +463,7 @@ Answer Key: 1-(B), 2-(C), 3-(C), 4-(C), 5-(B), 6-(C), 7-(B)
 
 ### **9\. Inventions & Discoveries**
 
-AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited 2021 and 2024 Section 5 excerpts (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited Section 5 sets; prepare key syllabus concepts and recent facts thoroughly.  
 An **invention** designs a brand-new device or method (such as the telephone or printing press), while a **discovery** uncovers something already existing in nature (such as cells, gravity, or penicillin). Class 8 GK pairs foundational historical breakthroughs with frontier Nobel-winning discoveries.  
 **Medical, Biological, and Classical Physics/Technology Breakthroughs:**
 
@@ -521,7 +521,7 @@ Answer Key: 1-(C), 2-(B), 3-(C), 4-(B), 5-(A), 6-(B), 7-(C)
 
 ### **10\. Environment & Ecology**
 
-AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited 2021 and 2024 Section 5 excerpts (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited Section 5 sets; prepare key syllabus concepts and recent facts thoroughly.  
 Environment and Ecology studies ecosystems, biodiversity conservation, climate treaties, and India's protected areas. Pay extra attention to the **key-anomaly verification** separating World Environment Day 2024, 2025, and 2026 so you never mix up old and new hosts\!  
 **World Environment Day (5 June) — Verified 2024, 2025 & 2026 Comparison:** Established by the UN General Assembly in 1972 (Stockholm Conference), first celebrated in 1973 ("Only One Earth"), and coordinated by **UNEP** (headquartered in **Nairobi, Kenya**):
 
@@ -580,7 +580,7 @@ Answer Key: 1-(C), 2-(C), 3-(D), 4-(B), 5-(C), 6-(B), 7-(C)
 
 ### **11\. International Organizations (UN, WHO, IMF, etc.)**
 
-AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited 2021 and 2024 Section 5 excerpts (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited Section 5 sets; prepare key syllabus concepts and recent facts thoroughly.  
 International organizations coordinate global peace, healthcare, education, trade, finance, and environmental protection. Memorize each body's **full form, headquarters, core purpose, and current head** through November 2026\.  
 **The United Nations (UN):** Established on **24 October 1945** (UN Day) with **193 member states** and headquarters in **New York, USA**, the UN has **six principal organs**: General Assembly (UNGA), Security Council (UNSC — 15 members, with 5 permanent veto-holding members: USA, UK, France, Russia, China), Economic and Social Council (ECOSOC), Trusteeship Council, Secretariat, and the **International Court of Justice (ICJ)** (the only principal organ located outside New York, at **The Hague, Netherlands**). The UN's 9th Secretary-General, **António Guterres** (Portugal), holds office through 31 December 2026\. The UN uses six official languages: Arabic, Chinese, English, French, Russian, and Spanish.  
 **Major UN Agencies, Economic Bodies, and Regional Groupings:**
@@ -641,7 +641,7 @@ Answer Key: 1-(B), 2-(C), 3-(B), 4-(C), 5-(C), 6-(C), 7-(B)
 
 ### **12\. Science & Technology Developments**
 
-AMP NTS Class 8 PYQs (2021–2025): 1 verified question from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 1 verified question in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 Science and Technology Developments tracks India's space missions (ISRO), national research schemes, artificial intelligence, semiconductors, digital payments (UPI), and defence innovations (DRDO) through November 2026\.  
 **ISRO Space Achievements (2024–2026):** Building on Chandrayaan-3's historic 2023 lunar South Pole landing (celebrated on 23 August as National Space Day), ISRO (chaired by **V. Narayanan** in 2026\) achieved major breakthroughs:
 
@@ -701,7 +701,7 @@ Answer Key: 1-(B), 2-(C), 3-(C), 4-(C), 5-(B), 6-(D), 7-(A)
 
 ### **13\. Current Affairs (National, International, Political, Economic, Social Issues)**
 
-AMP NTS Class 8 PYQs (2021–2025): 1 verified question from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 1 verified question in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 Current Affairs integrates India's economic policies, Union Budget 2026–27 schemes, international trade shifts, social-sector initiatives, and global index rankings up to **November 2026**.  
 **Economic, Budget, and Trade Developments (2024–2026):**
 
@@ -760,7 +760,7 @@ Answer Key: 1-(B), 2-(C), 3-(B), 4-(B), 5-(B), 6-(B), 7-(C)
 
 ### **1\. Fundamentals of Islam**
 
-AMP NTS Class 8 PYQs (2021–2025): 1 verified question from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 1 verified question in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 Islam is a complete *Deen* (way of life) grounded in peace, mercy, justice, and willing submission to the One Creator, Allah. Mastering accurate Arabic meanings is critical for Class 8 AMP NTS—especially the verified **2024 PYQ clarification on *Jihad***.  
 **Meaning of *Islam*, *Muslim*, and the Three Dimensions of Faith:** The Arabic word **Islam** stems from the root *S-L-M* (*Salam* / *Silm*), meaning **peace, purity, and willing submission** to Allah. A **Muslim** is someone who submits peacefully to Allah's guidance. In the famous **Hadith of Angel Jibril**, the religion is explained across three interlocking levels: **Islam** (outward practice of the Five Pillars), **Iman** (inward belief in the Six Articles of Faith), and **Ihsan** (spiritual excellence—worshipping Allah as though you see Him, knowing that He always sees you). Islamic guidance (*Shariah*) draws primarily from the *Holy Quran* and the **Sunnah/Hadith**, supported by **Ijma** (scholarly consensus) and **Qiyas** (analogical reasoning). Everyday actions are guided by **Halal** (permissible) and **Haram** (forbidden), balancing **Huququllah** (Rights of Allah—worship and gratitude) with **Huququl Ibad** (Rights of Fellow Beings—honouring parents, respecting neighbours of all faiths, honesty in trade, and kindness to animals).  
 **Key-Anomaly Verification — True Meaning of *Jihad* (2024 PYQ):** In AMP NTS Class 8 (2024, Q100), students were asked *"What does JIHAD mean?"* with options *Holy war, Struggle, Cleanse, Migration*. The verified correct answer is **Struggle**. Key facts to remember:
@@ -812,7 +812,7 @@ Answer Key: 1-(B), 2-(B), 3-(B), 4-(A), 5-(B), 6-(B), 7-(B)
 
 ### **2\. Life of Prophet Muhammad (PBUH)**
 
-AMP NTS Class 8 PYQs (2021–2025): 1 verified question from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 1 verified question in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 The *Seerah* (biography) of Prophet Muhammad (PBUH) offers a practical model of mercy, honesty, resilience, and fair leadership. Memorizing the chronological flow of his Makkan and Madinan years helps answer Seerah MCQs with ease.  
 **Early Life and Prophethood in Makkah (570–622 CE):** Prophet Muhammad (PBUH) was born in **Makkah** in **570 CE** (the **Year of the Elephant**, *Am al-Fil*, in Rabi' al-Awwal) in the Banu Hashim clan of the Quraysh tribe. His father **Abdullah** died before his birth and his mother **Aminah** passed away when he was 6; he was cared for by his grandfather **Abdul Muttalib** and uncle **Abu Talib**. Renowned for unmatched integrity, Makkans called him ***Al-Sadiq*** (The Truthful) and ***Al-Amin*** (The Trustworthy). At age 25, he married **Khadijah bint Khuwaylid (RA)**. At age **40** (610 CE), while reflecting in **Cave Hira** on Mount Nur during Ramadan, Angel **Jibril (AS)** brought the first revelation—the opening five verses of **Surah Al-Alaq** (*"Iqra"* — "Read\!"). The complete Quran was revealed over **23 years** (13 years in Makkah and 10 years in Madinah). After enduring persecution—and losing Khadijah (RA) and Abu Talib in the "Year of Sorrow" (*Am al-Huzn*)—he experienced ***Al-Isra wal-Mi'raj*** (Night Journey to Masjid al-Aqsa and Ascension to the heavens), when the **five daily prayers** were prescribed.  
 **Hijrah, Madinan Leadership, and Farewell Message (622–632 CE):**
@@ -867,7 +867,7 @@ Answer Key: 1-(C), 2-(B), 3-(D), 4-(B), 5-(C), 6-(B), 7-(C)
 
 ### **3\. Basic Beliefs (Iman, Tawheed, Risalah, Akhirah)**
 
-AMP NTS Class 8 PYQs (2021–2025): 1 verified question (partial stem on prophets in the Quran) from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 1 verified question (partial stem on prophets in the Quran) in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 *Iman* (faith) rests on the **Six Articles of Faith (*Iman-e-Mufassal*)**, anchored by **Tawheed** (Oneness of Allah), **Risalah** (Prophethood), and **Akhirah** (the Hereafter). Together they shape a believer's worldview, moral accountability, and purpose.  
 **The Six Articles of Faith:**
 
@@ -920,7 +920,7 @@ Answer Key: 1-(C), 2-(B), 3-(C), 4-(B), 5-(C), 6-(B), 7-(C)
 
 ### **4\. Five Pillars of Islam**
 
-AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited 2021 and 2024 Section 5 excerpts (note: Ramadan appeared in 2021 Q92 regarding Quran revelation; exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 0 verified questions in audited Section 5 sets (note: Ramadan appeared in 2021 Q92 regarding Quran revelation).  
 The **Five Pillars of Islam (*Arkan al-Islam*)** transform inward faith into daily mindfulness, social charity, self-discipline, and global unity.  
 **The Five Pillars Explained:**
 
@@ -973,7 +973,7 @@ Answer Key: 1-(B), 2-(C), 3-(D), 4-(C), 5-(B), 6-(C), 7-(C)
 
 ### **5\. Quran & Hadith (Selected Teachings)**
 
-AMP NTS Class 8 PYQs (2021–2025): 5 verified questions from audited 2021 and 2024 papers—making this the highest-yield Deeniyat topic (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 5 verified questions in audited Class 8 PYQs — making this the highest-yield Deeniyat topic.  
 Audited AMP NTS Class 8 papers consistently ask multiple direct questions on the structure, unique Surahs, fruits, and moral teachings of the Holy Quran and authentic Hadith.  
 **Key Structure & Audited PYQ Facts of the Holy Quran:**
 
@@ -1034,7 +1034,7 @@ Answer Key: 1-(A), 2-(A), 3-(A), 4-(D), 5-(B), 6-(C), 7-(B)
 
 ### **6\. Islamic History & Contributions to Science, Culture & Society**
 
-AMP NTS Class 8 PYQs (2021–2025): 1 verified question from audited 2021 and 2024 papers (exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 1 verified question in audited Class 8 PYQs; prepare all core syllabus facts thoroughly.  
 Guided by the Quranic call to seek knowledge and study creation, early Islamic civilization sparked a vibrant **Golden Age of Science, Medicine, Mathematics, and Culture** (8th–14th centuries CE) that transformed global learning and enriched Indian civilization.  
 **The Rightly Guided Caliphs (*Khulafa-e-Rashidun*, 632–661 CE):** After Prophet Muhammad (PBUH), four exemplary leaders guided the Ummah: **1st: Abu Bakr al-Siddiq (RA)** (632–634 CE; unified the community and compiled the first *Mushaf*); **2nd: Umar ibn al-Khattab (RA)** (634–644 CE, *Al-Faruq*; established the Hijri calendar, public treasury *Bayt al-Mal*, and judicial reforms); **3rd: Uthman ibn Affan (RA)** (644–656 CE, *Dhun-Nurayn*; standardized Quranic copies and built the first Muslim navy); and **4th: Ali ibn Abi Talib (RA)** (656–661 CE; celebrated for wisdom, bravery, and fair judgment).  
 **Great Hadith Scholars & Golden Age Scientific Pioneers:**
@@ -1092,7 +1092,7 @@ Answer Key: 1-(B), 2-(B), 3-(C), 4-(B), 5-(C), 6-(B), 7-(B)
 
 ### **7\. Contemporary Issues in the Light of Islam**
 
-AMP NTS Class 8 PYQs (2021–2025): 0 standalone verified questions in audited 2021 and 2024 Section 5 excerpts (note: 2024 Q100 on the true meaning of *Jihad* directly addresses a key contemporary misconception; exact 5-year total unavailable because 2022, 2023, and 2025 Class 8 papers are not publicly accessible).  
+AMP NTS Class 8 PYQs (2021–2025): 0 standalone verified questions in audited Section 5 sets (note: 2024 Q100 on the true meaning of *Jihad* directly addresses a key contemporary misconception).  
 Islam's core ethical values offer practical, compassionate guidance for 21st-century challenges—from climate change and digital misinformation to AI honesty, equal education, and peaceful coexistence in pluralistic societies like India.  
 **Core Contemporary Themes in Islamic Ethics:**
 

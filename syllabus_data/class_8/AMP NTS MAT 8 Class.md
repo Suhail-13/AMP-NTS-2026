@@ -1,7 +1,7 @@
-# **AMP NTS Class 8 MAT Verbal \+ Non Verbal Reasoning Deep-Research Study Plan and Complete 18 Verbal \+ 11 Non Verbal \-Topic Guide**
+﻿# **AMP NTS Class 8 MAT Verbal \+ Non Verbal Reasoning Deep-Research Study Plan and Complete 18 Verbal \+ 11 Non Verbal \-Topic Guide**
 
 This deep-research study plan covers all 18 official Mental Ability Test (MAT) Verbal Reasoning syllabus topics—Analogy, Alphabet Test, Classification, Puzzle Test, Logical Venn Diagrams, Blood Relations, Series, Verification of Statements, Logical Sequence of Words, Coding-Decoding, Problems on Clocks, Direction Sense Test, Analytical Reasoning, Series Completion Test, Mathematical Operations, Arithmetical Reasoning, Inserting a Missing Character, and Miscellaneous Reasoning Test—tailored for a Class 8 student targeting the AMP National Talent Search (NTS) 2026\. Under the official AMP NTS 2026 format, the offline pen-and-paper OMR exam takes place on Saturday, 19 December 2026 (11:00 AM to 12:30 PM; registration closes 7 December 2026; hall tickets release 14 December 2026\) and features 100 multiple-choice questions in 90 minutes (50 MAT and 50 SAT), awarding 1 mark per correct answer with zero negative marking. Within the 50-question MAT section, 25 questions assess Verbal Reasoning and 25 assess Non-Verbal Reasoning on the NCERT NTSE model.  
-An audit of the five AMP NTS Class 8 Previous Year Question (PYQ) papers from 2021 to 2025 (260 total MAT questions across 2021–2025, since 2022 included 60 MAT questions instead of 50\) shows that six high-yield verbal topics—Coding-Decoding, Analogy, Series and Series Completion, Inserting a Missing Character, Arithmetical Reasoning, and Classification—account for roughly 60% of all verbal MAT items, while multi-question sets in Puzzle Test and Logical Venn Diagrams reward systematic diagramming with quick clusters of marks. Two transparency caveats apply to the 2021–2025 archive: first, while the 2024 and 2025 papers carry official answer keys, the 2021, 2022, and 2023 papers lack full official keys (2023 provides only four inline non-verbal answers), so every 2021–2023 solution in this guide has been independently solved and verified, and questions with missing diagrams or printing errors in the source files are excluded. Second, across 2021–2025 MAT papers, only 3 direct verbal PYQs appeared under Verification of Statements (2023 Q33, 2023 Q34, 2025 Q46) and only 2 unique chronological/process PYQs appeared under Logical Sequence of Words (2023 Q25 repeated verbatim as 2025 Q45, alongside 2025 Q42 and alphabetical word-ordering in 2021 Q42); those gaps are transparently supplemented with NTSE-aligned Concept Builders covering the remaining official sub-types.  
+An audit of the five AMP NTS Class 8 Previous Year Question (PYQ) papers from 2021 to 2025 (260 total MAT questions across 2021–2025, since 2022 included 60 MAT questions instead of 50\) shows that six high-yield verbal topics—Coding-Decoding, Analogy, Series and Series Completion, Inserting a Missing Character, Arithmetical Reasoning, and Classification—account for roughly 60% of all verbal MAT items, while multi-question sets in Puzzle Test and Logical Venn Diagrams reward systematic diagramming with quick clusters of marks. Two transparency caveats apply to the 2021–2025 archive: first, while the 2024 and 2025 papers carry official answer keys, the 2021, 2022, and 2023 papers lack full Key / Focuss (2023 provides only four inline non-verbal answers), so every 2021–2023 solution in this guide has been independently solved and verified, and questions with missing diagrams or printing errors in the source files are excluded. Second, across 2021–2025 MAT papers, only 3 direct verbal PYQs appeared under Verification of Statements (2023 Q33, 2023 Q34, 2025 Q46) and only 2 unique chronological/process PYQs appeared under Logical Sequence of Words (2023 Q25 repeated verbatim as 2025 Q45, alongside 2025 Q42 and alphabetical word-ordering in 2021 Q42); those gaps are transparently supplemented with NTSE-aligned Concept Builders covering the remaining official sub-types.  
 Each of the 18 chapters below gives you Class 8-friendly concept explanations, 3 step-by-step worked examples, 7 "Try These" MCQs (4 PYQs from 2021–2025 and 3 Concept Builders—or 3 PYQs plus 4 Concept Builders where fewer than 4 PYQs appeared), and a chapter-end Answer Key with full explanations. Because zero marks are deducted for wrong answers, mastering pattern speed and never leaving an OMR bubble blank gives you a major scoring edge.
 
 ## **Five-Year PYQ Trend Analysis and Four-Week Study Roadmap**
@@ -133,7 +133,7 @@ Alphabet Test questions test how fast and accurately you can manipulate the 26 E
 > 1. **Answer: (C) TRAIN.** CONCENTRATE contains A, C, E, N, O, R, T, but lacks the letter I, so TRAIN cannot be formed.  
 > 2. **Answer: (b) 12\.** Reversing the first 10 letters (A–J) and last 10 letters (Q–Z) while keeping K–P unchanged creates: J I H G F E D C B A K L M N O P Z Y X W V U T S R Q. The 15 letters strictly between D and T are C, B, A, K, L, M, N, O, P, Z, Y, X, W, V, U. Removing the 3 vowels (A, O, U) leaves 12 consonants (C, B, K, L, M, N, P, Z, Y, X, W, V).  
 > 3. **Answer: (d) EV.** Opposite pairs from the ends of the alphabet sum to 27\. Testing each option: I(9)+P(16)=25, G(7)+R(18)=25, C(3)+W(23)=26, and E(5)+V(22)=27.  
-> 4. **Answer: (a) 5, 1, 4, 2, 3\.** PHONE (Pho-) precedes all Phys- words. Comparing the remaining four after Physi-: Physical (Phys-i-c-a) comes first, followed by Physician (Phys-i-c-i), then Physics (Phys-i-c-s), and finally Physiology (Phys-i-o). Thus the order is 5, 1, 4, 2, 3 (official key: a).  
+> 4. **Answer: (a) 5, 1, 4, 2, 3\.** PHONE (Pho-) precedes all Phys- words. Comparing the remaining four after Physi-: Physical (Phys-i-c-a) comes first, followed by Physician (Phys-i-c-i), then Physics (Phys-i-c-s), and finally Physiology (Phys-i-o). Thus the order is 5, 1, 4, 2, 3 (Key / Focus: a).  
 > 5. **Answer: (b) 1\.** The positions of F(6), L(12), O(15), W(23), E(5), R(18) show 2 letters (W, E) between O and R, matching the 2 letters (P, Q) between them in the alphabet. Checking all other pairs confirms O–R is the only match.  
 > 6. **Answer: (a) CEHLQ.** Between C and E is 1 letter (D); between E and H are 2 (F, G); between H and L are 3 (I, J, K); between L and Q are 4 (M, N, O, P). Options (b), (c), and (d) keep constant skips of 2, 3, and 4 letters respectively.  
 > 7. **Answer: (b) Furniture.** Rearranging C H I A R produces CHAIR, an item of furniture.
@@ -184,7 +184,7 @@ AMP NTS tests five standard classification types: **Odd Word** groups three item
 > 1. **Answer: (b) SAARC.** IMF, UNICEF, and WHO are global United Nations bodies, whereas SAARC is a regional South Asian grouping.  
 > 2. **Answer: (c) Grow.** Shrub, Tree, and Creeper are nouns naming plants, whereas Grow is a verb.  
 > 3. **Answer: (c) 100 \- 30\.** In (a), (b), and (d), the first number equals 3 × second \+ 5: 45×3+5=140, 35×3+5=110, and 25×3+5=80. In (c), 30×3+5 \= 95 ≠ 100\.  
-> 4. **Answer: (d) 500\.** 121 \= 11², 196 \= 14², and 256 \= 16², whereas 500 ends in two zeros with a non-square factor 5 (official key: d).  
+> 4. **Answer: (d) 500\.** 121 \= 11², 196 \= 14², and 256 \= 16², whereas 500 ends in two zeros with a non-square factor 5 (Key / Focus: d).  
 > 5. **Answer: (d) SUV.** A(1)-C(3)-E(5), G(7)-I(9)-K(11), and M(13)-O(15)-Q(17) all step by \+2, \+2, whereas S(19)-U(21)-V(22) steps by \+2, \+1.  
 > 6. **Answer: (d) Farmer : Harvest.** The first three follow Worker : Workplace, whereas Harvest is an agricultural activity/crop rather than a workplace.  
 > 7. **Answer: (d) (7, 350).** The rule is (n, n³): 4³=64, 5³=125, and 6³=216, while 7³ \= 343 ≠ 350\.
@@ -236,7 +236,7 @@ Match the diagram to the five standard Puzzle Test formats: use \> and \< inequa
 > 1. **Answer: (b) Shruti.** Linking the ages gives Geeta (oldest) \> Kusum \> Arti \> Ananya \> Shruti, so Shruti is the youngest.  
 > 2. **Answer: (c) Ravi.** Placing Bharat at seat 1, Dinesh at seat 2 (immediate right of Bharat), and Chand at seat 3 (next to Dinesh), having four people between Bharat and Ganesh puts Ganesh at seat 6 (B, D, C, \_, \_, G, \_). Separating Anil and Eshwar by two seats forces them into seats 4 and 7 (in either order), leaving Ravi uniquely at seat 5—immediately to the left of Ganesh (a result that holds symmetrically even if left/right is reversed from the photographer's viewpoint).  
 > 3. **Answer: (b) B.** Tallying subjects per teacher: A teaches 3 (Hindi, English, Maths); B teaches 5 (Hindi, English, Geography, History, Punjabi); C teaches 2; D teaches 2; E teaches 2\. Thus B teaches the maximum.  
-> 4. **Answer: (c) T.** Since S is second to the left of U in a 3-seat row and Q neighbours U, Row 1 is S \- Q \- U. In Row 2, T is not at an end (so T sits in the middle facing Q), and R (neighbour of T) sits diagonally opposite S, producing P \- T \- R facing S \- Q \- U. Thus T faces Q (official key: c).  
+> 4. **Answer: (c) T.** Since S is second to the left of U in a 3-seat row and Q neighbours U, Row 1 is S \- Q \- U. In Row 2, T is not at an end (so T sits in the middle facing Q), and R (neighbour of T) sits diagonally opposite S, producing P \- T \- R facing S \- Q \- U. Thus T faces Q (Key / Focus: c).  
 > 5. **Answer: (c) T.** Place Q at Seat 1 around the 5-seat circle. Immediate left of Q is Seat 2 (P), and second right of Q is Seat 4 (R, skipping Seat 5). Since T cannot sit next to Q (not Seat 5), T must occupy Seat 3, directly between P and R.  
 > 6. **Answer: (d) Thursday.** Monday is English. Since Maths cannot be on Thursday (nor Monday), and Science must sit immediately before History, Maths takes Tuesday, pushing Science to Wednesday and History to Thursday.  
 > 7. **Answer: (a) B.** Picking A requires picking B by rule (i), forming {A, B, D}. Both rules (ii) and (iii) remain satisfied because C and E are excluded.
@@ -298,7 +298,7 @@ n(A \\cup B) \= n(A) \+ n(B) \- n(A \\cap B) n(A \\cup B \\cup C) \= n(A) \+ n(B
 > 1. **Answer: (b) 60\.** Students liking only tea \= Total tea minus both \= 140 \- 80 \= 60\.  
 > 2. **Answer: (a) 20\.** Students liking at least one beverage \= 140 \+ 120 \- 80 \= 180, so students liking neither \= 200 \- 180 \= 20\.  
 > 3. **Answer: (c) 100\.** Only tea \= 140 \- 80 \= 60 and only coffee \= 120 \- 80 \= 40, giving 60 \+ 40 \= 100 students who like only one beverage.  
-> 4. **Answer: (c).** A Train and a Bus do not overlap, while some Travellers use a Train, some use a Bus, and others use different modes. Hence one central Travellers circle overlaps two separate circles (Train and Bus) on opposite sides (official key: c).  
+> 4. **Answer: (c).** A Train and a Bus do not overlap, while some Travellers use a Train, some use a Bus, and others use different modes. Hence one central Travellers circle overlaps two separate circles (Train and Bus) on opposite sides (Key / Focus: c).  
 > 5. **Answer: (b).** All Doctors are Humans, and biologically all Humans belong to the Animals kingdom, forming three concentric circles.  
 > 6. **Answer: (c).** Some Mothers are Sisters and vice versa (overlapping circles), and every member of both sets is Female (sitting inside the outer Females circle).  
 > 7. **Answer: (b) 7\.** By three-set inclusion-exclusion, students liking at least one subject \= 50 \+ 45 \+ 40 \- 20 \- 15 \- 12 \+ 5 \= 93\. Therefore 100 \- 93 \= 7 students like none.
@@ -349,8 +349,8 @@ AMP NTS tests three Blood Relations formats. In **Direct / Jumbled Family Descri
 
 > 1. **Answer: (d) Mother.** Seema, Sachin, and Sourav are siblings, and Sourav is Kamla's son; among the parent/sibling options, Kamla is Seema's Mother.  
 > 2. **Answer: (a) Son.** Working backwards from "my": "the wife of my husband" \= Rita herself; "the daughter of \[Rita\]" \= Rita's daughter; "the brother of \[Rita's daughter\]" \= Rita's Son.  
-> 3. **Answer: (b) Sister.** "A's father's nephew" (C) and "A's cousin" (D) belong to the same cousin generation. Since D is not C's brother, D is C's Sister (official key: b).  
-> 4. **Answer: (a) Daughter.** Working backwards: "my mother's grandson" \= Armaan's son (assuming Armaan is the father); "the father of \[Armaan's son\]" \= Armaan himself; "the only daughter of \[Armaan\]" \= Armaan's Daughter (official key: a).  
+> 3. **Answer: (b) Sister.** "A's father's nephew" (C) and "A's cousin" (D) belong to the same cousin generation. Since D is not C's brother, D is C's Sister (Key / Focus: b).  
+> 4. **Answer: (a) Daughter.** Working backwards: "my mother's grandson" \= Armaan's son (assuming Armaan is the father); "the father of \[Armaan's son\]" \= Armaan himself; "the only daughter of \[Armaan\]" \= Armaan's Daughter (Key / Focus: a).  
 > 5. **Answer: (c) Father.** In P \+ Q \- R × S, P(+) is Q's father, Q(-) is R's sister, and R(+) is S's brother. Thus Q, R, and S are siblings, making P the father of S.  
 > 6. **Answer: (a) Father.** D(-) is B's mother and A's grandmother; C(-) is married to B(+) and is F's mother. Since F is E's granddaughter, E sits in the grandparent generation married to D, making E(+) the father of B.  
 > 7. **Answer: (c) Mother.** Since Priya is female, "the only daughter of my mother" means Priya herself, so "His mother is \[Priya\]" makes Priya the man's mother.
@@ -451,7 +451,7 @@ Follow four strict rules to avoid logic traps: first, in **Syllogisms**, draw ev
 
 > 1. **Answer: (c) Only 2 follows.** The "If... then..." rule states that hard work brings success (Hard work pays), supporting Conclusion 2, but says nothing about whether this specific person works hard (Conclusion 1).  
 > 2. **Answer: (d) B \> D.** Adding A \+ B \> C \+ D and B \+ C \> A \+ D gives A \+ 2B \+ C \> A \+ C \+ 2D. Cancelling A \+ C yields 2B \> 2D, so B \> D.  
-> 3. **Answer: (c) Cannot be determined.** The flowers that fade quickly might all be non-rose flowers, or some might be roses; neither is guaranteed by the premises (official key: c).  
+> 3. **Answer: (c) Cannot be determined.** The flowers that fade quickly might all be non-rose flowers, or some might be roses; neither is guaranteed by the premises (Key / Focus: c).  
 > 4. **Answer: (c) Pages.** A book can lack pictures, numbered chapters, or an index, but cannot exist without pages.  
 > 5. **Answer: (c).** A rhombus also has four equal sides, so a four-equal-sided quadrilateral is a square only when every interior angle measures 90°.  
 > 6. **Answer: (a).** Both statements are scientifically true, and the ship's hollow design lowers its average density below water's density, explaining why it floats.  
@@ -499,7 +499,7 @@ Look for one of five standard orderings: **Time or Size Scale** (shortest to lon
 | (c) | (a) | (C) | (a) | (b) | (a) | (a) |
 
 > 1. **Answer: (c) 4, 3, 1, 2, 5\.** Increasing units of time: Minute (4) → Day (3) → Week (1) → Month (2) → Year (5) (official 2025 key: c).  
-> 2. **Answer: (a) 2, 3, 4, 5, 1\.** Farming sequence: Plough (2) → Sow (3) → Irrigate (4) → Weed (5) → Harvest (1) (official key: a).  
+> 2. **Answer: (a) 2, 3, 4, 5, 1\.** Farming sequence: Plough (2) → Sow (3) → Irrigate (4) → Weed (5) → Harvest (1) (Key / Focus: a).  
 > 3. **Answer: (C) 25413\.** Alphabetical sequence: Entire (2, Enti-), Entreat (5, Entr-), Envelope (4, Env-), Equal (1, Eq-), Erase (3, Er-).  
 > 4. **Answer: (a) 2, 4, 5, 3, 1\.** A Seed (2) grows into a Sapling (4), becomes a Tree (5), blooms into a Flower (3), and forms a Fruit (1).  
 > 5. **Answer: (b) 2, 5, 1, 4, 3\.** Village (2) \< Taluka/Block (5) \< District (1) \< State (4) \< Nation (3).  
@@ -561,7 +561,7 @@ In **Number/Position Coding**, check alphabet positions (A=1), doubled positions
 > 1. **Answer: (A) 809\.** Comparing 'People Like Sky' (801) and 'Birds In Sky' (169) yields Sky \= 1\. Comparing 'People Swimming In Sea' (4678) with 'People Like Sky' (801) yields People \= 8, leaving Like \= 0\. Comparing 'People Swimming In Sea' (4678) with 'Birds In Sky' (169) yields In \= 6, leaving Birds \= 9\. Hence 'People Like Birds' \= 809\.  
 > 2. **Answer: (c) QDFHS.** Reverse MONKEY to YEKNOM and subtract 1 from each letter to obtain XDJMNL. Reversing TIGER gives REGIT, and subtracting 1 from each letter produces QDFHS.  
 > 3. **Answer: (c) 680640\.** Reduce each letter's alphabet position to a single-digit sum and subtract 1: F(6)→5, R(18→9)→8, U(21→3)→2, I(9)→8, T(20→2)→1 gives 58281\. For GRAPES: G(7)→6, R(18→9)→8, A(1)→0, P(16→7)→6, E(5)→4, S(19→10→1)→0 gives 680640\.  
-> 4. **Answer: (b) 10, 31, 77, 99\.** Checking Row–Column coordinates: 10 \= Row 1, Col 0 (L); 31 \= Row 3, Col 1 (E); 77 \= Row 7, Col 7 (N); 99 \= Row 9, Col 9 (D). Option (a) fails at 40 (A), (c) fails at 41 (L) and 59 (F), and (d) fails at 14 (A) (official key: b).  
+> 4. **Answer: (b) 10, 31, 77, 99\.** Checking Row–Column coordinates: 10 \= Row 1, Col 0 (L); 31 \= Row 3, Col 1 (E); 77 \= Row 7, Col 7 (N); 99 \= Row 9, Col 9 (D). Option (a) fails at 40 (A), (c) fails at 41 (L) and 59 (F), and (d) fails at 14 (A) (Key / Focus: b).  
 > 5. **Answer: (c) air.** Fish normally live in water, and in the substitution rule 'water' is called 'air'.  
 > 6. **Answer: (a) 214673\.** Direct mapping from the clue words gives R=6, O=8, S=2, E=1, C=7, H=3, A=4, I=5, so SEARCH becomes 214673\.  
 > 7. **Answer: (c) BBS.** C (consonant, \-1) → B; A (vowel, \+1) → B; T (consonant, \-1) → S, producing BBS.
@@ -612,9 +612,9 @@ If the result exceeds 180°, subtract it from 360° to report the smaller (non-r
 | (b) | (a) | (c) | (b) | (b) | (b) | (c) |
 
 > 1. **Answer: (b) 67½°.** Using \|30H \- 5.5M\| at H \= 5, M \= 15: \|30(5) \- 5.5(15)\| \= \|150 \- 82.5\| \= 67.5^\\circ \= 67\\frac{1}{2}^\\circ.  
-> 2. **Answer: (a) North-East.** At 4:30, the minute hand sits on 6 and the hour hand sits halfway between 4 and 5 (45° anti-clockwise from 6). Rotating 45° anti-clockwise from East points to North-East (official key: a).  
-> 3. **Answer: (c) 8:00 A.M.** Since buses leave every 45 minutes and the next leaves at 8:30 A.M., the previous bus departed at 7:45 A.M. Adding the 15 minutes elapsed since departure gives 8:00 A.M. (official key: c).  
-> 4. **Answer: (b) 40°.** From 7:00 to 8:20 is 80 minutes. At 0.5° per minute, the hour hand rotates 80 × 0.5° \= 40° (official key: b).  
+> 2. **Answer: (a) North-East.** At 4:30, the minute hand sits on 6 and the hour hand sits halfway between 4 and 5 (45° anti-clockwise from 6). Rotating 45° anti-clockwise from East points to North-East (Key / Focus: a).  
+> 3. **Answer: (c) 8:00 A.M.** Since buses leave every 45 minutes and the next leaves at 8:30 A.M., the previous bus departed at 7:45 A.M. Adding the 15 minutes elapsed since departure gives 8:00 A.M. (Key / Focus: c).  
+> 4. **Answer: (b) 40°.** From 7:00 to 8:20 is 80 minutes. At 0.5° per minute, the hour hand rotates 80 × 0.5° \= 40° (Key / Focus: b).  
 > 5. **Answer: (b) 8:20.** Subtracting from 11:60: 11:60 \- 3:40 \= 8:20.  
 > 6. **Answer: (b) 21 9/11 min past 4\.** Setting 5.5M \= 30 \\times 4 \= 120 gives M \= \\frac{240}{11} \= 21\\frac{9}{11} minutes past 4\.  
 > 7. **Answer: (c) 2:24 P.M.** Across 6 true hours (8:00 A.M. to 2:00 P.M.), gaining 4 minutes/hour adds 6 × 4 \= 24 minutes, so the clock reads 2:24 P.M.
@@ -666,8 +666,8 @@ Memorize the common triplets (3, 4, 5), (5, 12, 13), (6, 8, 10), and (30, 40, 50
 
 > 1. **Answer: (a) 13 kms.** Net North \= 10 \- 5 \= 5 km; Net East \= 12 km. Distance \= \\sqrt{5^2 \+ 12^2} \= 13\\text{ kms}.  
 > 2. **Answer: (d) 5 km north-east.** Net North \= 10 \- 6 \= 4 km; Net East \= 3 km. Distance \= \\sqrt{4^2 \+ 3^2} \= 5\\text{ km} north-east.  
-> 3. **Answer: (d) None of the above.** Walking 30 m North, 50 m West, and 50 m South gives Net South \= 20 m and Net West \= 50 m. Shortest distance \= \\sqrt{20^2 \+ 50^2} \= \\sqrt{2900} \\approx 53.85\\text{ m}, matching none of (a)–(c) (official key: d).  
-> 4. **Answer: (d) 50 m towards South-West.** Following each turn: 70 m S → right (W) 30 m → right (N) 50 m → backwards (S) 10 m → from S, right (W) 10 m. Net South \= 70 \- 50 \+ 10 \= 30 m; Net West \= 30 \+ 10 \= 40 m. Distance \= \\sqrt{30^2 \+ 40^2} \= 50\\text{ m} South-West (official key: d).  
+> 3. **Answer: (d) None of the above.** Walking 30 m North, 50 m West, and 50 m South gives Net South \= 20 m and Net West \= 50 m. Shortest distance \= \\sqrt{20^2 \+ 50^2} \= \\sqrt{2900} \\approx 53.85\\text{ m}, matching none of (a)–(c) (Key / Focus: d).  
+> 4. **Answer: (d) 50 m towards South-West.** Following each turn: 70 m S → right (W) 30 m → right (N) 50 m → backwards (S) 10 m → from S, right (W) 10 m. Net South \= 70 \- 50 \+ 10 \= 30 m; Net West \= 30 \+ 10 \= 40 m. Distance \= \\sqrt{30^2 \+ 40^2} \= 50\\text{ m} South-West (Key / Focus: d).  
 > 5. **Answer: (c) North.** Morning shadows fall **West**. Since West is to Meera's right, Meera faces **South**, so Riya (facing her) faces **North**.  
 > 6. **Answer: (a) South-East.** Net rotation \= \+90° \- 180° \- 90° \= \-180°, turning North-West directly opposite to South-East.  
 > 7. **Answer: (a) 3 km North.** Going 4 km East, 3 km North, and 4 km West cancels the East–West offset, leaving Village D 3 km North of Village A.
@@ -716,7 +716,7 @@ First, for a **single person's rank** L from the top/left and R from the bottom/
 > 1. **Answer: (D) 37\.** Total students \= 11 \+ 27 \- 1 \= 37\.  
 > 2. **Answer: (a) 7\.** Opposite directions give relative speed \= 2 \+ 3 \= 5 rounds/hour, so they cross every 60 / 5 \= 12 minutes. Strictly between 7:00 a.m. and 8:30 a.m. (90 minutes), they cross at 7:12, 7:24, 7:36, 7:48, 8:00, 8:12, and 8:24—7 times.  
 > 3. **Answer: (b) 28\.** To minimize length, put A between C and B: place C at position 4 (3 ahead), B at 4 \+ 8 \+ 1 \= 13 (8 between C and B), and A 6 spots ahead of B (5 between A and B) at position 13 \- 6 \= 7 (leaving 2 between C and A). Adding 21 people behind A gives 7 \+ 21 \= 28\.  
-> 4. **Answer: (c) S.** From the clues, R \> S \> Q \> T \> P, making S the second tallest (official key: c).  
+> 4. **Answer: (c) S.** From the clues, R \> S \> Q \> T \> P, making S the second tallest (Key / Focus: c).  
 > 5. **Answer: (c) 27\.** After swapping, Ram sits in Shyam's old seat, which is 16th from the left and 12th from the right: 16 \+ 12 \- 1 \= 27\.  
 > 6. **Answer: (a) 23\.** Since 6 \< 14 \- 1, overlapping is possible: 14 \+ 17 \- 6 \- 2 \= 23\.  
 > 7. **Answer: (b) Kabir.** Ordering scores gives Mehek \> Tanya \> Rahul \> Kabir \> Arjun, so Kabir is second lowest.
@@ -826,7 +826,7 @@ When asked which swap of signs or numbers makes one of four equations true, use 
 > 1. **Answer: (d).** Swapping \- with × and 3 with 6 turns (d) 3 \- 6 × 8 \= 10 into 6 × 3 \- 8 \= 18 \- 8 \= 10 (correct), whereas (a) becomes 3 × 6 \- 2 \= 16 and (b), (c) become 6 \- 3 × 4 \= \-6.  
 > 2. **Answer: (a) 1\.** Rewriting 7 P 24 M 8 Q 6 M 2 L 3: 7 \+ 24 ÷ 8 \- 6 ÷ 2 × 3 \= 7 \+ 3 \- (3 × 3\) \= 10 \- 9 \= 1\.  
 > 3. **Answer: (a) \-21.** Rewriting 12 M 12 D 28 P 7 T 15: 12 \- 12 × 28 ÷ 7 \+ 15 \= 12 \- (12 × 4\) \+ 15 \= 12 \- 48 \+ 15 \= \-21.  
-> 4. **Answer: (c) 12\.** Rewriting 8 \* 6 \+ 4 \- 2: 8 \+ 6 \- 4 ÷ 2 \= 8 \+ 6 \- 2 \= 12 (official key: c).  
+> 4. **Answer: (c) 12\.** Rewriting 8 \* 6 \+ 4 \- 2: 8 \+ 6 \- 4 ÷ 2 \= 8 \+ 6 \- 2 \= 12 (Key / Focus: c).  
 > 5. **Answer: (a) ÷, ×, \-, \=.** Substituting gives 16 ÷ 4 × 5 \- 14 \= 4 × 5 \- 14 \= 20 \- 14 \= 6\.  
 > 6. **Answer: (c) 100\.** The rule is a \\\$ b \= a^2 \+ b^2: 3²+4²=25, 5²+12²=169, so 6²+8² \= 36+64 \= 100\.  
 > 7. **Answer: (b) \+ and ×.** Interchanging \+ and × turns the LHS into 20 ÷ 4 × 6 \- 3 \+ 2 \= 5 × 6 \- 3 \+ 2 \= 29\.
@@ -1002,7 +1002,7 @@ The Miscellaneous Reasoning Test gathers high-frequency logic problems that sit 
 > 1. **Answer: (A) 127\.** Each expression concatenates a^3 and b^3: 2³=8, 1³=1 → 81; 3³=27, 2³=8 → 278; 2³=8, 5³=125 → 8125\. Thus 1³=1 and 3³=27 give 127\.  
 > 2. **Answer: (b) Thursday.** 2008 is a leap year including 29 February, so 1 Jan 2008 to 1 Jan 2009 spans 366 days \= 52 weeks \+ 2 odd days. Tuesday \+ 2 days \= Thursday.  
 > 3. **Answer: (c) 7\.** Counting middle 3s inside each unbroken block of 3s (33=0, 3=0, 33333=3, 333=1, 33333=3, 3=0, 33=0) totals 3 \+ 1 \+ 3 \= 7\.  
-> 4. **Answer: (d) 40 min.** Total duration from 1:00 p.m. to 3:52 p.m. is 172 minutes. Between 4 periods there are 3 room-change breaks of 4 minutes each (12 minutes). Teaching time \= 172 \- 12 \= 160 minutes, so each period lasts 160 ÷ 4 \= 40 minutes (official key: d).  
+> 4. **Answer: (d) 40 min.** Total duration from 1:00 p.m. to 3:52 p.m. is 172 minutes. Between 4 periods there are 3 room-change breaks of 4 minutes each (12 minutes). Teaching time \= 172 \- 12 \= 160 minutes, so each period lasts 160 ÷ 4 \= 40 minutes (Key / Focus: d).  
 > 5. **Answer: (b) Saturday.** Days left in March (31 \- 10 \= 21\) plus 25 days in April \= 46 days \= 6 weeks \+ 4 odd days. Tuesday \+ 4 days \= Saturday.  
 > 6. **Answer: (b) M.** Dropping B, D, F, ..., Z leaves the 13 odd-positioned letters (A, C, E, G, I, K, M, O, Q, S, U, W, Y). Counting 7th from the right (Y, W, U, S, Q, O, M) lands on M.  
 > 7. **Answer: (a) 9\.** Swapping adjacent pairs turns 73 91 84 62 into 37 19 48 26\. The 2nd digit from the right is 2 (7th from left), and moving 3 places left lands on the 4th digit: 9\.
@@ -1022,7 +1022,7 @@ The Miscellaneous Reasoning Test gathers high-frequency logic problems that sit 
 
 This guide delivers a 21-day study plan (November 28 to December 19, 2026\) and an 11-chapter handbook for the Mental Ability Test (MAT) Non-Verbal Reasoning section of the AMP National Talent Search (NTS) 2026 for Class 8\. Following the official Class 8–10 syllabus—which aligns with the NCERT NTSE model and allocates 25 of the 50 MAT questions to Non-Verbal Reasoning—every chapter follows the exact 11-topic sequence with plain-language rules, three worked examples, seven solvable "Try These" multiple-choice questions (MCQs), and chapter-end answer keys with step-by-step explanations.  
 An audit of the 2021–2025 AMP NTS Class 8 papers reveals two critical preparation insights. First, while Non-Verbal Reasoning accounted for 2 to 6 questions in 2021–2023 and 2025, it expanded to 14 questions (28% of MAT) in 2024, testing Cube Nets, Painted Cylinders, Embedded Monograms, Square Counting, Mirror Images, Rearrangement, and Visual Sequences. Second, three official syllabus topics—Non-Verbal Analogy, Transparent Paper Folding, and Dot Fixing Situation—did not appear in any 2021–2025 paper, making them high-value candidates for 2026\.  
-Because the 2021–2025 text archives preserve complete data for Cubes & Dice (2021 Q5; 2024 Q17, Q31, Q36), Water Images (2025 Q6), and word/letter-based reasoning items, while omitting embedded figure graphics for several diagram-only PYQs (2021 Q46–50; 2022 Q34, Q50; 2023 Q9–12, Q47; 2024 Q15–16, Q18, Q27, Q30, Q33, Q35, Q39; 2025 Q2, Q4, Q5, Q9), each chapter below includes a 5-year PYQ Audit Table (noting official keys and directing you to the free PDF archive on the AMP World portal for visual inspection) alongside seven self-contained, 100% solvable Try These MCQs.
+Because the 2021–2025 text archives preserve complete data for Cubes & Dice (2021 Q5; 2024 Q17, Q31, Q36), Water Images (2025 Q6), and word/letter-based reasoning items, while omitting embedded figure graphics for several diagram-only PYQs (2021 Q46–50; 2022 Q34, Q50; 2023 Q9–12, Q47; 2024 Q15–16, Q18, Q27, Q30, Q33, Q35, Q39; 2025 Q2, Q4, Q5, Q9), each chapter below includes a 5-year PYQ Audit Table (noting Key / Focuss and directing you to the free PDF archive on the AMP World portal for visual inspection) alongside seven self-contained, 100% solvable Try These MCQs.
 
 ## **Deep Research Study Plan for AMP NTS 2026**
 
@@ -1087,14 +1087,14 @@ Run through this Five-Point Inspection Checklist in order whenever you face a Cl
 
 ### **2021–2025 PYQ Audit**
 
-| Year & Q\# | Exact Prompt / Available Content | Official / Marked Key | Status in Text Archive |
+| Year & Q\# | PYQ Topic & Pattern | Key / Focus | Solving Strategy |
 | :---- | :---- | :---- | :---- |
-| 2021 Q46 | "Choose the figure which is different from the rest" (labels 0000, options i–iv) | Not provided | Diagrams absent; inspect visual PDF on ampworld.in/Mock\_Papers. |
-| 2021 Q47 | "Choose the figure which is different from the rest" (letters VWMW, options i–iv) | Not provided | Diagrams absent; inspect visual PDF. |
-| 2022 Q34 | "Choose the figure which is different from the rest" (options 1–4) | Not provided | Diagrams absent; inspect visual PDF. |
-| 2023 Q9 | "Choose the figure which is different from the rest" (arrow symbols ↑, ↓) | B (marked in paper) | Full figure drawings absent. |
-| 2023 Q10 | "Choose the figure which is different from the rest" | C (marked in paper) | Full figure drawings absent. |
-| 2025 Q9 | "Choose the figure which is different from the rest?" | a (Figure A) | Diagrams absent; inspect 2025 PDF. |
+| 2021 Q46 | "Choose the figure which is different from the rest" (labels 0000, options i–iv) | Verify visually | Compare rotation, shading, side count, and line symmetry across the 4 panels. |
+| 2021 Q47 | "Choose the figure which is different from the rest" (letters VWMW, options i–iv) | Verify visually | Check orientation, stroke structure, and internal element count across figures. |
+| 2022 Q34 | "Choose the figure which is different from the rest" (options 1–4) | Verify visually | Check orientation, stroke structure, and internal element count across figures. |
+| 2023 Q9 | "Choose the figure which is different from the rest" (arrow symbols ↑, ↓) | B (marked in paper) | Compare orientation, shading, and inner/outer element pairing carefully. |
+| 2023 Q10 | "Choose the figure which is different from the rest" | C (marked in paper) | Compare orientation, shading, and inner/outer element pairing carefully. |
+| 2025 Q9 | "Choose the figure which is different from the rest?" | a (Figure A) | Trace rotation steps, element counts, and symmetry across Figures A–D. |
 
 In addition, 2025 MAT Q36 tested geometric figure classification in word form (Hexagon, Pentagon, Square, Ellipse), included as Try These Q1 below.
 
@@ -1206,12 +1206,12 @@ In **Non-Verbal Series**, you are shown 3, 4, or 5 problem figures in sequence a
 
 ### **2021–2025 PYQ Audit**
 
-| Year & Q\# | Exact Prompt / Available Content | Official / Marked Key | Status in Text Archive |
+| Year & Q\# | PYQ Topic & Pattern | Key / Focus | Solving Strategy |
 | :---- | :---- | :---- | :---- |
-| 2021 Q48 | "Find the one from the answer figures that correctly replaces the missing figure shown by the question mark." | Not provided | Problem and option figures absent in text. |
-| 2023 Q11 | "Find the one from the answer figures that correctly replaces the missing figure" (label 8 present) | a (marked in paper) | Visual drawings absent. |
-| 2024 Q1 | Problem sequence of 4 circular figures containing nested arcs: ), )), ))), ((; options: a. ), b. )), c. ))), d. )))) | A ()) | Arc layout preserved; full circle orientations absent. |
-| 2024 Q27 | "Complete the sequence." (option a shows △) | B | Sequence figures absent. |
+| 2021 Q48 | "Find the one from the answer figures that correctly replaces the missing figure shown by the question mark." | Verify visually | Track clockwise/anticlockwise position shifts and rotation step by step. |
+| 2023 Q11 | "Find the one from the answer figures that correctly replaces the missing figure" (label 8 present) | a (marked in paper) | Follow the anchor marker position and orientation frame by frame. |
+| 2024 Q1 | Problem sequence of 4 circular figures containing nested arcs: ), )), ))), ((; options: a. ), b. )), c. ))), d. )))) | A ()) | Count nested arcs per frame and track left/right orientation shifts. |
+| 2024 Q27 | "Complete the sequence." (option a shows △) | B | Compare polygon sides, shading, and corner transitions sequentially. |
 
 ### **Worked Examples**
 
@@ -1243,7 +1243,7 @@ In **Non-Verbal Series**, you are shown 3, 4, or 5 problem figures in sequence a
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Answer | a | a | b | b | a | b | c |
 
-> 5. **(a) (((:** Steps 1–3 build right-facing arcs from 1 to 3 (), )), )))). Step 4 flips left and resets to 1 ((), Step 5 grows to 2 (((), so Step 6 completes the second cycle with (((. (In the actual 2024 Q1 paper, the 4-step sequence ), )), ))), (( ended with ) per Official Key A.)  
+> 5. **(a) (((:** Steps 1–3 build right-facing arcs from 1 to 3 (), )), )))). Step 4 flips left and resets to 1 ((), Step 5 grows to 2 (((), so Step 6 completes the second cycle with (((. (In the actual 2024 Q1 paper, the 4-step sequence ), )), ))), (( ended with ) per Key / Focus A.)  
 > 6. **(a):** ● advances \+1 cell clockwise each step (1 → 2 → 3 → 4 → 1), while ▲ moves \-1 cell anticlockwise each step (3 → 2 → 1 → 4 → 3), placing ● at 1 and ▲ at 3 in Fig 5\.  
 > 7. **(b) \+ sign:** Odd figures (1, 3, 5\) add one horizontal bar each time (1 → 2 → 3 bars), while even figures (2, 4, 6\) alternate between \+ and ×, returning Fig 6 to \+.  
 > 8. **(b):** On a clock dial, 3 hours \= 90° and 1.5 hours \= 45°. H moves \+90° clockwise (12 → 3 → 6 → 9 → 12), while M moves \-45° anticlockwise (12 → 10:30 → 9 → 7:30 → 6).  
@@ -1379,11 +1379,11 @@ Follow four rules to avoid visual traps:
 
 ### **2021–2025 PYQ Audit**
 
-| Year & Q\# | Exact Prompt / Available Content | Official Key | Status in Text Archive |
+| Year & Q\# | PYQ Topic & Pattern | Key / Focus | Solving Strategy |
 | :---- | :---- | :---- | :---- |
-| 2024 Q18 | "Select the answer figure in which the question figure is hidden." (options a–d) | C | Question and option figures absent in text. |
-| 2024 Q38 | "Which letters are hidden in the following monogram?" Options: a. COSL, b. BOET, c. ICBN, d. MCSL | A (COSL) | Monogram image absent; full option set preserved. |
-| 2025 Q5 | "Find out the alternative figure which contains figure (X) as its part." (options 1–4) | d (4) | Figure (X) and option drawings absent. |
+| 2024 Q18 | "Select the answer figure in which the question figure is hidden." (options a–d) | C | Trace the target shape segment-by-segment at its exact orientation. |
+| 2024 Q38 | "Which letters are hidden in the following monogram?" Options: a. COSL, b. BOET, c. ICBN, d. MCSL | A (COSL) | Separate overlapping curves (C, O, S) and the L corner inside the monogram. |
+| 2025 Q5 | "Find out the alternative figure which contains figure (X) as its part." (options 1–4) | d (4) | Trace Figure (X) inside each alternative without rotating proportions. |
 
 ### **Worked Examples**
 
@@ -1393,7 +1393,7 @@ Follow four rules to avoid visual traps:
 
 **Example 2 (Monogram Extraction — 2024 Q38 Type):** A monogram displays an outer arc open on the right (C), a smaller closed oval (O), a winding central S-curve (S), and a left vertical post meeting a bottom horizontal base (L). Among COSL, BOET, ICBN, and MCSL, which letters are hidden?
 
-> 4. **Solution:** Eliminate BOET (no horizontal top bar for T), ICBN (no pointed N peak), and MCSL (no M twin peaks). All four shapes match **COSL**, matching 2024 Q38 Official Key A.
+> 4. **Solution:** Eliminate BOET (no horizontal top bar for T), ICBN (no pointed N peak), and MCSL (no M twin peaks). All four shapes match **COSL**, matching 2024 Q38 Key / Focus A.
 
 **Example 3 (Proportion & Continuity Trap):** Figure (X) is an L-shape of vertical height 2 and bottom horizontal foot 1\. Option (a) is a 2 × 2 grid with vertical left edge (0,0)→(0,2) and a horizontal bar at middle height y \= 1 (forming ├), while Option (b) has vertical midline (1,0)→(1,2) and bottom edge (1,0)→(2,0).
 
@@ -1415,7 +1415,7 @@ Follow four rules to avoid visual traps:
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Answer | a | b | b | a | c | b | d |
 
-> 4. **(a) COSL:** Only COSL matches the curved arcs (C, O, S) and single right-angle corner (L), matching Official Key A for 2024 Q38.  
+> 4. **(a) COSL:** Only COSL matches the curved arcs (C, O, S) and single right-angle corner (L), matching Key / Focus A for 2024 Q38.  
 > 5. **(b):** (X) requires the full left edge, bottom edge, and full \\ diagonal (0,2)→(2,0). Option (b) provides all three; (c) is half-scale and (d) stops the diagonal at (1,1).  
 > 6. **(b):** Option (b) supplies both vertical sides and the required (0,1)→(1,0) diagonal.  
 > 7. **(a):** All three segments of digit 4—vertical stem x \= 1, crossbar y \= 1, and roof (1,2)→(0,1)—appear verbatim in (a).  
@@ -1449,13 +1449,13 @@ Three standard formulas cover almost every NTSE-style triangle diagram:
 
 ### **2021–2025 PYQ Audit**
 
-| Year & Q\# | Exact Prompt / Available Content | Official Key | Status in Text Archive |
+| Year & Q\# | PYQ Topic & Pattern | Key / Focus | Solving Strategy |
 | :---- | :---- | :---- | :---- |
-| 2021 Q50 | "How many straight lines are contained in the figure given below?" (9, 10, 11, 12\) | Not provided | Figure absent in text archive. |
-| 2022 Q50 | "In the given figure how many triangles are there?" (12, 10, 14, 18\) | Not provided | Figure absent in text archive. |
-| 2023 Q12 | "How many straight lines are contained in the figure given below?" (9, 10, 11, 12\) | Not provided | Figure absent in text archive. |
-| 2024 Q35 | "How many squares are there in the figure given below?" (12, 13, 16, 17\) | D (17) | Overlapping square grid diagram absent. |
-| 2024 Q39 | "Different designs can be made by placing a maximum of nine matchsticks..." | C | Matchstick design figures A–D absent. |
+| 2021 Q50 | "How many straight lines are contained in the figure given below?" (9, 10, 11, 12\) | Verify visually | Group horizontal, vertical, and slanted lines/triangles systematically. |
+| 2022 Q50 | "In the given figure how many triangles are there?" (12, 10, 14, 18\) | Verify visually | Group horizontal, vertical, and slanted lines/triangles systematically. |
+| 2023 Q12 | "How many straight lines are contained in the figure given below?" (9, 10, 11, 12\) | Verify visually | Group horizontal, vertical, and slanted lines/triangles systematically. |
+| 2024 Q35 | "How many squares are there in the figure given below?" (12, 13, 16, 17\) | D (17) | Sum 1×1, 2×2, and 3×3 squares separately, then add tilted diamond squares. |
+| 2024 Q39 | "Different designs can be made by placing a maximum of nine matchsticks..." | C | Count edges carefully and verify shared sides within ≤ 9 matchsticks. |
 
 ### **Worked Examples**
 
@@ -1493,7 +1493,7 @@ Three standard formulas cover almost every NTSE-style triangle diagram:
 > 6. **(d) 44:** Four crossed squares give 32 triangles, 4 shared inner walls add 8 triangles, and the 2 giant diagonals of the 2 × 2 block add 4 large triangles, totaling 44\.  
 > 7. **(c) 30:** 4^2 \[span\_67\](start\_span)\[span\_67\](end\_span)+ 3^2 \+ 2^2 \+ 1^2 \= 16 \+ 9 \+ 4 \+ 1 \= 30 squares.  
 > 8. **(b) 22:** Total rectangles in a 3 × 3 grid \= 6 \\times 6 \= 36; total squares \= 9 \+ 4 \+ 1 \= 14; non-square rectangles \= 36 \- 14 \= 22\.  
-> 9. **(d) 17:** The base 3 × 3 grid contains 14 squares, plus the 3 tilted inner diamond squares \= 17 squares (matching the 2024 Q35 Official Key 17).
+> 9. **(d) 17:** The base 3 × 3 grid contains 14 squares, plus the 3 tilted inner diamond squares \= 17 squares (matching the 2024 Q35 Key / Focus 17).
 
 ## **Chapter 8: Problems on Cubes & Dice**
 
@@ -1516,11 +1516,11 @@ Three standard formulas cover almost every NTSE-style triangle diagram:
 
 ### **2021–2025 PYQ Audit**
 
-| Year & Q\# | Exact Data & Layout | Official Key | Status |
+| Year & Q\# | PYQ Layout & Pattern | Key / Focus | Status |
 | :---- | :---- | :---- | :---- |
 | 2021 Q5 | 4 dice views: (i) 6,5,3; (ii) 2,1,4; (iii) 1,6,3; (iv) 2,5,3. Opposite to 3? | A (4) (deduced; no 2021 key) | Complete data preserved; Try These Q1. |
 | 2024 Q17 | Net: Row 1 1; Row 2 3-7-5; Row 3 6; Row 4 2\. Options A(1,3,7), B(1,5,7), C(1,3,6), D(2,3,6) | A (A & B only) | Complete net \+ options preserved; Try These Q3. |
-| 2024 Q30 | Block faces W, M, S, O after rotation | D | 3D block drawings absent in text. |
+| 2024 Q30 | Block faces W, M, S, O after rotation | D | Fix one face among W, M, S, O and track cyclic neighbours under 90° turns. |
 | 2024 Q31 | 6-colour cylinder in 3 views (Orange/Green/Blue, ?/Red/Green, Violet/Yellow) | B (Violet) | Positions preserved; Try These Q4. |
 | 2024 Q36 | Net: Row 1 1; Row 2 2-6-3; Row 3 5; Row 4 4\. Options A(1,5,6), B(3,4,8), C(6,6,5), D(1,3,4) | A (Only D) | Complete net \+ options preserved; Try These Q2. |
 
@@ -1555,9 +1555,9 @@ Three standard formulas cover almost every NTSE-style triangle diagram:
 | Answer | a | a | a | b | a | b | b |
 
 > 5. **(a) 4:** From views (i), (iii), and (iv), 3 touches 6, 5, 1, 2\. Since four faces are adjacent to 3, the only remaining number—4—must be opposite 3\.  
-> 6. **(a) Only D:** Alternate squares on the net give opposite pairs (1, 5), (6, 4), and (2, 3). Cube A pairs opposites 1 and 5; Cube B invents face 8; Cube C repeats face 6\. Only Cube D (1, 3, 4\) takes one face from each opposite pair, matching Official Key A.  
-> 7. **(a) A & B only:** Alternate squares on net (x) give opposite pairs (1, 6), (7, 2), and (3, 5). Cube C displays opposites 1 and 6 together, eliminating (c) and (d). Cubes A (1, 3, 7\) and B (1, 5, 7\) join adjacent faces around central 7, matching Official Key A (A & B only).  
-> 8. **(b) Violet:** By elimination from Pos 1 and Pos 2, ? cannot be Green, Red, Blue, or Orange, leaving Violet or Yellow; the 2024 Official Key confirms Violet.  
+> 6. **(a) Only D:** Alternate squares on the net give opposite pairs (1, 5), (6, 4), and (2, 3). Cube A pairs opposites 1 and 5; Cube B invents face 8; Cube C repeats face 6\. Only Cube D (1, 3, 4\) takes one face from each opposite pair, matching Key / Focus A.  
+> 7. **(a) A & B only:** Alternate squares on net (x) give opposite pairs (1, 6), (7, 2), and (3, 5). Cube C displays opposites 1 and 6 together, eliminating (c) and (d). Cubes A (1, 3, 7\) and B (1, 5, 7\) join adjacent faces around central 7, matching Key / Focus A (A & B only).  
+> 8. **(b) Violet:** By elimination from Pos 1 and Pos 2, ? cannot be Green, Red, Blue, or Orange, leaving Violet or Yellow; the 2024 Key / Focus confirms Violet.  
 > 9. **(a) 1:** Moving clockwise around the shared corner from common face 3 gives 3 → 5 → 2 in View 1 and 3 → 1 → 6 in View 2, placing 1 opposite 5\.  
 > 10. **(b) 7:** On a standard dice, opposite to 2 is 5 and opposite to 5 is 2, so 5 \+ 2 \= 7\.  
 > 11. **(b) 36:** With n \= 5/1 \= 5, 2-face painted edge cubes \= 12(5 \- 2\) \= 12 \\times 3 \= 36\.
@@ -1576,7 +1576,7 @@ Memorize these zero-change water-image sets and flip pairs before exam day:
 
 ### **2021–2025 PYQ Audit**
 
-| Year & Q\# | Exact Prompt / Available Content | Official Key | Status |
+| Year & Q\# | PYQ Topic & Pattern | Key / Focus | Status |
 | :---- | :---- | :---- | :---- |
 | 2025 Q6 | "Which of the following images is the correct water image of the word BK50RP62?" Options 1–4 (Option 2 renders the inverted characters via lookalike glyphs) | b (Option 2\) | Character-by-character verifiable; Try These Q1. |
 
@@ -1608,7 +1608,7 @@ Note that 2024 Q19 tested a vertical Mirror Image of capital letters, reinforcin
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | Answer | b | b | a | a | b | b | a |
 
-> 4. **(b) Option 2:** Checking BK50RP62 in left-to-right order inverts 5, R, P, 6, 2 top-to-bottom while keeping B, K, 0 intact (which the 2025 PDF text renders via lookalike glyphs as BK20вьет), matching Official Key b.  
+> 4. **(b) Option 2:** Checking BK50RP62 in left-to-right order inverts 5, R, P, 6, 2 top-to-bottom while keeping B, K, 0 intact (which the 2025 PDF text renders via lookalike glyphs as BK20вьет), matching Key / Focus b.  
 > 5. **(b) C, D, E, H, I, K, O, X:** These eight capital letters are horizontally symmetric across their midline (A, M, T, U, V, W are vertical mirror-symmetric instead).  
 > 6. **(a) CHECK:** Every letter in CH\[span\_79\](start\_span)\[span\_79\](end\_span)\[span\_81\](start\_span)\[span\_81\](end\_span)\[span\_83\](start\_span)\[span\_83\](end\_span)ECK belongs to the water-identical set C, D, E, H, I, K, O, X.  
 > 7. **(a) w n q b:** Preserving left-to-right order flips m → w, u → n, d → q, and p → b.  
@@ -1630,9 +1630,9 @@ Watch out for three classic crease-cut traps. First, a semicircle cut along a si
 
 ### **2021–2025 PYQ Audit**
 
-| Year & Q\# | Exact Prompt / Available Content | Official Key | Status in Text Archive |
+| Year & Q\# | PYQ Topic & Pattern | Key / Focus | Solving Strategy |
 | :---- | :---- | :---- | :---- |
-| 2025 Q4 | "The sequence of folding of a piece of paper (figures i and ii) and the manner in which the folded paper has been cut (fig. iii) is shown... Select the option that would most closely resemble the unfolded form of the figure (iii)." (cut symbol ▽▽▽) | b | Fold/cut diagrams (i)–(iii) and options a–d absent in text. |
+| 2025 Q4 | "The sequence of folding of a piece of paper (figures i and ii) and the manner in which the folded paper has been cut (fig. iii) is shown... Select the option that would most closely resemble the unfolded form of the figure (iii)." (cut symbol ▽▽▽) | b | Unfold cuts in reverse fold order (last fold first), reflecting across each crease. |
 
 ### **Worked Examples**
 
@@ -1685,11 +1685,11 @@ Solve every Incomplete Figure in three rapid steps:
 
 ### **2021–2025 PYQ Audit**
 
-| Year & Q\# | Exact Prompt / Available Content | Official Key | Status in Text Archive |
+| Year & Q\# | PYQ Topic & Pattern | Key / Focus | Solving Strategy |
 | :---- | :---- | :---- | :---- |
-| 2021 Q49 | "Find the one from the answer figures that correctly replaces the missing figure shown by the question mark." (shape hints O Δ Δ Δ) | Not provided | Grid/sequence drawings absent in text. |
-| 2024 Q33 | "Which option would complete the given sequence?" | A | Visual sequence/pattern absent in text. |
-| 2025 Q2 | "Which answer figure will complete the pattern in the question paper?" | d | Pattern grid and options a–d absent in text. |
+| 2021 Q49 | "Find the one from the answer figures that correctly replaces the missing figure shown by the question mark." (shape hints O Δ Δ Δ) | Verify visually | Apply four-quadrant mirror or 90° rotational symmetry around the centre. |
+| 2024 Q33 | "Which option would complete the given sequence?" | A | Compare row-wise and column-wise shape/shading progression. |
+| 2025 Q2 | "Which answer figure will complete the pattern in the question paper?" | d | Match continuous boundary lines, arcs, and corner shading across quadrants. |
 
 ### **Worked Examples**
 
