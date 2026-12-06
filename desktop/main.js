@@ -1,31 +1,68 @@
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, Menu, shell } = require("electron");
+const fs = require("fs");
 const path = require("path");
 
+const gotSingleLock = app.requestSingleInstanceLock();
+let mainWindow = null;
+
+function resolveIndexPath() {
+  const bundled = path.join(__dirname, "assets", "index.html");
+  if (fs.existsSync(bundled)) return bundled;
+  return path.join(__dirname, "..", "app", "src", "main", "assets", "index.html");
+}
+
 function createWindow() {
-  const win = new BrowserWindow({
+  Menu.setApplicationMenu(null);
+  mainWindow = new BrowserWindow({
     width: 1220,
     height: 820,
     minWidth: 390,
     minHeight: 600,
-    title: "AMP NTS 2026 Class 8 — Offline Prep Hub",
+    show: false,
+    backgroundColor: "#ffffff",
+    title: "AMP NTS 2026 — Offline Study Companion",
     icon: path.join(__dirname, "icon.ico"),
     autoHideMenuBar: true,
     webPreferences: {
       contextIsolation: true,
-      nodeIntegration: false
+      nodeIntegration: false,
+      sandbox: true,
+      spellcheck: false
     }
   });
 
-  win.loadFile(path.join(__dirname, "index.html"));
+  mainWindow.once("ready-to-show", () => {
+    if (mainWindow && !mainWindow.isDestroyed()) mainWindow.show();
+  });
+
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (typeof url === "string" && url.startsWith("https://")) {
+      shell.openExternal(url);
+    }
+    return { action: "deny" };
+  });
+
+  mainWindow.loadFile(resolveIndexPath());
 }
 
-app.whenReady().then(() => {
-  createWindow();
-  app.on("activate", () => {
-    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+if (!gotSingleLock) {
+  app.quit();
+} else {
+  app.on("second-instance", () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.focus();
+    }
   });
-});
 
-app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") app.quit();
-});
+  app.whenReady().then(() => {
+    createWindow();
+    app.on("activate", () => {
+      if (BrowserWindow.getAllWindows().length === 0) createWindow();
+    });
+  });
+
+  app.on("window-all-closed", () => {
+    if (process.platform !== "darwin") app.quit();
+  });
+}

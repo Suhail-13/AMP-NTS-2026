@@ -1,5 +1,5 @@
 @echo off
-set "HTML_PATH=%~dp0index.html"
+set "HTML_PATH=%~dp0..\app\src\main\assets\index.html"
 set "APP_URL=file:///%HTML_PATH:\=/%"
 
 if exist "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" (

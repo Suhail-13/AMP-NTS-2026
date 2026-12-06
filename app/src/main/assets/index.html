@@ -4110,7 +4110,7 @@ function getLocalDeviceInfo() {
     deviceName = `${browser} on iPad`;
   } else if (/Windows/i.test(ua)) {
     platform = "Windows";
-    deviceName = `${browser} on Windows`;
+    deviceName = /Electron/i.test(ua) ? "Windows Desktop App" : `${browser} on Windows`;
   } else if (/Macintosh|Mac OS/i.test(ua)) {
     platform = "macOS";
     deviceName = `${browser} on Mac`;

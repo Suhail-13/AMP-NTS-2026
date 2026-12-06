@@ -1,24 +1,30 @@
 {
-  "name": "amp-nts-2026-class8",
-  "version": "1.0.0",
-  "description": "AMP National Talent Search 2026 Class 8 - 100% Offline Study App",
+  "name": "amp-nts-2026",
+  "version": "5.0.0",
+  "description": "AMP National Talent Search 2026 (Class 8, Class 10 & UG) — Offline Study Companion",
   "main": "main.js",
   "scripts": {
-    "start": "electron .",
-    "build:win": "electron-builder --win portable"
+    "prepare:assets": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('assets',{recursive:true,force:true});fs.cpSync(p.join('..','app','src','main','assets'),'assets',{recursive:true});\"",
+    "start": "npm run prepare:assets && electron .",
+    "build:win": "npm run prepare:assets && electron-builder --win portable"
   },
   "devDependencies": {
     "electron": "^29.4.0",
     "electron-builder": "^24.13.3"
   },
   "build": {
-    "appId": "com.ampnts.class8prep",
-    "productName": "AMP NTS 2026 Class 8",
+    "appId": "com.ampnts.prep2026",
+    "productName": "AMP NTS 2026",
+    "asar": true,
+    "compression": "normal",
+    "electronLanguages": [
+      "en-US"
+    ],
     "files": [
       "main.js",
-      "index.html",
       "icon.ico",
-      "icon.png"
+      "icon.png",
+      "assets/**/*"
     ],
     "win": {
       "target": [
@@ -27,7 +33,7 @@
       "icon": "icon.ico"
     },
     "portable": {
-      "artifactName": "AMP-NTS-2026-Class8-Desktop.exe"
+      "artifactName": "AMP-NTS-2026-Desktop.exe"
     }
   }
 }
