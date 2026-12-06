@@ -1956,6 +1956,7 @@ function openSettingsModal(skipLoader = false) {
     if (openDevBtn) openDevBtn.addEventListener("click", openDevicesManagerPage);
     const curSess = getSupabaseSession();
     if (curSess && navigator.onLine) {
+      refreshAccountCloudMetadata();
       fetchUserDevices(curSess).then(rows => {
         const el = document.getElementById("settingsDevicesSummary");
         if (!el || !Array.isArray(rows)) return;
@@ -4337,19 +4338,95 @@ function getTodayKey() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
+function getAccountManualUsedKey(uid) {
+  return `amp_nts_acct_manual_used_${uid || "guest"}`;
+}
 function getManualSyncTracker() {
-  const today = getTodayKey();
+  const s = getSupabaseSession();
+  const key = getAccountManualUsedKey(s && s.user && s.user.id);
   try {
-    const raw = localStorage.getItem("amp_nts_manual_sync_v1");
-    if (raw) {
-      const obj = JSON.parse(raw);
-      if (obj && obj.date === today) return obj;
+    const raw = localStorage.getItem(key);
+    const parsed = Number(raw || 0);
+    if (!Number.isNaN(parsed) && parsed >= 0) {
+      return { count: Math.min(MANUAL_LIMIT_PER_24H, parsed) };
     }
   } catch (e) {}
-  return { date: today, count: 0 };
+  return { count: 0 };
 }
-function setManualSyncCount(cnt) {
-  localStorage.setItem("amp_nts_manual_sync_v1", JSON.stringify({ date: getTodayKey(), count: cnt }));
+function setManualSyncCount(cnt, uid = null) {
+  const s = getSupabaseSession();
+  const targetUid = uid || (s && s.user && s.user.id);
+  const clamped = Math.max(0, Math.min(MANUAL_LIMIT_PER_24H, Number(cnt) || 0));
+  try {
+    localStorage.setItem(getAccountManualUsedKey(targetUid), String(clamped));
+  } catch (e) {}
+}
+function getDeviceLastBackupKey() {
+  return `amp_nts_last_backup_at_${getLocalDeviceInfo().deviceId}`;
+}
+function setCurrentDeviceLastBackupTs(ts = Date.now()) {
+  try {
+    localStorage.setItem(getDeviceLastBackupKey(), String(ts));
+  } catch (e) {}
+}
+async function fetchAccountManualUsed(session) {
+  if (!session || !session.user || !session.user.id || !session.access_token) return getManualSyncTracker().count;
+  const uid = session.user.id;
+  try {
+    const rows = await sbFetch(`/rest/v1/accounts?id=eq.${uid}&select=manual_uploads_used&limit=1`, { method: "GET" }, session.access_token);
+    if (Array.isArray(rows) && rows.length > 0 && typeof rows[0].manual_uploads_used === "number") {
+      setManualSyncCount(rows[0].manual_uploads_used, uid);
+      return rows[0].manual_uploads_used;
+    }
+  } catch (err) {
+    try {
+      const logs = await sbFetch(`/rest/v1/daily_sync_logs?account_id=eq.${uid}&select=manual_sync_count`, { method: "GET" }, session.access_token);
+      if (Array.isArray(logs)) {
+        const total = logs.reduce((s, x) => s + (Number(x.manual_sync_count) || 0), 0);
+        setManualSyncCount(total, uid);
+        return total;
+      }
+    } catch (e2) {}
+  }
+  return getManualSyncTracker().count;
+}
+async function updateAccountManualUsed(session, newUsed) {
+  if (!session || !session.user || !session.user.id || !session.access_token) return;
+  const uid = session.user.id;
+  setManualSyncCount(newUsed, uid);
+  try {
+    await sbFetch(`/rest/v1/accounts?id=eq.${uid}`, {
+      method: "PATCH",
+      headers: { "Prefer": "return=minimal" },
+      body: JSON.stringify({ manual_uploads_used: newUsed })
+    }, session.access_token);
+  } catch (err) {}
+}
+function refreshCloudCounterUi() {
+  try {
+    const box = document.getElementById("cloudSyncSettingsBox");
+    if (box) {
+      box.innerHTML = renderCloudSyncPanelHtml();
+      wireCloudSyncSettingsEvents();
+    }
+    if (typeof renderReportsCloudSyncBar === "function") renderReportsCloudSyncBar();
+  } catch (e) {}
+}
+let accountMetaSyncInFlight = false;
+async function refreshAccountCloudMetadata() {
+  if (accountMetaSyncInFlight || !navigator.onLine) return;
+  const cur = getSupabaseSession();
+  if (!cur) return;
+  accountMetaSyncInFlight = true;
+  try {
+    const s = await ensureValidSession();
+    if (!s || !s.user || !s.user.id) return;
+    await fetchAccountManualUsed(s);
+    refreshCloudCounterUi();
+  } catch (e) {
+  } finally {
+    accountMetaSyncInFlight = false;
+  }
 }
 
 function formatSupabaseAuthError(status, rawMsg, path = "") {
@@ -5089,10 +5166,14 @@ function refreshActiveAppUi() {
 async function fetchAndMergeCloudData(session) {
   if (!session || !navigator.onLine) return;
   const uid = session.user.id;
-  const children = await sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token);
-  const reports = await sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token);
+  const [children, reports] = await Promise.all([
+    sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token),
+    sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
+  ]);
   applyCloudRecordsToLocal(children, reports);
+  await fetchAccountManualUsed(session);
   refreshActiveAppUi();
+  refreshCloudCounterUi();
   try { localStorage.setItem("amp_nts_last_sync_msg", "Your data has been synced"); } catch (e) {}
 }
 
@@ -5109,24 +5190,19 @@ async function restoreFromCloud() {
     sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token),
     sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
   ]);
+  await fetchAccountManualUsed(session);
   const hasChildren = Array.isArray(children) && children.length > 0;
   const hasReports = Array.isArray(reports) && reports.length > 0;
   if (!hasChildren && !hasReports) {
+    refreshCloudCounterUi();
     return { restored: false, message: "No cloud backup found yet for this account." };
   }
   applyCloudRecordsToLocal(children, reports);
   refreshActiveAppUi();
   try {
-    let newestTs = Number(localStorage.getItem("amp_nts_last_backup_at") || 0);
-    (reports || []).forEach(r => {
-      if (r && r.updated_at) {
-        const t = Date.parse(r.updated_at);
-        if (!Number.isNaN(t) && t > newestTs) newestTs = t;
-      }
-    });
-    if (newestTs > 0) localStorage.setItem("amp_nts_last_backup_at", String(newestTs));
     localStorage.setItem("amp_nts_last_sync_msg", "All classes restored from cloud!");
   } catch (e) {}
+  refreshCloudCounterUi();
   return { restored: true, message: "✓ All classes restored from cloud!" };
 }
 
@@ -5135,15 +5211,14 @@ async function syncAllToCloud(isAuto = false) {
   if (!session) throw new Error("Please sign in first.");
   if (!navigator.onLine) throw new Error("You are offline. Changes are saved locally.");
 
-  if (!isAuto) {
-    const tr = getManualSyncTracker();
-    if (tr.count >= MANUAL_LIMIT_PER_24H) {
-      throw new Error(`Daily manual upload limit reached (${MANUAL_LIMIT_PER_24H}/${MANUAL_LIMIT_PER_24H} used today).`);
-    }
+  const uid = session.user.id;
+  const latestUsed = await fetchAccountManualUsed(session);
+  if (!isAuto && latestUsed >= MANUAL_LIMIT_PER_24H) {
+    refreshCloudCounterUi();
+    throw new Error(`Account manual upload limit reached (${MANUAL_LIMIT_PER_24H}/${MANUAL_LIMIT_PER_24H} used). Restore and daily auto-sync remain active.`);
   }
 
   if (currentClassId && currentStudentId) saveState();
-  const uid = session.user.id;
 
   // Fetch latest cloud records across all classes & profiles first, then deep-merge with local device state
   const [remoteChildren, remoteReports] = await Promise.all([
@@ -5189,31 +5264,39 @@ async function syncAllToCloud(isAuto = false) {
     }, session.access_token);
   }
 
-  const tr = getManualSyncTracker();
-  const newCount = isAuto ? tr.count : (tr.count + 1);
-  if (!isAuto) setManualSyncCount(newCount);
+  let newTotalUsed = latestUsed;
+  if (!isAuto) {
+    newTotalUsed = latestUsed + 1;
+    await updateAccountManualUsed(session, newTotalUsed);
+  }
 
-  await sbFetch("/rest/v1/daily_sync_logs?on_conflict=account_id,sync_date", {
-    method: "POST",
-    headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
-    body: JSON.stringify({
-      account_id: uid,
-      sync_date: getTodayKey(),
-      manual_sync_count: newCount,
-      last_auto_sync_at: isAuto ? nowIso : undefined
-    })
-  }, session.access_token);
+  try {
+    await sbFetch("/rest/v1/daily_sync_logs?on_conflict=account_id,sync_date", {
+      method: "POST",
+      headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify({
+        account_id: uid,
+        sync_date: getTodayKey(),
+        manual_sync_count: newTotalUsed,
+        last_auto_sync_at: isAuto ? nowIso : undefined
+      })
+    }, session.access_token);
+  } catch (e) {}
 
-  if (isAuto) localStorage.setItem("amp_nts_last_auto_sync_date", getTodayKey());
-  localStorage.setItem("amp_nts_last_backup_at", String(Date.now()));
-  localStorage.setItem("amp_nts_last_sync_msg", "Your data has been synced");
+  if (isAuto) {
+    try { localStorage.setItem(`amp_nts_last_auto_sync_date_${uid}`, getTodayKey()); } catch (e) {}
+  }
+  setCurrentDeviceLastBackupTs(Date.now());
+  try { localStorage.setItem("amp_nts_last_sync_msg", "Your data has been synced"); } catch (e) {}
   refreshActiveAppUi();
+  refreshCloudCounterUi();
   return true;
 }
 
 function getFormattedLastBackup() {
-  const ts = Number(localStorage.getItem("amp_nts_last_backup_at") || 0);
-  if (!ts) return "Not backed up yet";
+  let ts = 0;
+  try { ts = Number(localStorage.getItem(getDeviceLastBackupKey()) || 0); } catch (e) {}
+  if (!ts) return "Not backed up yet on this device";
   const d = new Date(ts);
   return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", " +
          d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
@@ -5291,7 +5374,7 @@ function renderCloudSyncPanelHtml() {
         <button type="button" id="cloudSignOutBtn" class="btn btn-outline btn-sm" style="color:#0f172a;border-color:#cbd5e1;background:#ffffff;">Sign Out</button>
       </div>
       <div class="row-between" style="gap:8px;flex-wrap:wrap;">
-        <span style="font-size:11.5px;color:#475569;">Manual uploads: <strong>${left} / ${MANUAL_LIMIT_PER_24H} left</strong> (24h)</span>
+        <span style="font-size:11.5px;color:#475569;">Account manual uploads: <strong>${left} / ${MANUAL_LIMIT_PER_24H} left</strong></span>
         <div class="row" style="gap:6px;flex-wrap:wrap;">
           <button type="button" id="cloudRestoreNowBtn" class="btn btn-primary btn-sm" style="background:#1D4ED8;color:#ffffff;">Restore</button>
           <button type="button" id="cloudUploadNowBtn" class="btn btn-emerald btn-sm" ${left <= 0 ? 'disabled' : ''}>Upload My Data to Cloud</button>
@@ -5356,11 +5439,15 @@ function wireCloudSyncSettingsEvents() {
 function initCloudAutoSyncScheduler() {
   let autoSyncInFlight = false;
   const runGuardedAutoSync = () => {
-    if (autoSyncInFlight || !navigator.onLine || !getSupabaseSession()) return;
+    const s = getSupabaseSession();
+    if (autoSyncInFlight || !navigator.onLine || !s || !s.user || !s.user.id) return;
     autoSyncInFlight = true;
     syncAllToCloud(true)
       .then(() => {
-        localStorage.setItem("amp_nts_last_auto_backup_at", String(Date.now()));
+        try {
+          localStorage.setItem(`amp_nts_last_auto_sync_date_${s.user.id}`, getTodayKey());
+          localStorage.setItem("amp_nts_last_auto_backup_at", String(Date.now()));
+        } catch (e) {}
         if (typeof renderReportsCloudSyncBar === "function") renderReportsCloudSyncBar();
       })
       .catch(() => {})
@@ -5368,24 +5455,36 @@ function initCloudAutoSyncScheduler() {
   };
   const checkAutoSync = () => {
     const s = getSupabaseSession();
-    if (!s || !navigator.onLine || autoSyncInFlight) return;
+    if (!s || !s.user || !s.user.id || !navigator.onLine || autoSyncInFlight) return;
     const today = getTodayKey();
+    let lastSyncDate = "";
+    try {
+      lastSyncDate = localStorage.getItem(`amp_nts_last_auto_sync_date_${s.user.id}`) || "";
+    } catch (e) {}
+    if (lastSyncDate === today) return;
+
     const now = new Date();
     const mins = now.getHours() * 60 + now.getMinutes();
     if (mins <= 15) {
-      if (localStorage.getItem("amp_nts_last_auto_sync_date") === today) return;
-      const jitterMs = Math.floor(Math.random() * 45000);
+      // Default 12:00 AM - 12:15 AM scheduled daily merge-upload + auto-restore window
+      const jitterMs = Math.floor(Math.random() * 15000);
       setTimeout(runGuardedAutoSync, jitterMs);
     } else {
-      const lastAt = Number(localStorage.getItem("amp_nts_last_auto_backup_at") || 0);
-      if (!lastAt || (Date.now() - lastAt) >= 86400000) {
-        runGuardedAutoSync();
-      }
+      // Missed-window offline catch-up: immediately sync & restore upon opening/resuming/coming online
+      runGuardedAutoSync();
     }
   };
-  window.addEventListener("online", checkAutoSync);
+  const handleOnlineOrResume = () => {
+    refreshAccountCloudMetadata();
+    checkAutoSync();
+  };
+  window.addEventListener("online", handleOnlineOrResume);
+  window.addEventListener("focus", handleOnlineOrResume);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") handleOnlineOrResume();
+  });
   setInterval(checkAutoSync, 60000);
-  setTimeout(checkAutoSync, 3000);
+  setTimeout(handleOnlineOrResume, 1500);
 }
 </script>
 </body>

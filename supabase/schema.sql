@@ -8,8 +8,11 @@ create table if not exists public.accounts (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text not null,
   email text not null,
+  manual_uploads_used integer not null default 0,
   created_at timestamptz not null default now()
 );
+
+alter table public.accounts add column if not exists manual_uploads_used integer not null default 0;
 
 alter table public.accounts enable row level security;
 
