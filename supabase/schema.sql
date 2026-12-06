@@ -139,16 +139,23 @@ create table if not exists public.user_devices (
 
 create index if not exists idx_user_devices_user on public.user_devices(user_id);
 
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on table public.accounts, public.child_profiles, public.progress_reports, public.daily_sync_logs, public.user_devices to authenticated;
+
 alter table public.user_devices enable row level security;
 
+drop policy if exists "user_devices_select_own" on public.user_devices;
 create policy "user_devices_select_own" on public.user_devices
-  for select using (auth.uid() = user_id);
+  for select to authenticated using (auth.uid() = user_id);
 
+drop policy if exists "user_devices_insert_own" on public.user_devices;
 create policy "user_devices_insert_own" on public.user_devices
-  for insert with check (auth.uid() = user_id);
+  for insert to authenticated with check (auth.uid() = user_id);
 
+drop policy if exists "user_devices_update_own" on public.user_devices;
 create policy "user_devices_update_own" on public.user_devices
-  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+  for update to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
+drop policy if exists "user_devices_delete_own" on public.user_devices;
 create policy "user_devices_delete_own" on public.user_devices
-  for delete using (auth.uid() = user_id);
+  for delete to authenticated using (auth.uid() = user_id);

@@ -1,6 +1,15 @@
-const { app, BrowserWindow, Menu, shell } = require("electron");
+const { app, BrowserWindow, Menu, shell, ipcMain } = require("electron");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
+
+const desktopHostName = (process.env.COMPUTERNAME || os.hostname() || "").trim();
+ipcMain.on("amp-desktop-info-sync", (event) => {
+  event.returnValue = {
+    platform: process.platform === "darwin" ? "macOS" : (process.platform === "linux" ? "Linux" : "Windows"),
+    computerName: desktopHostName
+  };
+});
 
 const gotSingleLock = app.requestSingleInstanceLock();
 let mainWindow = null;
@@ -24,6 +33,7 @@ function createWindow() {
     icon: path.join(__dirname, "icon.ico"),
     autoHideMenuBar: true,
     webPreferences: {
+      preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

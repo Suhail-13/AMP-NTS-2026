@@ -52,8 +52,8 @@ jobs:
             TAG="v${VERSION_NAME}-b${VERSION_CODE}-win"
             TITLE="AMP NTS 2026 Desktop v${VERSION_NAME} (Build ${VERSION_CODE})"
           else
-            TAG="v5.0-b6-win"
-            TITLE="AMP NTS 2026 Desktop v5.0 (Build 6)"
+            TAG="v6.0-b7-win"
+            TITLE="AMP NTS 2026 Desktop v6.0 (Build 7)"
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
           echo "RELEASE_TITLE=$TITLE" >> "$GITHUB_ENV"

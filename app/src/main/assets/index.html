@@ -1228,7 +1228,8 @@ function saveState() {
       doubts: state.doubts,
       namazConfig: state.namazConfig,
       customPlanMap: state.customPlanMap,
-      strategyDismissed: state.strategyDismissed
+      strategyDismissed: state.strategyDismissed,
+      updatedAt: Date.now()
     }));
   } catch (e) {}
 }
@@ -1756,6 +1757,7 @@ function openNamazSlotBuilder(isFirstTime) {
       const total = Object.values(cfg.windows).reduce((s, a) => s + a.length, 0);
       if (total === 0) cfg.windows[cfg.startAnchor].push("After " + cfg.startAnchor.toUpperCase() + " Study Slot");
       cfg.configured = true;
+      cfg.updatedAt = Date.now();
       state.namazConfig = cfg;
       if (currentClassId === "class10" || currentClassId === "ug") {
         saveClassDefaultSlot(currentClassId, cfg);
@@ -3573,7 +3575,8 @@ function finalizeTestSubmission() {
     pct: Math.round((correct / qs.length) * 100),
     timeTakenSecs: elapsed, answers: { ...r.answers },
     questions: qs.map(q => ({ ...q })),
-    submittedAt: new Date().toLocaleString()
+    submittedAt: new Date().toLocaleString(),
+    submittedTs: Date.now()
   };
   saveState();
   const tid = r.testId;
@@ -4062,9 +4065,34 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-vOaG2jiIa69U_u6UozLiw_QwXf7LS6
 const SB_SESSION_KEY = "amp_nts_sb_session_v1";
 const DEVICE_ID_STORAGE_KEY = "amp_device_id";
 const LEGACY_DEVICE_ID_KEY = "amp_nts_device_id_v1";
+const DEVICE_MODEL_HINT_KEY = "amp_device_model_hint_v1";
 const DEVICE_PING_AT_KEY = "amp_nts_device_ping_at_v1";
+const DEVICE_NAME_SENT_KEY = "amp_nts_device_name_sent_v1";
 const MANUAL_LIMIT_PER_24H = 20;
 let _memDeviceIdFallback = "";
+let _memModelHintFallback = "";
+
+function getNativeAndroidModel() {
+  try {
+    if (hasAndroidNativeBridge() && typeof window.Android.getDeviceModel === "function") {
+      return String(window.Android.getDeviceModel() || "").trim();
+    }
+  } catch (e) {}
+  return "";
+}
+
+function getDesktopHostInfo() {
+  try {
+    if (typeof window !== "undefined" && window.ampDesktop && typeof window.ampDesktop === "object") {
+      return {
+        isDesktop: true,
+        platform: String(window.ampDesktop.platform || "Windows").trim(),
+        computerName: String(window.ampDesktop.computerName || "").trim()
+      };
+    }
+  } catch (e) {}
+  return { isDesktop: false, platform: "", computerName: "" };
+}
 
 function getLocalDeviceInfo() {
   let deviceId = "";
@@ -4082,8 +4110,15 @@ function getLocalDeviceInfo() {
     }
     deviceId = _memDeviceIdFallback;
   }
+
+  let cachedModelHint = _memModelHintFallback;
+  if (!cachedModelHint) {
+    try { cachedModelHint = (localStorage.getItem(DEVICE_MODEL_HINT_KEY) || "").trim(); } catch (e) {}
+  }
+
   const ua = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
   const isAndroidWv = hasAndroidNativeBridge() || /;\s*wv\)/i.test(ua);
+  const desktopHost = getDesktopHostInfo();
   const browser = /Edg\/|EdgA\/|EdgiOS\//i.test(ua)
     ? "Edge"
     : (/OPR\/|Opera/i.test(ua)
@@ -4095,30 +4130,61 @@ function getLocalDeviceInfo() {
           : (/Chrome\/|CriOS/i.test(ua)
             ? "Chrome"
             : (/Safari/i.test(ua) ? "Safari" : "Browser")))));
+
   let platform = "Web";
-  let deviceName = `${browser} on Web`;
-  if (/Android/i.test(ua) || hasAndroidNativeBridge()) {
+  let deviceName = `${browser} Browser`;
+
+  if (desktopHost.isDesktop || /Electron/i.test(ua)) {
+    platform = desktopHost.platform || (/Macintosh|Mac OS/i.test(ua) ? "macOS" : (/Linux/i.test(ua) ? "Linux" : "Windows"));
+    if (platform === "Windows") {
+      deviceName = desktopHost.computerName ? `Windows Laptop (${desktopHost.computerName})` : "Windows Desktop App";
+    } else {
+      deviceName = desktopHost.computerName ? `${platform} Desktop (${desktopHost.computerName})` : `${platform} Desktop App`;
+    }
+  } else if (/Android/i.test(ua) || hasAndroidNativeBridge()) {
     platform = "Android";
+    const nativeModel = getNativeAndroidModel();
     const m = ua.match(/Android[^;)]+;\s*([^)]+)\)/i);
-    const model = (m && m[1]) ? m[1].replace(/;\s*wv/i, "").replace(/Build\/[^\s;)]+/i, "").trim() : "";
-    deviceName = isAndroidWv ? (model ? `${model} (Android Device)` : "Android Device") : `${browser} on Android`;
+    const uaRawModel = (m && m[1]) ? m[1].replace(/;\s*wv/i, "").replace(/Build\/[^\s;)]+/i, "").trim() : "";
+    const uaModel = (uaRawModel && !/^K$/i.test(uaRawModel)) ? uaRawModel : "";
+    const bestModel = nativeModel || cachedModelHint || uaModel;
+    if (isAndroidWv) {
+      deviceName = bestModel ? `Android Phone (${bestModel})` : "Android Phone";
+    } else {
+      deviceName = bestModel ? `Mobile Browser (${bestModel})` : `${browser} Mobile (Android)`;
+    }
   } else if (/iPhone/i.test(ua)) {
     platform = "iOS";
-    deviceName = `${browser} on iPhone`;
+    deviceName = `iPhone (${browser})`;
   } else if (/iPad/i.test(ua)) {
     platform = "iOS";
-    deviceName = `${browser} on iPad`;
+    deviceName = `iPad (${browser})`;
   } else if (/Windows/i.test(ua)) {
     platform = "Windows";
-    deviceName = /Electron/i.test(ua) ? "Windows Desktop App" : `${browser} on Windows`;
+    deviceName = cachedModelHint ? `Windows PC (${cachedModelHint} · ${browser})` : `Windows PC (${browser})`;
   } else if (/Macintosh|Mac OS/i.test(ua)) {
     platform = "macOS";
-    deviceName = `${browser} on Mac`;
+    deviceName = `Mac (${browser})`;
   } else if (/Linux/i.test(ua)) {
     platform = "Linux";
-    deviceName = `${browser} on Linux`;
+    deviceName = `Linux Device (${browser})`;
   }
-  return { deviceId, deviceName: deviceName || "Web Device", platform: platform || "Web" };
+
+  return { deviceId, deviceName: deviceName || "Study Device", platform: platform || "Web" };
+}
+
+async function resolveDescriptiveDeviceInfo() {
+  try {
+    if (typeof navigator !== "undefined" && navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === "function") {
+      const hints = await navigator.userAgentData.getHighEntropyValues(["model", "platform"]);
+      const mdl = hints && hints.model ? String(hints.model).trim() : "";
+      if (mdl && !/^K$/i.test(mdl)) {
+        _memModelHintFallback = mdl;
+        try { localStorage.setItem(DEVICE_MODEL_HINT_KEY, mdl); } catch (e) {}
+      }
+    }
+  } catch (e) {}
+  return getLocalDeviceInfo();
 }
 
 async function registerCurrentDeviceSession(sessionUser, explicitToken = null) {
@@ -4128,7 +4194,7 @@ async function registerCurrentDeviceSession(sessionUser, explicitToken = null) {
     const uid = (userObj && userObj.id) || (storedSess && storedSess.user && storedSess.user.id) || null;
     const token = explicitToken || (sessionUser && sessionUser.access_token) || (storedSess && storedSess.access_token) || null;
     if (!uid || !token) return;
-    const info = getLocalDeviceInfo();
+    const info = await resolveDescriptiveDeviceInfo();
     const nowIso = new Date().toISOString();
     await sbFetch("/rest/v1/user_devices?on_conflict=user_id,device_id", {
       method: "POST",
@@ -4143,7 +4209,10 @@ async function registerCurrentDeviceSession(sessionUser, explicitToken = null) {
         logged_out_at: null
       })
     }, token);
-    try { localStorage.setItem(DEVICE_PING_AT_KEY, String(Date.now())); } catch (e) {}
+    try {
+      localStorage.setItem(DEVICE_PING_AT_KEY, String(Date.now()));
+      localStorage.setItem(DEVICE_NAME_SENT_KEY, info.deviceName);
+    } catch (e) {}
   } catch (err) {
     console.error("[AMP NTS] registerCurrentDeviceSession error:", err);
   }
@@ -4222,11 +4291,17 @@ async function checkRemoteDeviceRevocation() {
       return;
     }
     if (Array.isArray(rows) && rows.length === 0) {
-      await registerCurrentDevice(s);
+      await registerCurrentDeviceSession(s);
     } else if (Array.isArray(rows) && rows.length > 0 && rows[0].is_active === true) {
-      const lastPing = Number(localStorage.getItem(DEVICE_PING_AT_KEY) || 0);
-      if (Date.now() - lastPing > 300000) {
-        await registerCurrentDevice(s);
+      let lastPing = 0;
+      let lastSentName = "";
+      try {
+        lastPing = Number(localStorage.getItem(DEVICE_PING_AT_KEY) || 0);
+        lastSentName = localStorage.getItem(DEVICE_NAME_SENT_KEY) || "";
+      } catch (e) {}
+      const resolvedInfo = await resolveDescriptiveDeviceInfo();
+      if (resolvedInfo.deviceName !== lastSentName || (Date.now() - lastPing > 300000)) {
+        await registerCurrentDeviceSession(s);
       }
     }
   } catch (e) {
@@ -4816,57 +4891,243 @@ async function upsertAccountRow(session, fullName) {
   }, session.access_token);
 }
 
-async function fetchAndMergeCloudData(session) {
-  if (!session || !navigator.onLine) return;
-  const uid = session.user.id;
-  const children = await sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token);
-  const reports = await sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token);
+function mergeBooleanTrueMaps(remMap, locMap) {
+  const out = {};
+  const srcA = (remMap && typeof remMap === "object") ? remMap : {};
+  const srcB = (locMap && typeof locMap === "object") ? locMap : {};
+  Object.keys(srcA).forEach(k => { if (srcA[k]) out[k] = true; });
+  Object.keys(srcB).forEach(k => { if (srcB[k]) out[k] = true; });
+  return out;
+}
+
+function getRecordTimestamp(rec) {
+  if (!rec || typeof rec !== "object") return 0;
+  if (typeof rec.submittedTs === "number" && rec.submittedTs > 0) return rec.submittedTs;
+  if (typeof rec.updatedAt === "number" && rec.updatedAt > 0) return rec.updatedAt;
+  if (typeof rec.ts === "number" && rec.ts > 0) return rec.ts;
+  if (rec.submittedAt) {
+    const parsed = Date.parse(rec.submittedAt);
+    if (!Number.isNaN(parsed)) return parsed;
+  }
+  return 0;
+}
+
+function mergeProfilePayloads(loc, rem, classId) {
+  const l = (loc && typeof loc === "object") ? loc : null;
+  const r = (rem && typeof rem === "object") ? rem : null;
+  if (!l) return r ? Object.assign({}, r) : {};
+  if (!r) return Object.assign({}, l);
+
+  const lTs = getRecordTimestamp(l);
+  const rTs = getRecordTimestamp(r);
+  const preferLocal = lTs >= rTs;
+
+  const mergedAttempts = {};
+  const remAtt = (r.attempts && typeof r.attempts === "object") ? r.attempts : {};
+  const locAtt = (l.attempts && typeof l.attempts === "object") ? l.attempts : {};
+  Array.from(new Set([...Object.keys(remAtt), ...Object.keys(locAtt)])).forEach(tid => {
+    const ra = remAtt[tid];
+    const la = locAtt[tid];
+    if (ra && la) {
+      mergedAttempts[tid] = (getRecordTimestamp(la) >= getRecordTimestamp(ra)) ? la : ra;
+    } else {
+      mergedAttempts[tid] = la || ra;
+    }
+  });
+
+  const mergedTry = {};
+  const remTry = (r.tryThese && typeof r.tryThese === "object") ? r.tryThese : {};
+  const locTry = (l.tryThese && typeof l.tryThese === "object") ? l.tryThese : {};
+  Array.from(new Set([...Object.keys(remTry), ...Object.keys(locTry)])).forEach(k => {
+    const rt = remTry[k];
+    const lt = locTry[k];
+    if (rt && lt) {
+      const rTime = getRecordTimestamp(rt);
+      const lTime = getRecordTimestamp(lt);
+      if (lTime !== rTime) mergedTry[k] = (lTime > rTime) ? lt : rt;
+      else mergedTry[k] = ((lt.attempts || 0) >= (rt.attempts || 0)) ? lt : rt;
+    } else {
+      mergedTry[k] = lt || rt;
+    }
+  });
+
+  const mergedRetakes = {};
+  const remRet = (r.quizRetakeCounts && typeof r.quizRetakeCounts === "object") ? r.quizRetakeCounts : {};
+  const locRet = (l.quizRetakeCounts && typeof l.quizRetakeCounts === "object") ? l.quizRetakeCounts : {};
+  Array.from(new Set([...Object.keys(remRet), ...Object.keys(locRet)])).forEach(k => {
+    mergedRetakes[k] = Math.max(Number(remRet[k]) || 0, Number(locRet[k]) || 0);
+  });
+
+  const seenSet = new Set([
+    ...(Array.isArray(r.seenQuizQs) ? r.seenQuizQs : []),
+    ...(Array.isArray(l.seenQuizQs) ? l.seenQuizQs : [])
+  ]);
+
+  const doubtMap = {};
+  [...(Array.isArray(r.doubts) ? r.doubts : []), ...(Array.isArray(l.doubts) ? l.doubts : [])].forEach(d => {
+    if (!d || typeof d !== "object") return;
+    const dk = d.id || `${d.subject || ""}::${d.title || d.q || JSON.stringify(d)}`;
+    doubtMap[dk] = d;
+  });
+
+  const mergedCustomPlan = {};
+  const remCpm = (r.customPlanMap && typeof r.customPlanMap === "object") ? r.customPlanMap : {};
+  const locCpm = (l.customPlanMap && typeof l.customPlanMap === "object") ? l.customPlanMap : {};
+  Array.from(new Set([...Object.keys(remCpm), ...Object.keys(locCpm)])).forEach(k => {
+    const seenMod = new Set();
+    const arr = [];
+    [...(Array.isArray(remCpm[k]) ? remCpm[k] : []), ...(Array.isArray(locCpm[k]) ? locCpm[k] : [])].forEach(pair => {
+      if (Array.isArray(pair) && pair[0] && !seenMod.has(pair[0])) {
+        seenMod.add(pair[0]);
+        arr.push(pair);
+      }
+    });
+    if (arr.length) mergedCustomPlan[k] = arr;
+  });
+
+  let mergedNamaz = l.namazConfig || r.namazConfig;
+  if (classId === "class10" || classId === "ug") {
+    const locSaved = isSavedSlotConfig(l.namazConfig);
+    const remSaved = isSavedSlotConfig(r.namazConfig);
+    if (locSaved && remSaved) {
+      const lSlotTs = (l.namazConfig && l.namazConfig.updatedAt) || lTs;
+      const rSlotTs = (r.namazConfig && r.namazConfig.updatedAt) || rTs;
+      mergedNamaz = (lSlotTs >= rSlotTs) ? l.namazConfig : r.namazConfig;
+    } else if (locSaved) {
+      mergedNamaz = l.namazConfig;
+    } else if (remSaved) {
+      mergedNamaz = r.namazConfig;
+    }
+  } else if (l.namazConfig && r.namazConfig) {
+    const lSlotTs = l.namazConfig.updatedAt || lTs;
+    const rSlotTs = r.namazConfig.updatedAt || rTs;
+    mergedNamaz = (lSlotTs >= rSlotTs) ? l.namazConfig : r.namazConfig;
+  }
+
+  return Object.assign({}, preferLocal ? r : l, preferLocal ? l : r, {
+    studentName: (preferLocal ? (l.studentName || r.studentName) : (r.studentName || l.studentName)) || "",
+    slotsChecked: mergeBooleanTrueMaps(r.slotsChecked, l.slotsChecked),
+    topicsDone: mergeBooleanTrueMaps(r.topicsDone, l.topicsDone),
+    revisionsDone: mergeBooleanTrueMaps(r.revisionsDone, l.revisionsDone),
+    attempts: mergedAttempts,
+    tryThese: mergedTry,
+    seenQuizQs: Array.from(seenSet).slice(-500),
+    quizRetakeCounts: mergedRetakes,
+    doubts: Object.values(doubtMap),
+    customPlanMap: mergedCustomPlan,
+    namazConfig: mergedNamaz,
+    strategyDismissed: Boolean(l.strategyDismissed || r.strategyDismissed),
+    updatedAt: Math.max(lTs, rTs, Date.now())
+  });
+}
+
+function applyCloudRecordsToLocal(children, reports) {
   if (Array.isArray(children)) {
     ["class8", "class10", "ug"].forEach(cid => {
       const localList = getProfiles(cid);
       const map = {};
-      localList.forEach(p => { map[p.id] = p; });
+      localList.forEach(p => { if (p && p.id) map[p.id] = p; });
       children.filter(c => c.class_id === cid).forEach(c => {
-        if (!map[c.id]) map[c.id] = { id: c.id, name: c.child_name };
+        if (c && c.id && !map[c.id]) map[c.id] = { id: c.id, name: c.child_name };
       });
       const merged = Object.values(map);
       if (merged.length > 0) {
-        const activeId = localStorage.getItem(`amp_nts_active_${cid}`) || merged[0].id;
+        let activeId = null;
+        try { activeId = localStorage.getItem(`amp_nts_active_${cid}`); } catch (e) {}
+        if (!activeId || !merged.some(p => p.id === activeId)) activeId = merged[0].id;
         saveProfiles(cid, merged, activeId);
       }
     });
   }
   if (Array.isArray(reports)) {
     reports.forEach(r => {
-      if (r.progress_data && typeof r.progress_data === "object") {
+      if (r && r.progress_data && typeof r.progress_data === "object") {
         const key = getProfileKey(r.class_id, r.child_id);
-        const existingRaw = localStorage.getItem(key);
-        if (!existingRaw) {
-          localStorage.setItem(key, JSON.stringify(r.progress_data));
-        } else {
-          try {
-            const loc = JSON.parse(existingRaw);
-            const rem = r.progress_data;
-            const merged = Object.assign({}, rem, loc, {
-              slotsChecked: Object.assign({}, rem.slotsChecked || {}, loc.slotsChecked || {}),
-              topicsDone: Object.assign({}, rem.topicsDone || {}, loc.topicsDone || {}),
-              revisionsDone: Object.assign({}, rem.revisionsDone || {}, loc.revisionsDone || {}),
-              attempts: Object.assign({}, rem.attempts || {}, loc.attempts || {}),
-              tryThese: Object.assign({}, rem.tryThese || {}, loc.tryThese || {}),
-              namazConfig: (r.class_id === "class10" || r.class_id === "ug")
-                ? (isSavedSlotConfig(loc.namazConfig) ? loc.namazConfig : (rem.namazConfig || loc.namazConfig))
-                : (loc.namazConfig || rem.namazConfig)
-            });
-            if ((r.class_id === "class10" || r.class_id === "ug") && isSavedSlotConfig(merged.namazConfig)) {
-              saveClassDefaultSlot(r.class_id, merged.namazConfig);
-            }
-            localStorage.setItem(key, JSON.stringify(merged));
-          } catch (e) {}
+        let merged = null;
+        try {
+          const existingRaw = localStorage.getItem(key);
+          const loc = existingRaw ? JSON.parse(existingRaw) : null;
+          merged = mergeProfilePayloads(loc, r.progress_data, r.class_id);
+          localStorage.setItem(key, JSON.stringify(merged));
+        } catch (e) {}
+        if (merged && (r.class_id === "class10" || r.class_id === "ug") && isSavedSlotConfig(merged.namazConfig)) {
+          saveClassDefaultSlot(r.class_id, merged.namazConfig);
         }
       }
     });
   }
-  localStorage.setItem("amp_nts_last_sync_msg", "Your data has been synced");
+}
+
+function refreshActiveAppUi() {
+  refreshGatewayCounts();
+  if (!currentClassId || !APP_DATA) return;
+  const profiles = getProfiles(currentClassId);
+  if (profiles.length > 0) {
+    let target = profiles.find(p => p.id === currentStudentId);
+    if (!target) {
+      let lastId = null;
+      try { lastId = localStorage.getItem(`amp_nts_active_${currentClassId}`); } catch (e) {}
+      target = profiles.find(p => p.id === lastId) || profiles[0];
+    }
+    if (target) {
+      currentStudentId = target.id;
+      loadStudentState(currentClassId, target.id, target.name);
+      updateHeaderAndHero();
+    }
+  }
+  if (state.activeDayNum && APP_DATA.schedule) {
+    const d = APP_DATA.schedule.find(x => x.day === state.activeDayNum);
+    if (d) renderDayDetailContent(d);
+  } else if (state.activeTab === "plan") renderPlan();
+  else if (state.activeTab === "doubts") renderDoubtsTab();
+  else if (state.activeTab === "revision") renderRevisionTab();
+  else if (state.activeTab === "quizzes") renderQuizzes();
+  else if (state.activeTab === "exams") renderExams();
+  else if (state.activeTab === "reports") renderReportsDashboard();
+}
+
+async function fetchAndMergeCloudData(session) {
+  if (!session || !navigator.onLine) return;
+  const uid = session.user.id;
+  const children = await sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token);
+  const reports = await sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token);
+  applyCloudRecordsToLocal(children, reports);
+  refreshActiveAppUi();
+  try { localStorage.setItem("amp_nts_last_sync_msg", "Your data has been synced"); } catch (e) {}
+}
+
+async function restoreFromCloud() {
+  const session = await ensureValidSession();
+  if (!session || !session.user || !session.user.id) {
+    throw new Error("Please sign in first to restore from cloud.");
+  }
+  if (!navigator.onLine) {
+    throw new Error("You are offline. Connect to the Internet and tap Restore again.");
+  }
+  const uid = session.user.id;
+  const [children, reports] = await Promise.all([
+    sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token),
+    sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
+  ]);
+  const hasChildren = Array.isArray(children) && children.length > 0;
+  const hasReports = Array.isArray(reports) && reports.length > 0;
+  if (!hasChildren && !hasReports) {
+    return { restored: false, message: "No cloud backup found yet for this account." };
+  }
+  applyCloudRecordsToLocal(children, reports);
+  refreshActiveAppUi();
+  try {
+    let newestTs = Number(localStorage.getItem("amp_nts_last_backup_at") || 0);
+    (reports || []).forEach(r => {
+      if (r && r.updated_at) {
+        const t = Date.parse(r.updated_at);
+        if (!Number.isNaN(t) && t > newestTs) newestTs = t;
+      }
+    });
+    if (newestTs > 0) localStorage.setItem("amp_nts_last_backup_at", String(newestTs));
+    localStorage.setItem("amp_nts_last_sync_msg", "All classes restored from cloud!");
+  } catch (e) {}
+  return { restored: true, message: "✓ All classes restored from cloud!" };
 }
 
 async function syncAllToCloud(isAuto = false) {
@@ -4883,24 +5144,33 @@ async function syncAllToCloud(isAuto = false) {
 
   if (currentClassId && currentStudentId) saveState();
   const uid = session.user.id;
+
+  // Fetch latest cloud records across all classes & profiles first, then deep-merge with local device state
+  const [remoteChildren, remoteReports] = await Promise.all([
+    sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token),
+    sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
+  ]);
+  applyCloudRecordsToLocal(remoteChildren, remoteReports);
+
   const childRows = [];
   const reportRows = [];
+  const nowIso = new Date().toISOString();
   ["class8", "class10", "ug"].forEach(cid => {
     getProfiles(cid).forEach(p => {
-      childRows.push({ id: p.id, account_id: uid, child_name: p.name, class_id: cid, updated_at: new Date().toISOString() });
-      const raw = localStorage.getItem(getProfileKey(cid, p.id));
-      if (raw) {
-        try {
+      childRows.push({ id: p.id, account_id: uid, child_name: p.name, class_id: cid, updated_at: nowIso });
+      try {
+        const raw = localStorage.getItem(getProfileKey(cid, p.id));
+        if (raw) {
           reportRows.push({
             id: `${cid}_${p.id}`,
             child_id: p.id,
             account_id: uid,
             class_id: cid,
             progress_data: JSON.parse(raw),
-            updated_at: new Date().toISOString()
+            updated_at: nowIso
           });
-        } catch (e) {}
-      }
+        }
+      } catch (e) {}
     });
   });
 
@@ -4930,13 +5200,14 @@ async function syncAllToCloud(isAuto = false) {
       account_id: uid,
       sync_date: getTodayKey(),
       manual_sync_count: newCount,
-      last_auto_sync_at: isAuto ? new Date().toISOString() : undefined
+      last_auto_sync_at: isAuto ? nowIso : undefined
     })
   }, session.access_token);
 
   if (isAuto) localStorage.setItem("amp_nts_last_auto_sync_date", getTodayKey());
   localStorage.setItem("amp_nts_last_backup_at", String(Date.now()));
   localStorage.setItem("amp_nts_last_sync_msg", "Your data has been synced");
+  refreshActiveAppUi();
   return true;
 }
 
@@ -5019,9 +5290,12 @@ function renderCloudSyncPanelHtml() {
         </div>
         <button type="button" id="cloudSignOutBtn" class="btn btn-outline btn-sm" style="color:#0f172a;border-color:#cbd5e1;background:#ffffff;">Sign Out</button>
       </div>
-      <div class="row-between">
+      <div class="row-between" style="gap:8px;flex-wrap:wrap;">
         <span style="font-size:11.5px;color:#475569;">Manual uploads: <strong>${left} / ${MANUAL_LIMIT_PER_24H} left</strong> (24h)</span>
-        <button type="button" id="cloudUploadNowBtn" class="btn btn-emerald btn-sm" ${left <= 0 ? 'disabled' : ''}>Upload My Data to Cloud</button>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <button type="button" id="cloudRestoreNowBtn" class="btn btn-primary btn-sm" style="background:#1D4ED8;color:#ffffff;">Restore</button>
+          <button type="button" id="cloudUploadNowBtn" class="btn btn-emerald btn-sm" ${left <= 0 ? 'disabled' : ''}>Upload My Data to Cloud</button>
+        </div>
       </div>
     </div>`;
 }
@@ -5037,18 +5311,43 @@ function wireCloudSyncSettingsEvents() {
     await handleManualSignOut();
     openSettingsModal(true);
   };
+  const restBtn = document.getElementById("cloudRestoreNowBtn");
   const upBtn = document.getElementById("cloudUploadNowBtn");
+  if (restBtn) {
+    restBtn.onclick = async () => {
+      const st = document.getElementById("cloudSyncStatusLine");
+      restBtn.disabled = true;
+      if (upBtn) upBtn.disabled = true;
+      if (st) { st.style.color = "#475569"; st.textContent = "Restoring..."; }
+      try {
+        const res = await restoreFromCloud();
+        if (res && res.restored) {
+          openSettingsModal(true);
+        } else {
+          if (st) { st.style.color = "#b45309"; st.textContent = (res && res.message) || "No cloud backup found yet."; }
+          restBtn.disabled = false;
+          if (upBtn) upBtn.disabled = getManualSyncTracker().count >= MANUAL_LIMIT_PER_24H;
+        }
+      } catch (err) {
+        if (st) { st.style.color = "#dc2626"; st.textContent = (err && err.message) ? err.message : "Could not restore from cloud."; }
+        restBtn.disabled = false;
+        if (upBtn) upBtn.disabled = getManualSyncTracker().count >= MANUAL_LIMIT_PER_24H;
+      }
+    };
+  }
   if (upBtn) {
     upBtn.onclick = async () => {
       const st = document.getElementById("cloudSyncStatusLine");
       upBtn.disabled = true;
-      if (st) { st.style.color = "#475569"; st.textContent = "Syncing..."; }
+      if (restBtn) restBtn.disabled = true;
+      if (st) { st.style.color = "#475569"; st.textContent = "Syncing & merging..."; }
       try {
         await syncAllToCloud(false);
         openSettingsModal(true);
       } catch (err) {
         if (st) { st.style.color = "#dc2626"; st.textContent = err.message; }
-        upBtn.disabled = false;
+        upBtn.disabled = getManualSyncTracker().count >= MANUAL_LIMIT_PER_24H;
+        if (restBtn) restBtn.disabled = false;
       }
     };
   }

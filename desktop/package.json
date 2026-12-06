@@ -1,6 +1,6 @@
 {
   "name": "amp-nts-2026",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "description": "AMP National Talent Search 2026 (Class 8, Class 10 & UG) — Offline Study Companion",
   "main": "main.js",
   "scripts": {
@@ -22,6 +22,7 @@
     ],
     "files": [
       "main.js",
+      "preload.js",
       "icon.ico",
       "icon.png",
       "assets/**/*"

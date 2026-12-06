@@ -89,8 +89,8 @@ jobs:
               TAG="v${VERSION_NAME}"
               TITLE="v${VERSION_NAME}"
             else
-              TAG="v5.0-b6"
-              TITLE="v5.0 (Build 6)"
+              TAG="v6.0-b7"
+              TITLE="v6.0 (Build 7)"
             fi
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"

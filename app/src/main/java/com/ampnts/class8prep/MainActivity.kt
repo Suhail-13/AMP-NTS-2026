@@ -1,8 +1,10 @@
 package com.ampnts.class8prep
 
 import android.annotation.SuppressLint
+import android.os.Build
 import android.os.Bundle
 import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -40,6 +42,18 @@ class MainActivity : AppCompatActivity() {
 
         webView.webViewClient = WebViewClient()
         webView.webChromeClient = WebChromeClient()
+        webView.addJavascriptInterface(object {
+            @JavascriptInterface
+            fun getDeviceModel(): String {
+                val mfr = (Build.MANUFACTURER ?: "").trim()
+                val mdl = (Build.MODEL ?: "").trim()
+                return when {
+                    mdl.isEmpty() -> mfr
+                    mfr.isNotEmpty() && !mdl.startsWith(mfr, ignoreCase = true) -> "$mfr $mdl"
+                    else -> mdl
+                }
+            }
+        }, "Android")
 
         // Loads 100% offline bundled HTML app from assets/index.html
         webView.loadUrl("file:///android_asset/index.html")
