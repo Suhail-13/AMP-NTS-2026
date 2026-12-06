@@ -393,21 +393,33 @@
     body.night-comfort .rep-opt.right { color: #6ee7b7; }
     .rep-opt.wrong { border-color: #fb7185; background: var(--rose-bg); color: var(--rose); font-weight: 600; }
 
-    /* Modal & Overlays + Play Store / Google-Like Smooth Transitions */
+    /* Modal & Overlays + Smooth Open/Close Animations */
     @keyframes psFadeSlideIn {
       from { opacity: 0; transform: translateY(10px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes psFadeSlideOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(8px) scale(0.99); }
     }
     @keyframes psModalPop {
       from { opacity: 0; transform: translateY(14px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    main > section:not(.hidden), .welcome-card {
+    @keyframes psModalOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(10px) scale(0.97); }
+    }
+    main > section:not(.hidden), .welcome-card, .welcome-overlay:not(.hidden), details.syl-acc[open] > .syl-body {
       animation: psFadeSlideIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
       will-change: transform, opacity;
     }
+    .ps-closing {
+      animation: psFadeSlideOut 170ms cubic-bezier(0.4, 0, 1, 1) both !important;
+      pointer-events: none;
+    }
     .modal-bg {
-      position: fixed; inset: 0; z-index: 70; background: rgba(15, 23, 42, 0.65);
+      position: fixed; inset: 0; z-index: 82; background: rgba(15, 23, 42, 0.65);
       display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
       transition: opacity 180ms ease;
     }
@@ -421,18 +433,27 @@
       animation: psModalPop 210ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
       will-change: transform, opacity;
     }
+    .modal-bg.ps-closing .modal-card {
+      animation: psModalOut 170ms ease both;
+    }
     .modal-card.modal-wide { max-width: 780px; }
     .fullscreen-page {
       position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 75;
       background: #ffffff; color: #0f172a;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px 18px; overflow-y: auto;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 20px 16px 32px; overflow-y: auto;
       animation: psFadeSlideIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
       will-change: transform, opacity;
     }
     .fullscreen-page-inner {
-      width: 100%; max-width: 480px; background: #ffffff; color: #0f172a;
+      width: 100%; max-width: 500px; background: #ffffff; color: #0f172a; margin: auto 0;
     }
+    #authFullscreenPage { z-index: 85; }
+    #passwordUpdateFullscreenPage { z-index: 88; justify-content: flex-start; padding-top: 20px; }
+    #devicesFullscreenPage { z-index: 88; justify-content: flex-start; padding: 20px 16px 32px; background: #ffffff; }
+    #devicesFullscreenInner { max-width: 920px; width: 100%; background: #ffffff; color: #000000; margin: 0 auto; }
+    .devices-split-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 720px) { .devices-split-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
     .welcome-overlay {
       position: fixed; inset: 0; z-index: 60;
       background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%);
@@ -546,9 +567,7 @@
           </div>
         </button>
       </div>
-      <div id="gwLoadingText" class="hidden" style="margin-top:14px; font-size:12.5px; font-weight:700; color:var(--primary);">
-        Loading offline syllabus &amp; practice bank...
-      </div>
+      <div id="gwLoadingText" class="hidden" style="margin-top:14px; font-size:12.5px; font-weight:700; color:#dc2626;"></div>
     </div>
   </div>
 
@@ -943,6 +962,15 @@
   <div id="authFullscreenPage" class="fullscreen-page hidden no-print">
     <div id="authFullscreenInner" class="fullscreen-page-inner"></div>
   </div>
+  <div id="settingsFullscreenPage" class="fullscreen-page hidden no-print" style="justify-content:flex-start;padding-top:18px;">
+    <div id="settingsFullscreenInner" class="fullscreen-page-inner"></div>
+  </div>
+  <div id="passwordUpdateFullscreenPage" class="fullscreen-page hidden no-print">
+    <div id="passwordUpdateFullscreenInner" class="fullscreen-page-inner"></div>
+  </div>
+  <div id="devicesFullscreenPage" class="fullscreen-page hidden no-print">
+    <div id="devicesFullscreenInner" class="fullscreen-page-inner"></div>
+  </div>
   <div id="appModal" class="modal-bg hidden no-print">
     <div class="modal-card">
       <div class="row-between">
@@ -1109,6 +1137,39 @@ function defaultNamazConfig(classId) {
   };
 }
 
+function getSavedClassSlotKey(classId) {
+  return (classId === "class10" || classId === "ug") ? `amp_nts_saved_slot_${classId}` : null;
+}
+
+function isSavedSlotConfig(cfg) {
+  return Boolean(
+    cfg && typeof cfg === "object" && cfg.configured === true &&
+    cfg.windows && Object.values(cfg.windows).some(arr => Array.isArray(arr) && arr.length > 0)
+  );
+}
+
+function loadSavedClassDefaultSlot(classId) {
+  const key = getSavedClassSlotKey(classId);
+  if (!key) return null;
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.windows && Object.values(parsed.windows).some(arr => Array.isArray(arr) && arr.length > 0)) {
+      return Object.assign({}, parsed, { configured: true });
+    }
+  } catch (e) {}
+  return null;
+}
+
+function saveClassDefaultSlot(classId, cfg) {
+  const key = getSavedClassSlotKey(classId);
+  if (!key || !cfg) return;
+  try {
+    localStorage.setItem(key, JSON.stringify(Object.assign({}, cfg, { configured: true })));
+  } catch (e) {}
+}
+
 function loadStudentState(classId, studentId, fallbackName) {
   state.slotsChecked = {};
   state.topicsDone = {};
@@ -1141,6 +1202,15 @@ function loadStudentState(classId, studentId, fallbackName) {
       state.strategyDismissed = Boolean(p.strategyDismissed);
     }
   } catch (e) {}
+
+  if (classId === "class10" || classId === "ug") {
+    if (isSavedSlotConfig(state.namazConfig)) {
+      saveClassDefaultSlot(classId, state.namazConfig);
+    } else {
+      const savedClassSlot = loadSavedClassDefaultSlot(classId);
+      if (savedClassSlot) state.namazConfig = savedClassSlot;
+    }
+  }
 }
 
 function saveState() {
@@ -1264,9 +1334,20 @@ function injectScript(src, forceReload) {
   });
 }
 
+function safeSessionGet(key) {
+  try { return sessionStorage.getItem(key); } catch (e) { return null; }
+}
+function safeSessionSet(key, val) {
+  try { sessionStorage.setItem(key, val); } catch (e) {}
+}
+function hasAndroidNativeBridge() {
+  return typeof window !== "undefined" && typeof window.Android !== "undefined";
+}
+
 async function loadClassDataAndEnter(classId) {
   const loading = document.getElementById("gwLoadingText");
-  loading.classList.remove("hidden");
+  loading.classList.add("hidden");
+  loading.textContent = "";
   try {
     if (classId === "class8") migrateLegacyClass8IfNeeded();
     if (!window.__AMP_CLASS_DATA__[classId]) {
@@ -1276,22 +1357,31 @@ async function loadClassDataAndEnter(classId) {
     }
     currentClassId = classId;
     APP_DATA = window.__AMP_CLASS_DATA__[classId];
-    document.getElementById("classGatewayOverlay").classList.add("hidden");
+    animateHide(document.getElementById("classGatewayOverlay"));
     loading.classList.add("hidden");
 
     const profiles = getProfiles(classId);
-    if (!getSupabaseSession() && !sessionStorage.getItem("amp_nts_offline_skip")) {
+    let activeSession = null;
+    try {
+      activeSession = await ensureValidSession();
+    } catch (e) {
+      try { activeSession = getSupabaseSession(); } catch (e2) { activeSession = null; }
+    }
+    const currentUser = (activeSession && activeSession.user && activeSession.user.id) ? activeSession.user : null;
+    if (!currentUser && !safeSessionGet("amp_nts_offline_skip")) {
       openAuthModal(classId);
       return;
     }
     if (profiles.length === 0) {
       openFirstTimeNamePrompt(classId);
     } else {
-      const lastId = localStorage.getItem(`amp_nts_active_${classId}`);
+      let lastId = null;
+      try { lastId = localStorage.getItem(`amp_nts_active_${classId}`); } catch (e) {}
       const target = profiles.find(p => p.id === lastId) || profiles[0];
       activateStudentProfile(classId, target.id, target.name);
     }
   } catch (err) {
+    loading.classList.remove("hidden");
     loading.textContent = "Could not load class data: " + err.message;
   }
 }
@@ -1309,7 +1399,9 @@ function openClassGateway() {
   stopTimer();
   stopTopicTimer();
   refreshGatewayCounts();
-  document.getElementById("classGatewayOverlay").classList.remove("hidden");
+  const gw = document.getElementById("classGatewayOverlay");
+  gw.classList.remove("ps-closing");
+  gw.classList.remove("hidden");
 }
 
 function openFirstTimeNamePrompt(classId) {
@@ -1317,7 +1409,9 @@ function openFirstTimeNamePrompt(classId) {
   document.getElementById("welcomeClassBadge").textContent = badgeMap[classId] || "AMP NTS 2026";
   const inp = document.getElementById("welcomeNameInput");
   inp.value = "";
-  document.getElementById("welcomeOverlay").classList.remove("hidden");
+  const wov = document.getElementById("welcomeOverlay");
+  wov.classList.remove("ps-closing");
+  wov.classList.remove("hidden");
   setTimeout(() => inp.focus(), 60);
 }
 
@@ -1341,9 +1435,19 @@ function activateStudentProfile(classId, studentId, name) {
   loadStudentState(classId, studentId, name);
   updateHeaderAndHero();
   showTab("plan");
-  // First-time Namaz timetable prompt for Class 10 & UG if not yet configured
-  if (classId !== "class8" && state.namazConfig && !state.namazConfig.configured) {
-    openNamazSlotBuilder(true);
+  // First-time Namaz timetable prompt for Class 10 & UG only when no slot is saved yet
+  if (classId === "class10" || classId === "ug") {
+    if (!isSavedSlotConfig(state.namazConfig)) {
+      const savedClassSlot = loadSavedClassDefaultSlot(classId);
+      if (savedClassSlot) {
+        state.namazConfig = savedClassSlot;
+        saveState();
+        updateHeaderAndHero();
+        if (state.activeTab === "plan") renderPlan();
+      } else {
+        openNamazSlotBuilder(true);
+      }
+    }
   }
 }
 
@@ -1366,6 +1470,10 @@ function updateHeaderAndHero() {
 
   const strat = document.getElementById("strategyCard");
   strat.classList.toggle("hidden", currentClassId === "class8" || state.strategyDismissed);
+  const editSlotsBtn = document.getElementById("editTimeSlotsBtn");
+  if (editSlotsBtn) {
+    editSlotsBtn.textContent = (currentClassId === "class8") ? "🕌 Edit Time Slots" : "🕒 Change Slot / Edit Timetable";
+  }
   renderHeroSlots();
 }
 
@@ -1522,6 +1630,25 @@ function getDaySlotModules(d) {
   return result;
 }
 
+// --- SMOOTH OPEN / CLOSE ANIMATION HELPERS ---
+function animateHide(el) {
+  if (!el || el.classList.contains("hidden")) return;
+  el.classList.add("ps-closing");
+  setTimeout(() => {
+    if (!el.classList.contains("ps-closing")) return;
+    el.classList.add("hidden");
+    el.classList.remove("ps-closing");
+  }, 170);
+}
+function replayOpenAnim(el) {
+  if (!el) return;
+  el.classList.remove("ps-closing");
+  el.classList.remove("hidden");
+  el.style.animation = "none";
+  void el.offsetWidth;
+  el.style.animation = "";
+}
+
 // --- MODAL HELPERS ---
 let modalAction = null;
 function openModal(title, bodyHtml, confirmLabel, onConfirm, hideCancel, isWide) {
@@ -1540,12 +1667,14 @@ function openModal(title, bodyHtml, confirmLabel, onConfirm, hideCancel, isWide)
     cancBtn.classList.toggle("hidden", Boolean(hideCancel));
   }
   modalAction = onConfirm;
-  document.getElementById("appModal").classList.remove("hidden");
+  const m = document.getElementById("appModal");
+  m.classList.remove("ps-closing");
+  m.classList.remove("hidden");
 }
 function closeModal() {
   const m = document.getElementById("appModal");
-  m.classList.add("hidden");
   m.classList.remove("auth-opaque");
+  animateHide(m);
   modalAction = null;
 }
 
@@ -1620,7 +1749,7 @@ function openNamazSlotBuilder(isFirstTime) {
 
   openModal(
     isFirstTime ? "Set Your Namaz-Anchored Study Timetable" : "Edit Namaz Time Slots & Sub-Slots",
-    "<div>Loading...</div>",
+    "<div></div>",
     "Save Timetable",
     () => {
       // Ensure at least 1 slot exists
@@ -1628,6 +1757,9 @@ function openNamazSlotBuilder(isFirstTime) {
       if (total === 0) cfg.windows[cfg.startAnchor].push("After " + cfg.startAnchor.toUpperCase() + " Study Slot");
       cfg.configured = true;
       state.namazConfig = cfg;
+      if (currentClassId === "class10" || currentClassId === "ug") {
+        saveClassDefaultSlot(currentClassId, cfg);
+      }
       redistributeLeftOutSyllabus();
       saveState();
       closeModal();
@@ -1640,129 +1772,475 @@ function openNamazSlotBuilder(isFirstTime) {
   renderModalContent();
 }
 
-// --- SETTINGS & MULTI-STUDENT PROFILE MANAGER ---
-function openSettingsModal() {
-  const profiles = getProfiles(currentClassId);
-  const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
+// --- SETTINGS & MULTI-STUDENT PROFILE MANAGER (FULL-SCREEN PLAY STORE STYLE) ---
+function closeSettingsPage(instant = false) {
+  const page = document.getElementById("settingsFullscreenPage");
+  if (!page || page.classList.contains("hidden")) return;
+  if (instant) {
+    page.classList.remove("ps-closing");
+    page.classList.add("hidden");
+  } else {
+    animateHide(page);
+  }
+}
 
-  const rowsHtml = profiles.map(p => {
-    const isAct = p.id === currentStudentId;
-    return `
-      <div class="row-between" style="padding:9px 11px;border:1px solid ${isAct ? 'var(--primary)' : 'var(--border)'};border-radius:12px;background:${isAct ? 'var(--blue-bg)' : 'var(--surface-2)'};">
-        <div style="min-width:0;flex:1;">
-          <div style="font-size:13.5px;font-weight:800;">${escHtml(p.name)} ${isAct ? '<span class="badge b-blue">Active</span>' : ''}</div>
-          <div style="font-size:11px;color:var(--muted);">Isolated profile (${cLabel})</div>
+function openSettingsModal(skipLoader = false) {
+  const instant = skipLoader === true;
+  const renderSettingsPage = () => {
+    const page = document.getElementById("settingsFullscreenPage");
+    const inner = document.getElementById("settingsFullscreenInner");
+    if (!page || !inner) return;
+    const profiles = getProfiles(currentClassId);
+    const cLabel = currentClassId === "class8" ? "Class 8" : currentClassId === "class10" ? "Class 10" : "UG (Degree)";
+    const logoSrc = document.querySelector("#classGatewayOverlay .welcome-icon")?.src || "";
+
+    const rowsHtml = profiles.map(p => {
+      const isAct = p.id === currentStudentId;
+      return `
+        <div class="row-between" style="padding:10px 12px;border:1px solid ${isAct ? '#2563eb' : '#e2e8f0'};border-radius:12px;background:${isAct ? '#eff6ff' : '#f8fafc'};">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:13.5px;font-weight:800;color:#0f172a;">${escHtml(p.name)} ${isAct ? '<span class="badge b-blue">Active</span>' : ''}</div>
+            <div style="font-size:11.5px;color:#475569;">Isolated profile (${cLabel})</div>
+          </div>
+          <div class="row">
+            ${!isAct ? `<button type="button" data-sw-stu="${p.id}" class="btn btn-primary btn-sm" style="background:#2563eb;color:#ffffff;">Switch</button>` : ''}
+            <button type="button" data-del-stu="${p.id}" data-del-name="${escHtml(p.name)}" class="btn btn-rose-soft btn-sm" title="Delete Student">🗑️</button>
+          </div>
+        </div>`;
+    }).join("");
+
+    inner.innerHTML = `
+      <div class="stack-sm" style="background:#ffffff;color:#0f172a;padding-bottom:16px;">
+        <div class="row-between" style="margin-bottom:4px;">
+          <button type="button" id="settingsBackBtn" class="btn btn-outline btn-sm" style="color:#0f172a;border-color:#cbd5e1;background:#ffffff;">← Back</button>
+          <span class="badge b-blue">${cLabel} · Settings</span>
         </div>
-        <div class="row">
-          ${!isAct ? `<button type="button" data-sw-stu="${p.id}" class="btn btn-primary btn-sm">Switch</button>` : ''}
-          <button type="button" data-del-stu="${p.id}" data-del-name="${escHtml(p.name)}" class="btn btn-rose-soft btn-sm" title="Delete Student">🗑️</button>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 0 8px;">
+          ${logoSrc ? `<img class="welcome-icon" style="display:block;margin:0 auto 10px;" src="${logoSrc}" alt="AMP NTS Logo" />` : ""}
+          <span class="badge b-indigo" style="display:inline-flex;margin:0 auto 6px;">AMP National Talent Search 2026</span>
+          <h2 style="margin:2px 0 2px;font-size:20px;font-weight:800;color:#0f172a;">Settings &amp; ${cLabel} Profiles</h2>
+          <p style="margin:0;font-size:12.5px;color:#475569;">Manage cloud sync, child profiles, study theme &amp; schedule slots</p>
+        </div>
+        <div id="cloudSyncSettingsBox" style="padding:12px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;color:#0f172a;">
+          ${renderCloudSyncPanelHtml()}
+        </div>
+        ${getSupabaseSession() ? `
+        <div style="padding:12px;border:1px solid #cbd5e1;background:#ffffff;border-radius:14px;" class="row-between">
+          <div>
+            <div style="font-size:14px;font-weight:800;color:#0f172a;">Account Password</div>
+            <div style="font-size:11.5px;color:#475569;">Set or update your cloud login password</div>
+          </div>
+          <button type="button" id="settingsOpenPwPageBtn" class="btn btn-primary btn-sm" style="background:#1D4ED8;color:#ffffff;">Update Password</button>
+        </div>
+        <div style="padding:12px;border:1px solid #cbd5e1;background:#ffffff;border-radius:14px;" class="row-between">
+          <div>
+            <div style="font-size:14px;font-weight:800;color:#0f172a;">All Logged-in Devices</div>
+            <div id="settingsDevicesSummary" style="font-size:11.5px;color:#475569;">View Active &amp; Inactive devices</div>
+          </div>
+          <button type="button" id="settingsOpenDevicesBtn" class="btn btn-primary btn-sm" style="background:#1D4ED8;color:#ffffff;">All Logged-in Devices</button>
+        </div>` : ""}
+        <div style="padding:12px;border:1px solid #e2e8f0;background:#ffffff;border-radius:14px;" class="stack-sm">
+          <div class="row-between">
+            <strong style="font-size:14px;color:#0f172a;">Students in ${cLabel}</strong>
+            <button type="button" id="modalAddStudentBtn" class="btn btn-primary btn-sm" style="background:#2563eb;color:#ffffff;">+ Add Student</button>
+          </div>
+          <div class="stack-sm">${rowsHtml}</div>
+        </div>
+        <div style="padding:12px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:14px;" class="stack-sm">
+          <div class="row-between">
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:#0f172a;">Eye-Comfort Study Theme</div>
+              <div style="font-size:11.5px;color:#475569;">Soft low-glare daylight or Night Study dark mode</div>
+            </div>
+            <button type="button" id="modalThemeToggleBtn" class="btn btn-primary btn-sm" style="background:#2563eb;color:#ffffff;">${state.nightComfort ? "☀️ Soft Light" : "🌙 Night Comfort"}</button>
+          </div>
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:2px 0;" />
+          <div class="row-between">
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:#0f172a;">Namaz Study Time Slots</div>
+              <div style="font-size:11.5px;color:#475569;">Customize starting prayer anchor &amp; sub-slots</div>
+            </div>
+            <button type="button" id="modalEditSlotsBtn" class="btn btn-primary btn-sm" style="background:#2563eb;color:#ffffff;">Edit Time Slots</button>
+          </div>
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:2px 0;" />
+          <div class="row-between">
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:#0f172a;">Switch Class Gateway</div>
+              <div style="font-size:11.5px;color:#475569;">Go to Class 8, Class 10, or UG selector</div>
+            </div>
+            <button type="button" id="modalSwitchClassBtn" class="btn btn-primary btn-sm" style="background:#2563eb;color:#ffffff;">Switch Class</button>
+          </div>
         </div>
       </div>`;
-  }).join("");
 
-  openModal(
-    `Settings & ${cLabel} Student Profiles`,
-    `<div class="stack-sm">
-      <div id="cloudSyncSettingsBox" style="padding:10px 12px;border:1px solid var(--blue-bd);background:var(--blue-bg);border-radius:12px;">
-        ${renderCloudSyncPanelHtml()}
-      </div>
-      <div class="row-between">
-        <strong style="font-size:13.5px;">Students in ${cLabel}</strong>
-        <button type="button" id="modalAddStudentBtn" class="btn btn-emerald btn-sm">+ Add Student</button>
-      </div>
-      <div class="stack-sm">${rowsHtml}</div>
-      <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
-      <div class="row-between">
-        <div>
-          <div style="font-size:13px;font-weight:700;">Eye-Comfort Study Theme</div>
-          <div style="font-size:11.5px;color:var(--muted);">Soft low-glare daylight or Night Study dark mode</div>
-        </div>
-        <button type="button" id="modalThemeToggleBtn" class="btn btn-outline btn-sm">${state.nightComfort ? "☀️ Soft Light" : "🌙 Night Comfort"}</button>
-      </div>
-      <div class="row-between">
-        <div>
-          <div style="font-size:13px;font-weight:700;">Namaz Study Time Slots</div>
-          <div style="font-size:11.5px;color:var(--muted);">Customize starting prayer anchor &amp; sub-slots</div>
-        </div>
-        <button type="button" id="modalEditSlotsBtn" class="btn btn-blue-soft btn-sm">Edit Time Slots</button>
-      </div>
-      <div class="row-between">
-        <div>
-          <div style="font-size:13px;font-weight:700;">Switch Class Gateway</div>
-          <div style="font-size:11.5px;color:var(--muted);">Go to Class 8, Class 10, or UG selector</div>
-        </div>
-        <button type="button" id="modalSwitchClassBtn" class="btn btn-outline btn-sm">Switch Class</button>
-      </div>
-    </div>`,
-    null, null, true
-  );
+    page.classList.remove("ps-closing");
+    page.classList.remove("hidden");
+    page.scrollTop = 0;
 
-  document.querySelectorAll("[data-sw-stu]").forEach(b => {
-    b.addEventListener("click", () => {
-      const target = profiles.find(x => x.id === b.dataset.swStu);
-      if (target) { closeModal(); activateStudentProfile(currentClassId, target.id, target.name); }
+    document.getElementById("settingsBackBtn").addEventListener("click", () => closeSettingsPage(false));
+
+    inner.querySelectorAll("[data-sw-stu]").forEach(b => {
+      b.addEventListener("click", () => {
+        const target = profiles.find(x => x.id === b.dataset.swStu);
+        if (target) { closeSettingsPage(true); activateStudentProfile(currentClassId, target.id, target.name); }
+      });
     });
-  });
 
-  document.querySelectorAll("[data-del-stu]").forEach(b => {
-    b.addEventListener("click", () => {
-      const delId = b.dataset.delStu;
-      const delName = b.dataset.delName;
+    inner.querySelectorAll("[data-del-stu]").forEach(b => {
+      b.addEventListener("click", () => {
+        const delId = b.dataset.delStu;
+        const delName = b.dataset.delName;
+        openModal(
+          "Confirm Permanent Delete",
+          `<p>Are you sure you want to delete <strong>${escHtml(delName)}</strong> and permanently erase all their saved progress?</p>`,
+          "Confirm Delete",
+          () => {
+            localStorage.removeItem(getProfileKey(currentClassId, delId));
+            const updated = getProfiles(currentClassId).filter(x => x.id !== delId);
+            if (updated.length > 0) {
+              const nextStu = (delId === currentStudentId) ? updated[0] : (updated.find(x => x.id === currentStudentId) || updated[0]);
+              saveProfiles(currentClassId, updated, nextStu.id);
+              closeModal();
+              closeSettingsPage(true);
+              activateStudentProfile(currentClassId, nextStu.id, nextStu.name);
+            } else {
+              saveProfiles(currentClassId, [], null);
+              currentStudentId = null;
+              closeModal();
+              closeSettingsPage(true);
+              openFirstTimeNamePrompt(currentClassId);
+            }
+          },
+          false
+        );
+      });
+    });
+
+    document.getElementById("modalAddStudentBtn").addEventListener("click", () => {
       openModal(
-        "Confirm Permanent Delete",
-        `<p>Are you sure you want to delete <strong>${escHtml(delName)}</strong> and permanently erase all their saved progress?</p>`,
-        "Confirm Delete",
+        `Add New Student (${cLabel})`,
+        `<label style="font-size:12.5px;font-weight:700;">New Student Name</label>
+         <input id="newStuNameInp" type="text" maxlength="40" placeholder="Enter student name" class="app-input" style="margin-top:6px;" />
+         <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0;">Each student maintains completely separate plans, timetables, revisions, doubts, quizzes, exams, and reports.</p>`,
+        "Add & Switch",
         () => {
-          localStorage.removeItem(getProfileKey(currentClassId, delId));
-          const updated = getProfiles(currentClassId).filter(x => x.id !== delId);
-          if (updated.length > 0) {
-            const nextStu = (delId === currentStudentId) ? updated[0] : (updated.find(x => x.id === currentStudentId) || updated[0]);
-            saveProfiles(currentClassId, updated, nextStu.id);
-            closeModal();
-            activateStudentProfile(currentClassId, nextStu.id, nextStu.name);
-          } else {
-            saveProfiles(currentClassId, [], null);
-            currentStudentId = null;
-            closeModal();
-            openFirstTimeNamePrompt(currentClassId);
-          }
-        },
-        false
+          const val = document.getElementById("newStuNameInp").value.trim();
+          if (!val) return;
+          createStudentProfile(currentClassId, val);
+          closeModal();
+          closeSettingsPage(true);
+          activateStudentProfile(currentClassId, currentStudentId, val);
+        }
       );
+      setTimeout(() => document.getElementById("newStuNameInp")?.focus(), 50);
     });
-  });
 
-  document.getElementById("modalAddStudentBtn").addEventListener("click", () => {
-    openModal(
-      `Add New Student (${cLabel})`,
-      `<label style="font-size:12.5px;font-weight:700;">New Student Name</label>
-       <input id="newStuNameInp" type="text" maxlength="40" placeholder="Enter student name" class="app-input" style="margin-top:6px;" />
-       <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0;">Each student maintains completely separate plans, timetables, revisions, doubts, quizzes, exams, and reports.</p>`,
-      "Add & Switch",
-      () => {
-        const val = document.getElementById("newStuNameInp").value.trim();
-        if (!val) return;
-        createStudentProfile(currentClassId, val);
-        closeModal();
-        activateStudentProfile(currentClassId, currentStudentId, val);
+    document.getElementById("modalThemeToggleBtn").addEventListener("click", () => {
+      toggleNightComfort();
+      openSettingsModal(true);
+    });
+    document.getElementById("modalEditSlotsBtn").addEventListener("click", () => {
+      closeSettingsPage(true);
+      openNamazSlotBuilder(false);
+    });
+    document.getElementById("modalSwitchClassBtn").addEventListener("click", () => {
+      closeSettingsPage(true);
+      openClassGateway();
+    });
+    wireCloudSyncSettingsEvents();
+    const openPwBtn = document.getElementById("settingsOpenPwPageBtn");
+    if (openPwBtn) openPwBtn.addEventListener("click", openPasswordUpdatePage);
+    const openDevBtn = document.getElementById("settingsOpenDevicesBtn");
+    if (openDevBtn) openDevBtn.addEventListener("click", openDevicesManagerPage);
+    const curSess = getSupabaseSession();
+    if (curSess && navigator.onLine) {
+      fetchUserDevices(curSess).then(rows => {
+        const el = document.getElementById("settingsDevicesSummary");
+        if (!el || !Array.isArray(rows)) return;
+        const activeCnt = rows.filter(r => r.is_active !== false).length;
+        const inactiveCnt = rows.filter(r => r.is_active === false).length;
+        el.textContent = `${activeCnt} Active · ${inactiveCnt} Inactive`;
+      }).catch(() => {});
+    }
+  };
+
+  renderSettingsPage();
+}
+
+function closeDevicesPage(instant = false) {
+  const page = document.getElementById("devicesFullscreenPage");
+  if (!page || page.classList.contains("hidden")) return;
+  if (instant) {
+    page.classList.remove("ps-closing");
+    page.classList.add("hidden");
+  } else {
+    animateHide(page);
+  }
+}
+
+function formatDeviceTimestamp(isoStr) {
+  if (!isoStr) return "Just now";
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return "Recently";
+  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) + ", " +
+         d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true });
+}
+
+async function openDevicesManagerPage() {
+  const s = (await ensureValidSession()) || getSupabaseSession();
+  if (!s || !s.user) return;
+  const page = document.getElementById("devicesFullscreenPage");
+  const inner = document.getElementById("devicesFullscreenInner");
+  if (!page || !inner) return;
+  const logoSrc = document.querySelector("#classGatewayOverlay .welcome-icon")?.src || "";
+  const currentDevId = getLocalDeviceInfo().deviceId;
+  let errorMsg = "";
+  let devices = [];
+
+  const renderPage = () => {
+    const activeList = devices.filter(d => d.is_active !== false);
+    const inactiveList = devices.filter(d => d.is_active === false);
+
+    const activeCards = activeList.length ? activeList.map(d => {
+      const isThis = d.device_id === currentDevId;
+      return `
+        <div style="padding:12px;border:1px solid ${isThis ? '#1D4ED8' : '#cbd5e1'};border-radius:12px;background:#ffffff;display:flex;flex-direction:column;gap:8px;">
+          <div class="row-between" style="align-items:flex-start;gap:8px;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:14px;font-weight:800;color:#000000;word-break:break-word;">${escHtml(d.device_name || "Device")}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;">
+                <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">Active</span>
+                <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#f8fafc;color:#000000;border:1px solid #cbd5e1;">${escHtml(d.platform || "Web")}</span>
+                ${isThis ? `<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eff6ff;color:#1D4ED8;border:1px solid #bfdbfe;">This Device</span>` : ""}
+              </div>
+            </div>
+            <button type="button" data-logout-dev="${escHtml(d.device_id)}" class="btn btn-sm" style="background:#1D4ED8;color:#ffffff;font-weight:700;white-space:nowrap;">Log Out</button>
+          </div>
+          <div style="font-size:11.5px;color:#334155;">Last active: <strong style="color:#000000;">${escHtml(formatDeviceTimestamp(d.last_active_at || d.created_at))}</strong></div>
+        </div>`;
+    }).join("") : `<div style="padding:14px;border:1px dashed #cbd5e1;border-radius:12px;color:#475569;font-size:12.5px;text-align:center;">No active devices found.</div>`;
+
+    const inactiveCards = inactiveList.length ? inactiveList.map(d => `
+      <div style="padding:12px;border:1px solid #cbd5e1;border-radius:12px;background:#f8fafc;display:flex;flex-direction:column;gap:6px;">
+        <div class="row-between" style="align-items:flex-start;gap:8px;">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:14px;font-weight:800;color:#000000;word-break:break-word;">${escHtml(d.device_name || "Device")}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;">
+              <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;">Inactive</span>
+              <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#ffffff;color:#000000;border:1px solid #cbd5e1;">${escHtml(d.platform || "Web")}</span>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:#334155;">Logged out: <strong style="color:#000000;">${escHtml(formatDeviceTimestamp(d.logged_out_at || d.last_active_at))}</strong></div>
+      </div>`).join("") : `<div style="padding:14px;border:1px dashed #cbd5e1;border-radius:12px;color:#475569;font-size:12.5px;text-align:center;">No inactive devices yet.</div>`;
+
+    inner.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:16px;background:#ffffff;color:#000000;padding-bottom:28px;">
+        <div class="row-between">
+          <button type="button" id="devicesBackBtn" class="btn btn-outline btn-sm" style="color:#000000;border-color:#cbd5e1;background:#ffffff;font-weight:700;">← Back</button>
+          <button type="button" id="devicesRefreshBtn" class="btn btn-sm" style="background:#1D4ED8;color:#ffffff;font-weight:700;">Refresh</button>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;">
+          ${logoSrc ? `<img class="welcome-icon" style="display:block;margin:0 auto 8px;" src="${logoSrc}" alt="AMP NTS Logo" />` : ""}
+          <span class="badge b-indigo" style="display:inline-flex;margin:0 auto 4px;">AMP National Talent Search 2026</span>
+          <h2 style="margin:2px 0;font-size:21px;font-weight:800;color:#000000;">All Logged-in Devices</h2>
+          <p style="margin:0;font-size:12.5px;color:#334155;">Account: <strong style="color:#000000;">${escHtml(s.user.email || "")}</strong></p>
+        </div>
+        ${errorMsg ? `<div style="padding:10px 12px;border:1px solid #fecaca;background:#fef2f2;color:#dc2626;border-radius:10px;font-size:12.5px;font-weight:700;">${escHtml(errorMsg)}</div>` : ""}
+        <div class="devices-split-grid">
+          <div style="padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#ffffff;display:flex;flex-direction:column;gap:10px;">
+            <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid #e2e8f0;">
+              <strong style="font-size:15px;color:#000000;">Active Devices</strong>
+              <span style="padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">${activeList.length} Active</span>
+            </div>
+            ${activeCards}
+          </div>
+          <div style="padding:14px;border:1px solid #cbd5e1;border-radius:14px;background:#ffffff;display:flex;flex-direction:column;gap:10px;">
+            <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid #e2e8f0;">
+              <strong style="font-size:15px;color:#000000;">Inactive Devices</strong>
+              <span style="padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;">${inactiveList.length} Inactive</span>
+            </div>
+            ${inactiveCards}
+          </div>
+        </div>
+      </div>`;
+
+    document.getElementById("devicesBackBtn").addEventListener("click", () => closeDevicesPage(false));
+    document.getElementById("devicesRefreshBtn").addEventListener("click", () => openDevicesManagerPage());
+
+    inner.querySelectorAll("[data-logout-dev]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const targetDevId = btn.dataset.logoutDev;
+        btn.disabled = true;
+        btn.textContent = "Logging out...";
+        errorMsg = "";
+        try {
+          const latestSess = (await ensureValidSession()) || s;
+          await markDeviceInactive(latestSess, targetDevId);
+          if (targetDevId === currentDevId) {
+            await signOutScopeLocal(latestSess);
+            closeDevicesPage(true);
+            closePasswordUpdatePage(true);
+            closeSettingsPage(true);
+            openAuthModal(currentClassId, null, "signin");
+            return;
+          }
+          devices = await fetchUserDevices(latestSess);
+          renderPage();
+        } catch (err) {
+          errorMsg = (err && err.message) ? err.message : "Could not log out device.";
+          btn.disabled = false;
+          btn.textContent = "Log Out";
+          renderPage();
+        }
+      });
+    });
+  };
+
+  try {
+    devices = await fetchUserDevices(s);
+    const existingSelf = devices.find(d => d.device_id === currentDevId);
+    if (existingSelf && existingSelf.is_active === false) {
+      await signOutScopeLocal(s);
+      closeDevicesPage(true);
+      closePasswordUpdatePage(true);
+      closeSettingsPage(true);
+      closeModal();
+      openAuthModal(currentClassId, null, "signin", "This device was logged out from your device list. Please log in again.");
+      return;
+    }
+    await registerCurrentDeviceSession(s);
+    devices = await fetchUserDevices(s);
+  } catch (err) {
+    console.error("[AMP NTS] openDevicesManagerPage error:", err);
+    errorMsg = (err && err.message) ? err.message : "Could not load device list.";
+  }
+  renderPage();
+  replayOpenAnim(page);
+  page.scrollTop = 0;
+}
+
+function closePasswordUpdatePage(instant = false) {
+  const page = document.getElementById("passwordUpdateFullscreenPage");
+  if (!page || page.classList.contains("hidden")) return;
+  if (instant) {
+    page.classList.remove("ps-closing");
+    page.classList.add("hidden");
+  } else {
+    animateHide(page);
+  }
+}
+
+function renderPasswordGuidanceAndFormHtml({ email, inputId, checklistPrefix, btnId, btnLabel, statusId, heading, subtext }) {
+  return `
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <h2 style="margin:0 0 4px;font-size:21px;font-weight:800;color:#0f172a;">${escHtml(heading)}</h2>
+        <p style="margin:0;font-size:13px;color:#475569;line-height:1.45;">${escHtml(subtext)}</p>
+        ${email ? `<div style="margin-top:8px;"><span class="badge b-blue">Account: ${escHtml(email)}</span></div>` : ""}
+      </div>
+      <div style="padding:12px 14px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:12px;font-size:12.5px;color:#0f172a;line-height:1.5;">
+        <div style="font-weight:800;margin-bottom:4px;">How to choose a strong password:</div>
+        Combine a familiar word or name with digits and a symbol (for example, letters + numbers + <code>@</code>, <code>#</code>, <code>$</code>, or <code>!</code> — such as <code>Study#2026</code>). Avoid spaces at the start or end.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <label for="${inputId}" style="font-size:12.5px;font-weight:700;color:#0f172a;">New Password</label>
+        <input id="${inputId}" type="password" class="app-input" style="background:#ffffff;color:#0f172a;border-color:#cbd5e1;padding:12px;" placeholder="Enter new password meeting all 5 rules" />
+      </div>
+      <div style="padding:10px 12px;border:1px solid #e2e8f0;background:#ffffff;border-radius:12px;">
+        <div style="font-size:12px;font-weight:700;color:#0f172a;margin-bottom:4px;">Password Requirements:</div>
+        ${renderPasswordChecklistHtml(checklistPrefix)}
+      </div>
+      <button type="button" id="${btnId}" class="btn btn-primary" style="background:#2563eb;color:#ffffff;width:100%;padding:12px;font-size:14.5px;font-weight:700;">${escHtml(btnLabel)}</button>
+      <div id="${statusId}" style="font-size:12.5px;min-height:20px;line-height:1.4;"></div>
+    </div>`;
+}
+
+function openPasswordUpdatePage() {
+  const s = getSupabaseSession();
+  if (!s || !s.user) return;
+  const page = document.getElementById("passwordUpdateFullscreenPage");
+  const inner = document.getElementById("passwordUpdateFullscreenInner");
+  if (!page || !inner) return;
+  const logoSrc = document.querySelector("#classGatewayOverlay .welcome-icon")?.src || "";
+
+  inner.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:16px;background:#ffffff;color:#0f172a;padding-bottom:24px;">
+      <div class="row-between">
+        <button type="button" id="pwPageBackBtn" class="btn btn-outline btn-sm" style="color:#0f172a;border-color:#cbd5e1;background:#ffffff;">← Back</button>
+        <span class="badge b-blue">Security &amp; Password</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+        ${logoSrc ? `<img class="welcome-icon" style="display:block;margin:0 auto 10px;" src="${logoSrc}" alt="AMP NTS Logo" />` : ""}
+        <span class="badge b-indigo" style="display:inline-flex;margin:0 auto 4px;">AMP National Talent Search 2026</span>
+      </div>
+      ${renderPasswordGuidanceAndFormHtml({
+        email: s.user.email || "",
+        inputId: "pwPageNewPassword",
+        checklistPrefix: "pwPageRule",
+        btnId: "pwPageSaveBtn",
+        btnLabel: "Save Updated Password",
+        statusId: "pwPageStatusMsg",
+        heading: "Update Password",
+        subtext: "Create a new password for your AMP NTS cloud backup account."
+      })}
+    </div>`;
+
+  replayOpenAnim(page);
+  page.scrollTop = 0;
+
+  document.getElementById("pwPageBackBtn").addEventListener("click", () => closePasswordUpdatePage(false));
+  wirePasswordChecklist("pwPageNewPassword", "pwPageRule");
+  setTimeout(() => document.getElementById("pwPageNewPassword")?.focus(), 60);
+
+  const saveBtn = document.getElementById("pwPageSaveBtn");
+  saveBtn.addEventListener("click", async () => {
+    const inp = document.getElementById("pwPageNewPassword");
+    const st = document.getElementById("pwPageStatusMsg");
+    const check = validateStrongPassword(inp ? inp.value : "");
+    if (!check.ok) {
+      st.style.color = "#dc2626";
+      st.style.fontWeight = "600";
+      st.textContent = "Password must include: " + check.missing.join(", ") + ".";
+      return;
+    }
+    saveBtn.disabled = true;
+    st.style.color = "#475569";
+    st.style.fontWeight = "600";
+    st.textContent = "Updating password...";
+    try {
+      const activeSess = await ensureValidSession();
+      if (!activeSess || !activeSess.access_token) throw new Error("Session expired. Please sign in again.");
+      const updated = await sbFetch("/auth/v1/user", {
+        method: "PUT",
+        body: JSON.stringify({ password: check.trimmed })
+      }, activeSess.access_token);
+      if (updated && updated.id) {
+        activeSess.user = updated;
+        saveSupabaseSession(activeSess);
       }
-    );
-    setTimeout(() => document.getElementById("newStuNameInp")?.focus(), 50);
+      if (inp) {
+        inp.value = "";
+        inp.dispatchEvent(new Event("input"));
+      }
+      st.style.color = "#047857";
+      st.style.background = "#ecfdf5";
+      st.style.border = "1px solid #a7f3d0";
+      st.style.padding = "10px 12px";
+      st.style.borderRadius = "10px";
+      st.style.fontWeight = "700";
+      st.textContent = "✓ Password updated successfully! Your new password is active for future logins.";
+    } catch (err) {
+      st.style.background = "transparent";
+      st.style.border = "none";
+      st.style.padding = "0";
+      st.style.color = "#dc2626";
+      st.style.fontWeight = "600";
+      st.textContent = (err && err.message) ? err.message : "Could not update password.";
+    } finally {
+      saveBtn.disabled = false;
+    }
   });
-
-  document.getElementById("modalThemeToggleBtn").addEventListener("click", () => {
-    toggleNightComfort();
-    openSettingsModal();
-  });
-  document.getElementById("modalEditSlotsBtn").addEventListener("click", () => {
-    closeModal();
-    openNamazSlotBuilder(false);
-  });
-  document.getElementById("modalSwitchClassBtn").addEventListener("click", () => {
-    closeModal();
-    openClassGateway();
-  });
-  wireCloudSyncSettingsEvents();
 }
 
 // --- NAVIGATION & VIEWS ---
@@ -1778,7 +2256,7 @@ function showTab(tabName) {
   state.activeTab = tabName;
   state.activeDayNum = null;
   hideAllViews();
-  document.getElementById("tab-" + tabName).classList.remove("hidden");
+  replayOpenAnim(document.getElementById("tab-" + tabName));
   document.querySelectorAll("#mainNav .tab-btn, #mobileBottomNav .m-nav-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
   });
@@ -2345,7 +2823,7 @@ function openDayDetail(dayNum) {
   const totalDays = (APP_DATA.schedule || []).length || 15;
   state.activeDayNum = dayNum;
   hideAllViews();
-  document.getElementById("view-day-detail").classList.remove("hidden");
+  replayOpenAnim(document.getElementById("view-day-detail"));
   document.getElementById("prevDayNavBtn").disabled = dayNum <= 1;
   document.getElementById("nextDayNavBtn").disabled = dayNum >= totalDays;
   renderDayDetailContent(d);
@@ -2994,7 +3472,7 @@ function startTest(testId) {
     remainingSecs: test.duration_mins * 60, totalSecs: test.duration_mins * 60, paused: false
   };
   hideAllViews();
-  document.getElementById("view-runner").classList.remove("hidden");
+  replayOpenAnim(document.getElementById("view-runner"));
   document.getElementById("runnerTypeBadge").textContent = test.is_full_exam ? "90-Min Full Exam" : (test.is_retake ? `Retake #${test.retake_num} · Fresh PYQs` : "15-Min Daily Quiz");
   document.getElementById("runnerTitle").textContent = test.title;
   document.getElementById("runnerScope").textContent = `${test.date || ""} · ${test.time_slot || ""} · ${test.scope || ""}`;
@@ -3116,14 +3594,14 @@ function getReportTestSnapshot(testId) {
 
 function openReport(testId) {
   stopTimer(); stopTopicTimer();
+  const test = getReportTestSnapshot(testId);
+  if (!test) return;
   state.reportTestId = testId;
   state.reportFilter = "all";
   state.reportMode = "key";
-  const test = getReportTestSnapshot(testId);
-  if (!test) return;
   const attempt = state.attempts[testId] || null;
   hideAllViews();
-  document.getElementById("view-report").classList.remove("hidden");
+  replayOpenAnim(document.getElementById("view-report"));
 
   const lowScore = Boolean(attempt && !test.is_full_exam && attempt.score < 10);
   const retakeBtn = document.getElementById("retakeFromReportBtn");
@@ -3430,14 +3908,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const val = document.getElementById("welcomeNameInput").value.trim();
     if (!val) { alert("Please enter your Student Name to continue."); return; }
     createStudentProfile(currentClassId, val);
-    document.getElementById("welcomeOverlay").classList.add("hidden");
+    animateHide(document.getElementById("welcomeOverlay"));
     activateStudentProfile(currentClassId, currentStudentId, val);
   });
   document.getElementById("welcomeNameInput").addEventListener("keydown", e => {
     if (e.key === "Enter") document.getElementById("welcomeSaveBtn").click();
   });
   document.getElementById("welcomeBackClassBtn").addEventListener("click", () => {
-    document.getElementById("welcomeOverlay").classList.add("hidden");
+    animateHide(document.getElementById("welcomeOverlay"));
     openClassGateway();
   });
 
@@ -3575,13 +4053,196 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
   document.getElementById("modalConfirmBtn").addEventListener("click", () => { if (typeof modalAction === "function") modalAction(); });
   initCloudAutoSyncScheduler();
+  initDeviceSessionMonitor();
 });
 
 // --- SUPABASE AUTH, MULTI-CHILD PROFILES & CLOUD SYNC ---
 const SUPABASE_URL = "https://okguopsghkgobgcldkge.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-vOaG2jiIa69U_u6UozLiw_QwXf7LS6";
 const SB_SESSION_KEY = "amp_nts_sb_session_v1";
+const DEVICE_ID_STORAGE_KEY = "amp_device_id";
+const LEGACY_DEVICE_ID_KEY = "amp_nts_device_id_v1";
+const DEVICE_PING_AT_KEY = "amp_nts_device_ping_at_v1";
 const MANUAL_LIMIT_PER_24H = 20;
+let _memDeviceIdFallback = "";
+
+function getLocalDeviceInfo() {
+  let deviceId = "";
+  try {
+    deviceId = localStorage.getItem(DEVICE_ID_STORAGE_KEY) || localStorage.getItem(LEGACY_DEVICE_ID_KEY) || "";
+    if (!deviceId) {
+      deviceId = (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")
+        ? crypto.randomUUID()
+        : ("dev_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10));
+    }
+    localStorage.setItem(DEVICE_ID_STORAGE_KEY, deviceId);
+  } catch (e) {
+    if (!_memDeviceIdFallback) {
+      _memDeviceIdFallback = "dev_mem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    }
+    deviceId = _memDeviceIdFallback;
+  }
+  const ua = (typeof navigator !== "undefined" && navigator.userAgent) ? navigator.userAgent : "";
+  const isAndroidWv = hasAndroidNativeBridge() || /;\s*wv\)/i.test(ua);
+  const browser = /Edg\/|EdgA\/|EdgiOS\//i.test(ua)
+    ? "Edge"
+    : (/OPR\/|Opera/i.test(ua)
+      ? "Opera"
+      : (/SamsungBrowser/i.test(ua)
+        ? "Samsung Internet"
+        : (/Firefox\/|FxiOS/i.test(ua)
+          ? "Firefox"
+          : (/Chrome\/|CriOS/i.test(ua)
+            ? "Chrome"
+            : (/Safari/i.test(ua) ? "Safari" : "Browser")))));
+  let platform = "Web";
+  let deviceName = `${browser} on Web`;
+  if (/Android/i.test(ua) || hasAndroidNativeBridge()) {
+    platform = "Android";
+    const m = ua.match(/Android[^;)]+;\s*([^)]+)\)/i);
+    const model = (m && m[1]) ? m[1].replace(/;\s*wv/i, "").replace(/Build\/[^\s;)]+/i, "").trim() : "";
+    deviceName = isAndroidWv ? (model ? `${model} (Android Device)` : "Android Device") : `${browser} on Android`;
+  } else if (/iPhone/i.test(ua)) {
+    platform = "iOS";
+    deviceName = `${browser} on iPhone`;
+  } else if (/iPad/i.test(ua)) {
+    platform = "iOS";
+    deviceName = `${browser} on iPad`;
+  } else if (/Windows/i.test(ua)) {
+    platform = "Windows";
+    deviceName = `${browser} on Windows`;
+  } else if (/Macintosh|Mac OS/i.test(ua)) {
+    platform = "macOS";
+    deviceName = `${browser} on Mac`;
+  } else if (/Linux/i.test(ua)) {
+    platform = "Linux";
+    deviceName = `${browser} on Linux`;
+  }
+  return { deviceId, deviceName: deviceName || "Web Device", platform: platform || "Web" };
+}
+
+async function registerCurrentDeviceSession(sessionUser, explicitToken = null) {
+  try {
+    const storedSess = getSupabaseSession();
+    const userObj = (sessionUser && sessionUser.user) ? sessionUser.user : sessionUser;
+    const uid = (userObj && userObj.id) || (storedSess && storedSess.user && storedSess.user.id) || null;
+    const token = explicitToken || (sessionUser && sessionUser.access_token) || (storedSess && storedSess.access_token) || null;
+    if (!uid || !token) return;
+    const info = getLocalDeviceInfo();
+    const nowIso = new Date().toISOString();
+    await sbFetch("/rest/v1/user_devices?on_conflict=user_id,device_id", {
+      method: "POST",
+      headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+      body: JSON.stringify({
+        user_id: uid,
+        device_id: info.deviceId,
+        device_name: info.deviceName,
+        platform: info.platform,
+        is_active: true,
+        last_active_at: nowIso,
+        logged_out_at: null
+      })
+    }, token);
+    try { localStorage.setItem(DEVICE_PING_AT_KEY, String(Date.now())); } catch (e) {}
+  } catch (err) {
+    console.error("[AMP NTS] registerCurrentDeviceSession error:", err);
+  }
+}
+
+async function registerCurrentDevice(session) {
+  return registerCurrentDeviceSession(session);
+}
+
+async function markDeviceInactive(session, targetDeviceId) {
+  if (!session || !session.access_token || !session.user || !session.user.id || !targetDeviceId) return;
+  const nowIso = new Date().toISOString();
+  await sbFetch(`/rest/v1/user_devices?user_id=eq.${session.user.id}&device_id=eq.${encodeURIComponent(targetDeviceId)}`, {
+    method: "PATCH",
+    headers: { "Prefer": "return=minimal" },
+    body: JSON.stringify({ is_active: false, logged_out_at: nowIso })
+  }, session.access_token);
+}
+
+async function fetchUserDevices(session) {
+  if (!session || !session.access_token || !session.user || !session.user.id) return [];
+  const rows = await sbFetch(`/rest/v1/user_devices?user_id=eq.${session.user.id}&select=id,user_id,device_id,device_name,platform,is_active,last_active_at,created_at,logged_out_at&order=last_active_at.desc`, {
+    method: "GET"
+  }, session.access_token);
+  return Array.isArray(rows) ? rows : [];
+}
+
+async function signOutScopeLocal(session = null) {
+  const s = session || getSupabaseSession();
+  if (s && s.access_token && navigator.onLine) {
+    try {
+      await fetch(`${SUPABASE_URL}/auth/v1/logout?scope=local`, {
+        method: "POST",
+        mode: "cors",
+        headers: {
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${s.access_token}`
+        }
+      });
+    } catch (e) {}
+  }
+  saveSupabaseSession(null);
+  localStorage.removeItem(DEVICE_PING_AT_KEY);
+}
+
+async function handleManualSignOut() {
+  const s = (await ensureValidSession()) || getSupabaseSession();
+  if (s && s.user && s.user.id && navigator.onLine) {
+    try {
+      await markDeviceInactive(s, getLocalDeviceInfo().deviceId);
+    } catch (e) {}
+  }
+  await signOutScopeLocal(s);
+}
+
+let remoteRevocationInFlight = false;
+async function checkRemoteDeviceRevocation() {
+  if (remoteRevocationInFlight || !navigator.onLine) return;
+  const cur = getSupabaseSession();
+  if (!cur) return;
+  remoteRevocationInFlight = true;
+  try {
+    const s = await ensureValidSession();
+    if (!s || !s.user || !s.user.id) return;
+    const info = getLocalDeviceInfo();
+    const rows = await sbFetch(`/rest/v1/user_devices?user_id=eq.${s.user.id}&device_id=eq.${encodeURIComponent(info.deviceId)}&select=device_id,is_active,logged_out_at&limit=1`, {
+      method: "GET"
+    }, s.access_token);
+    if (Array.isArray(rows) && rows.length > 0 && rows[0].is_active === false) {
+      await signOutScopeLocal(s);
+      closeDevicesPage(true);
+      closePasswordUpdatePage(true);
+      closeSettingsPage(true);
+      closeModal();
+      openAuthModal(currentClassId, null, "signin", "This device was logged out from your device list. Please log in again.");
+      return;
+    }
+    if (Array.isArray(rows) && rows.length === 0) {
+      await registerCurrentDevice(s);
+    } else if (Array.isArray(rows) && rows.length > 0 && rows[0].is_active === true) {
+      const lastPing = Number(localStorage.getItem(DEVICE_PING_AT_KEY) || 0);
+      if (Date.now() - lastPing > 300000) {
+        await registerCurrentDevice(s);
+      }
+    }
+  } catch (e) {
+  } finally {
+    remoteRevocationInFlight = false;
+  }
+}
+
+function initDeviceSessionMonitor() {
+  checkRemoteDeviceRevocation();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkRemoteDeviceRevocation();
+  });
+  window.addEventListener("focus", () => checkRemoteDeviceRevocation());
+  window.addEventListener("online", () => checkRemoteDeviceRevocation());
+}
 
 function getSupabaseSession() {
   try {
@@ -3592,8 +4253,10 @@ function getSupabaseSession() {
   } catch (e) { return null; }
 }
 function saveSupabaseSession(s) {
-  if (s) localStorage.setItem(SB_SESSION_KEY, JSON.stringify(s));
-  else localStorage.removeItem(SB_SESSION_KEY);
+  try {
+    if (s) localStorage.setItem(SB_SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SB_SESSION_KEY);
+  } catch (e) {}
 }
 function getTodayKey() {
   const d = new Date();
@@ -3614,19 +4277,116 @@ function setManualSyncCount(cnt) {
   localStorage.setItem("amp_nts_manual_sync_v1", JSON.stringify({ date: getTodayKey(), count: cnt }));
 }
 
+function formatSupabaseAuthError(status, rawMsg, path = "") {
+  const txt = String(rawMsg || "").trim();
+  const isRateLimit = status === 429 || /rate\s*limit|too\s*many|over_email_send_rate_limit|for security purposes/i.test(txt);
+  if (isRateLimit) {
+    return "Too many OTP requests right now. Please wait 1 minute and check your email / Spam folder before requesting another OTP.";
+  }
+  const isVerifyPath = /\/auth\/v1\/verify/i.test(path);
+  const isOtpInvalid = isVerifyPath && (status === 401 || status === 403 || status === 400 || /invalid|expired|otp|token/i.test(txt));
+  if (isOtpInvalid || ((status === 403) && /otp|token/i.test(txt)) || (/token|otp/i.test(txt) && /invalid|expired/i.test(txt))) {
+    return "Invalid or expired OTP. Please check your email / Spam folder or tap Get OTP again.";
+  }
+  if (status === 422 || /weak_password|same_password|validation_failed/i.test(txt)) {
+    if (/same_password|different from the old password/i.test(txt)) {
+      return "Please enter a new password that differs slightly from your previous password.";
+    }
+    return "Password could not be saved. Make sure it has at least 6 characters with 1 uppercase, 1 lowercase, 1 number, and 1 special character.";
+  }
+  if (/invalid_credentials|invalid login credentials/i.test(txt) || (status === 400 && /grant_type=password/i.test(path))) {
+    return "Incorrect email or password. Or tap Get OTP above to sign in with an email OTP.";
+  }
+  return (txt || `Request failed (${status || "error"})`).replace(/token/gi, "OTP");
+}
+
+function validateStrongPassword(rawPw) {
+  const trimmed = (rawPw || "").trim();
+  const checks = {
+    len: trimmed.length >= 6,
+    upper: /[A-Z]/.test(trimmed),
+    lower: /[a-z]/.test(trimmed),
+    num: /[0-9]/.test(trimmed),
+    spec: /[^A-Za-z0-9]/.test(trimmed)
+  };
+  const missing = [];
+  if (!checks.len) missing.push("6+ characters");
+  if (!checks.upper) missing.push("1 uppercase letter (A–Z)");
+  if (!checks.lower) missing.push("1 lowercase letter (a–z)");
+  if (!checks.num) missing.push("1 number (0–9)");
+  if (!checks.spec) missing.push("1 special character");
+  return { trimmed, ok: missing.length === 0, missing, checks };
+}
+
+function renderPasswordChecklistHtml(prefix) {
+  return `
+    <div style="font-size:11.5px;line-height:1.5;color:#64748b;margin-top:2px;">
+      <div id="${prefix}Len">○ At least 6 characters</div>
+      <div id="${prefix}Upper">○ At least 1 uppercase letter (A–Z)</div>
+      <div id="${prefix}Lower">○ At least 1 lowercase letter (a–z)</div>
+      <div id="${prefix}Num">○ At least 1 number (0–9)</div>
+      <div id="${prefix}Spec">○ At least 1 special character (e.g., @, #, $, !)</div>
+    </div>`;
+}
+
+function wirePasswordChecklist(inputId, prefix) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const setRule = (suffix, ok, text) => {
+    const el = document.getElementById(prefix + suffix);
+    if (!el) return;
+    el.style.color = ok ? "#059669" : "#64748b";
+    el.style.fontWeight = ok ? "700" : "400";
+    el.textContent = `${ok ? "✓" : "○"} ${text}`;
+  };
+  const refresh = () => {
+    const { checks } = validateStrongPassword(inp.value || "");
+    setRule("Len", checks.len, "At least 6 characters");
+    setRule("Upper", checks.upper, "At least 1 uppercase letter (A–Z)");
+    setRule("Lower", checks.lower, "At least 1 lowercase letter (a–z)");
+    setRule("Num", checks.num, "At least 1 number (0–9)");
+    setRule("Spec", checks.spec, "At least 1 special character (e.g., @, #, $, !)");
+  };
+  inp.addEventListener("input", refresh);
+  refresh();
+}
+
+async function checkAuthUserExistsByEmail(email) {
+  const normEmail = (email || "").trim().toLowerCase();
+  try {
+    const res = await sbFetch("/rest/v1/rpc/check_auth_user_exists_by_email", {
+      method: "POST",
+      body: JSON.stringify({ p_email: normEmail })
+    });
+    if (res !== true && res !== false) {
+      throw new Error("Could not verify account status right now. Please try again.");
+    }
+    return res;
+  } catch (err) {
+    if (err && !err.status && /network/i.test(err.message || "")) throw err;
+    throw new Error("Could not verify account status right now. Please try again.");
+  }
+}
+
 async function sbFetch(path, opts = {}, accessToken = null) {
-  const headers = Object.assign({
-    "apikey": SUPABASE_PUBLISHABLE_KEY,
-    "Content-Type": "application/json"
-  }, opts.headers || {});
+  const baseHeaders = { "apikey": SUPABASE_PUBLISHABLE_KEY };
+  if (opts && opts.body !== undefined) baseHeaders["Content-Type"] = "application/json";
+  const headers = Object.assign(baseHeaders, opts.headers || {});
   if (accessToken) headers["Authorization"] = `Bearer ${accessToken}`;
-  const res = await fetch(`${SUPABASE_URL}${path}`, Object.assign({}, opts, { headers }));
+  let res;
+  try {
+    res = await fetch(`${SUPABASE_URL}${path}`, Object.assign({ mode: "cors", cache: "no-store" }, opts, { headers }));
+  } catch (netErr) {
+    throw new Error("Network error: Could not connect to cloud server. Check your phone's Internet connection or Private DNS / VPN and try again.");
+  }
   const txt = await res.text();
   let data = null;
   try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = { message: txt }; }
   if (!res.ok) {
-    const msg = (data && (data.msg || data.error_description || data.message || data.error)) || `HTTP ${res.status}`;
-    throw new Error(msg);
+    const rawMsg = (data && (data.msg || data.error_description || data.message || data.error || data.error_code)) || `HTTP ${res.status}`;
+    const err = new Error(formatSupabaseAuthError(res.status, rawMsg, path));
+    err.status = res.status;
+    throw err;
   }
   return data;
 }
@@ -3652,6 +4412,10 @@ async function ensureValidSession() {
 }
 
 function proceedAfterAuth(classId) {
+  if (!APP_DATA || !currentClassId) {
+    loadClassDataAndEnter(classId);
+    return;
+  }
   const profiles = getProfiles(classId);
   if (profiles.length === 0) {
     openFirstTimeNamePrompt(classId);
@@ -3662,17 +4426,20 @@ function proceedAfterAuth(classId) {
   }
 }
 
-function openAuthModal(targetClassId = null, onAuthSuccess = null) {
+function openAuthModal(targetClassId = null, onAuthSuccess = null, initialMode = "register", initialNotice = "") {
   const cls = targetClassId || currentClassId || "class8";
-  let mode = "register";
+  let mode = initialMode === "signin" ? "signin" : "register";
+  let pendingNotice = initialNotice || "";
   let pendingEmail = "";
   let otpVerified = false;
   let verifiedSession = null;
+  let loginOtpSent = false;
+  let loginOtpSession = null;
   const page = document.getElementById("authFullscreenPage");
   const inner = document.getElementById("authFullscreenInner");
 
   const closeAuthPage = () => {
-    if (page) page.classList.add("hidden");
+    if (page) animateHide(page);
   };
 
   const finishAuth = async () => {
@@ -3711,15 +4478,23 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null) {
         <div id="pwSection" style="opacity:0.45;pointer-events:none;transition:opacity 180ms ease;" class="stack-sm">
           <label style="font-size:12px;font-weight:700;color:#0f172a;">Create Password <span id="pwLockBadge" style="font-size:11px;color:#64748b;">(Verify OTP first)</span></label>
           <input id="authPassword" type="password" class="app-input" disabled style="background:#f8fafc;color:#0f172a;border-color:#cbd5e1;" placeholder="Verify OTP to unlock password" />
-          <div id="pwChecklist" style="font-size:11.5px;line-height:1.5;color:#64748b;margin-top:2px;">
-            <div id="pwRuleLen">○ At least 6 characters</div>
-            <div id="pwRuleUpper">○ At least 1 uppercase letter (A–Z)</div>
-            <div id="pwRuleLower">○ At least 1 lowercase letter (a–z)</div>
-            <div id="pwRuleNum">○ At least 1 number (0–9)</div>
-            <div id="pwRuleSpec">○ At least 1 special character (e.g., @, #, $, !)</div>
-          </div>
+          ${renderPasswordChecklistHtml("pwRule")}
           <button type="button" id="authSubmitBtn" disabled class="btn btn-primary" style="background:#2563eb;color:#ffffff;width:100%;margin-top:4px;">Save Password &amp; Register</button>
         </div>
+      ` : (loginOtpSession ? `
+        <div style="padding:10px 12px;border:1px solid #a7f3d0;background:#ecfdf5;border-radius:10px;color:#047857;font-size:12.5px;font-weight:700;">
+          ✓ OTP Verified
+        </div>
+        ${renderPasswordGuidanceAndFormHtml({
+          email: pendingEmail,
+          inputId: "authLoginNewPassword",
+          checklistPrefix: "lpwRule",
+          btnId: "authSaveNewPwBtn",
+          btnLabel: "Save New Password & Continue",
+          statusId: "authStatusMsg",
+          heading: "Create New Password",
+          subtext: "Set a new strong password before continuing to your profile."
+        })}
       ` : `
         <label style="font-size:12px;font-weight:700;color:#0f172a;">Email ID</label>
         <div class="row" style="gap:6px;">
@@ -3728,44 +4503,81 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null) {
         </div>
         <label style="font-size:12px;font-weight:700;color:#0f172a;">Enter OTP / Password</label>
         <input id="authCredential" type="password" class="app-input" style="background:#ffffff;color:#0f172a;border-color:#cbd5e1;" placeholder="Enter 6-digit OTP or Password" />
+        <div style="font-size:11px;color:#64748b;margin-top:-4px;">Enter a 6-digit OTP to verify &amp; set a new password, or enter your password to sign in directly.</div>
         <button type="button" id="authSubmitBtn" class="btn btn-primary" style="background:#2563eb;color:#ffffff;width:100%;margin-top:4px;">Login</button>
-      `}
+      `)}
       <div id="authOtpTimer" class="hidden" style="font-size:12px;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:8px;font-weight:700;"></div>
-      <div id="authStatusMsg" style="font-size:12px;color:#475569;min-height:18px;"></div>
+      ${loginOtpSession ? "" : `<div id="authStatusMsg" style="font-size:12px;color:${pendingNotice ? "#dc2626" : "#475569"};min-height:18px;font-weight:${pendingNotice ? "700" : "400"};">${escHtml(pendingNotice)}</div>`}
     </div>`;
 
   const mount = () => {
     inner.innerHTML = renderAuthBody();
+    pendingNotice = "";
+    page.classList.remove("ps-closing");
     page.classList.remove("hidden");
-    document.getElementById("authTabRegister").onclick = () => { mode = "register"; mount(); };
-    document.getElementById("authTabSignIn").onclick = () => { mode = "signin"; mount(); };
+    document.getElementById("authTabRegister").onclick = () => {
+      mode = "register";
+      loginOtpSent = false;
+      loginOtpSession = null;
+      mount();
+    };
+    document.getElementById("authTabSignIn").onclick = () => {
+      mode = "signin";
+      otpVerified = false;
+      verifiedSession = null;
+      loginOtpSent = false;
+      loginOtpSession = null;
+      mount();
+    };
     document.getElementById("authOfflineBtn").onclick = () => {
-      sessionStorage.setItem("amp_nts_offline_skip", "1");
+      safeSessionSet("amp_nts_offline_skip", "1");
       closeAuthPage();
       if (typeof onAuthSuccess !== "function") proceedAfterAuth(cls);
     };
+    const fullNameInp = document.getElementById("authFullName");
     const emailInp = document.getElementById("authEmail");
     const emailErr = document.getElementById("authEmailError");
-    if (emailInp && emailErr) {
-      emailInp.addEventListener("input", () => { emailErr.classList.add("hidden"); });
-    }
-    const pwInp = document.getElementById("authPassword");
-    if (pwInp) {
-      const setRule = (id, ok, text) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.style.color = ok ? "#059669" : "#64748b";
-        el.style.fontWeight = ok ? "700" : "400";
-        el.textContent = `${ok ? "✓" : "○"} ${text}`;
+    const clearAuthMsgOnEdit = () => {
+      if (emailErr) emailErr.classList.add("hidden");
+      const stEl = document.getElementById("authStatusMsg");
+      if (stEl && stEl.style.color === "rgb(220, 38, 38)") stEl.textContent = "";
+    };
+    if (fullNameInp) fullNameInp.addEventListener("input", clearAuthMsgOnEdit);
+    if (emailInp) emailInp.addEventListener("input", clearAuthMsgOnEdit);
+    wirePasswordChecklist("authPassword", "pwRule");
+    wirePasswordChecklist("authLoginNewPassword", "lpwRule");
+    const saveNewPwBtn = document.getElementById("authSaveNewPwBtn");
+    if (saveNewPwBtn && loginOtpSession) {
+      setTimeout(() => document.getElementById("authLoginNewPassword")?.focus(), 50);
+      saveNewPwBtn.onclick = async () => {
+        const st = document.getElementById("authStatusMsg");
+        const pwIn = document.getElementById("authLoginNewPassword");
+        const check = validateStrongPassword(pwIn ? pwIn.value : "");
+        if (!check.ok) {
+          st.style.color = "#dc2626";
+          st.textContent = "Password must include: " + check.missing.join(", ") + ".";
+          return;
+        }
+        saveNewPwBtn.disabled = true;
+        st.style.color = "#475569";
+        st.textContent = "Saving new password...";
+        try {
+          const updated = await sbFetch("/auth/v1/user", {
+            method: "PUT",
+            body: JSON.stringify({ password: check.trimmed })
+          }, loginOtpSession.access_token);
+          if (updated && updated.id) loginOtpSession.user = updated;
+          await upsertAccountRow(loginOtpSession, loginOtpSession.user?.user_metadata?.full_name || pendingEmail.split("@")[0]);
+          saveSupabaseSession(loginOtpSession);
+          await registerCurrentDevice(loginOtpSession);
+          await fetchAndMergeCloudData(loginOtpSession);
+          await finishAuth();
+        } catch (err) {
+          st.style.color = "#dc2626";
+          st.textContent = (err && err.message) ? err.message : "Could not save new password.";
+          saveNewPwBtn.disabled = false;
+        }
       };
-      pwInp.addEventListener("input", () => {
-        const v = pwInp.value || "";
-        setRule("pwRuleLen",   v.length >= 6, "At least 6 characters");
-        setRule("pwRuleUpper", /[A-Z]/.test(v), "At least 1 uppercase letter (A–Z)");
-        setRule("pwRuleLower", /[a-z]/.test(v), "At least 1 lowercase letter (a–z)");
-        setRule("pwRuleNum",   /[0-9]/.test(v), "At least 1 number (0–9)");
-        setRule("pwRuleSpec",  /[^A-Za-z0-9]/.test(v), "At least 1 special character (e.g., @, #, $, !)");
-      });
     }
     const resendBtn = document.getElementById("authResendOtpBtn");
     if (resendBtn) {
@@ -3790,7 +4602,7 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null) {
             timerEl.style.color = "#047857";
             timerEl.style.background = "#ecfdf5";
             timerEl.style.borderColor = "#a7f3d0";
-            timerEl.textContent = `✓ OTP sent. Valid for 10 minutes (${mm}:${ss}) — Check your spam folder if not in Inbox.`;
+            timerEl.innerHTML = `✓ OTP sent to your email from <strong>loginprep@zohomail.in</strong> (valid for 10 minutes). Check your Spam folder if not in Inbox. <span style="display:inline-block;margin-left:4px;padding:1px 6px;border-radius:6px;background:#d1fae5;color:#065f46;font-variant-numeric:tabular-nums;">${mm}:${ss}</span>`;
           }
         };
         draw();
@@ -3813,25 +4625,66 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null) {
         }, 1000);
       };
       resendBtn.onclick = async () => {
-        const email = (document.getElementById("authEmail").value || "").trim();
+        const LINKED_EMAIL_WARNING = "This email ID is already linked with another account. Please try with Login with OTP.";
+        const email = (document.getElementById("authEmail").value || "").trim().toLowerCase();
         const st = document.getElementById("authStatusMsg");
-        if (!email) { st.style.color = "#dc2626"; st.textContent = "Please enter your email first."; return; }
-        st.style.color = "#475569";
-        st.textContent = "Sending OTP...";
+        const timerEl = document.getElementById("authOtpTimer");
+        if (emailErr) emailErr.classList.add("hidden");
+        if (mode === "register") {
+          const fullName = (document.getElementById("authFullName")?.value || "").trim();
+          if (!fullName) {
+            if (timerEl) timerEl.classList.add("hidden");
+            st.style.color = "#dc2626";
+            st.style.fontWeight = "700";
+            st.textContent = "Please enter your full name before requesting an OTP.";
+            document.getElementById("authFullName")?.focus();
+            return;
+          }
+        }
+        if (!email) {
+          if (timerEl) timerEl.classList.add("hidden");
+          st.style.color = "#dc2626";
+          st.style.fontWeight = "700";
+          st.textContent = "Please enter your email first.";
+          document.getElementById("authEmail")?.focus();
+          return;
+        }
         try {
+          if (mode === "register") {
+            st.style.color = "#475569";
+            st.style.fontWeight = "600";
+            st.textContent = "Checking email availability...";
+            const alreadyExists = await checkAuthUserExistsByEmail(email);
+            if (alreadyExists !== false) {
+              if (timerEl) timerEl.classList.add("hidden");
+              st.style.color = "#dc2626";
+              st.style.fontWeight = "700";
+              st.textContent = LINKED_EMAIL_WARNING;
+              return;
+            }
+          }
+          st.style.color = "#475569";
+          st.style.fontWeight = "600";
+          st.textContent = "Sending OTP...";
           await sbFetch("/auth/v1/otp", { method: "POST", body: JSON.stringify({ email, create_user: mode === "register" }) });
           pendingEmail = email;
+          if (mode === "signin") loginOtpSent = true;
           startCooldown(45);
           startOtpExpiry(600);
-          st.style.color = "#047857";
-          st.textContent = "✓ OTP sent from loginprep@zohomail.in. Check your spam folder if not in Inbox.";
+          st.style.fontWeight = "400";
+          st.textContent = "";
         } catch (err) {
           const msg = err && err.message ? err.message : String(err || "Failed");
+          if (err && err.status === 429) {
+            startCooldown(45);
+          }
           if (mode === "register" && /already\s*registered|already\s*exists|email_exists|duplicate/i.test(msg)) {
-            if (emailErr) emailErr.classList.remove("hidden");
-            st.textContent = "";
+            st.style.color = "#dc2626";
+            st.style.fontWeight = "700";
+            st.textContent = LINKED_EMAIL_WARNING;
           } else {
             st.style.color = "#dc2626";
+            st.style.fontWeight = "600";
             st.textContent = msg;
           }
         }
@@ -3842,15 +4695,15 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null) {
       verifyOtpBtn.onclick = async () => {
         const st = document.getElementById("authStatusMsg");
         const email = (document.getElementById("authEmail").value || "").trim();
-        const token = (document.getElementById("authOtpCode").value || "").trim();
-        if (!email || !token) { st.style.color = "#dc2626"; st.textContent = "Enter your email and 6-digit OTP first."; return; }
+        const otpCode = (document.getElementById("authOtpCode").value || "").trim().replace(/\s+/g, "");
+        if (!email || !otpCode) { st.style.color = "#dc2626"; st.textContent = "Enter your email and 6-digit OTP first."; return; }
         st.style.color = "#475569"; st.textContent = "Verifying OTP...";
         try {
           let res;
           try {
-            res = await sbFetch("/auth/v1/verify", { method: "POST", body: JSON.stringify({ email, token, type: "email" }) });
+            res = await sbFetch("/auth/v1/verify", { method: "POST", body: JSON.stringify({ email, token: otpCode, type: "email" }) });
           } catch (e1) {
-            res = await sbFetch("/auth/v1/verify", { method: "POST", body: JSON.stringify({ email, token, type: "signup" }) });
+            res = await sbFetch("/auth/v1/verify", { method: "POST", body: JSON.stringify({ email, token: otpCode, type: "signup" }) });
           }
           if (res && res.access_token) {
             otpVerified = true;
@@ -3870,77 +4723,87 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null) {
             st.textContent = "✓ OTP verified! Now create your password below.";
           }
         } catch (err) {
-          const rawMsg = err && err.message ? err.message : String(err || "Invalid OTP");
           st.style.color = "#dc2626";
-          st.textContent = /token|otp/i.test(rawMsg) ? "Invalid or expired OTP. Please click Get OTP again." : rawMsg.replace(/token/gi, "OTP");
+          st.textContent = (err && err.message) ? err.message : "Invalid or expired OTP. Please click Get OTP again.";
         }
       };
     }
-    document.getElementById("authSubmitBtn").onclick = async () => {
-      const st = document.getElementById("authStatusMsg");
-      const email = (document.getElementById("authEmail").value || "").trim();
-      if (!email) { st.style.color = "#dc2626"; st.textContent = "Email is required."; return; }
-      st.style.color = "#475569";
-      st.textContent = "Please wait...";
-      try {
-        if (mode === "register") {
-          if (!otpVerified || !verifiedSession) {
-            st.style.color = "#dc2626";
-            st.textContent = "Please verify your OTP first.";
-            return;
-          }
-          const fullName = (document.getElementById("authFullName").value || "").trim();
-          const password = document.getElementById("authPassword").value || "";
-          if (!fullName) {
-            st.style.color = "#dc2626";
-            st.textContent = "Enter your Full Name.";
-            return;
-          }
-          const missingPw = [];
-          if (password.length < 6) missingPw.push("6+ characters");
-          if (!/[A-Z]/.test(password)) missingPw.push("1 uppercase letter (A–Z)");
-          if (!/[a-z]/.test(password)) missingPw.push("1 lowercase letter (a–z)");
-          if (!/[0-9]/.test(password)) missingPw.push("1 number (0–9)");
-          if (!/[^A-Za-z0-9]/.test(password)) missingPw.push("1 special character");
-          if (missingPw.length > 0) {
-            st.style.color = "#dc2626";
-            st.textContent = "Password must include: " + missingPw.join(", ") + ".";
-            return;
-          }
-          await sbFetch("/auth/v1/user", { method: "PUT", body: JSON.stringify({ password, data: { full_name: fullName } }) }, verifiedSession.access_token);
-          saveSupabaseSession(verifiedSession);
-          await upsertAccountRow(verifiedSession, fullName);
-          await fetchAndMergeCloudData(verifiedSession);
-          await finishAuth();
-        } else {
-          const cred = (document.getElementById("authCredential").value || "").trim();
-          if (!cred) { st.style.color = "#dc2626"; st.textContent = "Enter your OTP or Password."; return; }
-          let res;
-          if (/^\d{6}$/.test(cred)) {
-            res = await sbFetch("/auth/v1/verify", { method: "POST", body: JSON.stringify({ email, token: cred, type: "email" }) });
+    const submitBtn = document.getElementById("authSubmitBtn");
+    if (submitBtn) {
+      submitBtn.onclick = async () => {
+        const st = document.getElementById("authStatusMsg");
+        const email = (document.getElementById("authEmail").value || "").trim();
+        if (!email) { st.style.color = "#dc2626"; st.textContent = "Email is required."; return; }
+        st.style.color = "#475569";
+        st.textContent = "Please wait...";
+        try {
+          if (mode === "register") {
+            if (!otpVerified || !verifiedSession) {
+              st.style.color = "#dc2626";
+              st.textContent = "Please verify your OTP first.";
+              return;
+            }
+            const fullName = (document.getElementById("authFullName").value || "").trim();
+            const pwCheck = validateStrongPassword(document.getElementById("authPassword").value || "");
+            if (!fullName) {
+              st.style.color = "#dc2626";
+              st.textContent = "Enter your Full Name.";
+              return;
+            }
+            if (!pwCheck.ok) {
+              st.style.color = "#dc2626";
+              st.textContent = "Password must include: " + pwCheck.missing.join(", ") + ".";
+              return;
+            }
+            const updated = await sbFetch("/auth/v1/user", { method: "PUT", body: JSON.stringify({ password: pwCheck.trimmed, data: { full_name: fullName } }) }, verifiedSession.access_token);
+            if (updated && updated.id) verifiedSession.user = updated;
+            await upsertAccountRow(verifiedSession, fullName);
+            saveSupabaseSession(verifiedSession);
+            await registerCurrentDevice(verifiedSession);
+            await fetchAndMergeCloudData(verifiedSession);
+            await finishAuth();
           } else {
-            res = await sbFetch("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email, password: cred }) });
+            const rawCred = document.getElementById("authCredential").value || "";
+            const credTrimmed = rawCred.trim();
+            const otpCode = credTrimmed.replace(/\s+/g, "");
+            if (!credTrimmed) { st.style.color = "#dc2626"; st.textContent = "Enter your OTP or Password."; return; }
+            const isOtpEntry = /^\d{6,8}$/.test(otpCode) || (loginOtpSent && /^\d+$/.test(otpCode));
+            if (isOtpEntry) {
+              if (otpCode.length < 6) {
+                st.style.color = "#dc2626";
+                st.textContent = "Please enter the full 6-digit OTP from your email.";
+                return;
+              }
+              const res = await sbFetch("/auth/v1/verify", { method: "POST", body: JSON.stringify({ email, token: otpCode, type: "email" }) });
+              if (!res || !res.access_token) throw new Error("Invalid or expired OTP. Please click Get OTP again.");
+              res.expires_at = Math.floor(Date.now() / 1000) + (res.expires_in || 3600);
+              await registerCurrentDeviceSession(res);
+              pendingEmail = email;
+              loginOtpSession = res;
+              mount();
+              return;
+            }
+            const res = await sbFetch("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email, password: credTrimmed }) });
+            res.expires_at = Math.floor(Date.now() / 1000) + (res.expires_in || 3600);
+            await upsertAccountRow(res, res.user?.user_metadata?.full_name || email.split("@")[0]);
+            saveSupabaseSession(res);
+            await registerCurrentDevice(res);
+            await fetchAndMergeCloudData(res);
+            await finishAuth();
           }
-          res.expires_at = Math.floor(Date.now() / 1000) + (res.expires_in || 3600);
-          saveSupabaseSession(res);
-          await upsertAccountRow(res, res.user?.user_metadata?.full_name || email.split("@")[0]);
-          await fetchAndMergeCloudData(res);
-          await finishAuth();
+        } catch (err) {
+          const msg = err && err.message ? err.message : String(err || "Request failed");
+          if (mode === "register" && /already\s*registered|already\s*exists|email_exists|duplicate/i.test(msg)) {
+            st.style.color = "#dc2626";
+            st.style.fontWeight = "700";
+            st.textContent = "This email ID is already linked with another account. Please try with Login with OTP.";
+          } else {
+            st.style.color = "#dc2626";
+            st.textContent = msg;
+          }
         }
-      } catch (err) {
-        const rawMsg = err && err.message ? err.message : String(err || "Request failed");
-        const msg = /token|otp/i.test(rawMsg) && /invalid|expired/i.test(rawMsg)
-          ? "Invalid or expired OTP. Please click Get OTP again."
-          : rawMsg.replace(/token/gi, "OTP");
-        if (mode === "register" && /already\s*registered|already\s*exists|email_exists|duplicate/i.test(msg)) {
-          if (emailErr) emailErr.classList.remove("hidden");
-          st.textContent = "";
-        } else {
-          st.style.color = "#dc2626";
-          st.textContent = msg;
-        }
-      }
-    };
+      };
+    }
   };
   mount();
 }
@@ -3989,8 +4852,14 @@ async function fetchAndMergeCloudData(session) {
               topicsDone: Object.assign({}, rem.topicsDone || {}, loc.topicsDone || {}),
               revisionsDone: Object.assign({}, rem.revisionsDone || {}, loc.revisionsDone || {}),
               attempts: Object.assign({}, rem.attempts || {}, loc.attempts || {}),
-              tryThese: Object.assign({}, rem.tryThese || {}, loc.tryThese || {})
+              tryThese: Object.assign({}, rem.tryThese || {}, loc.tryThese || {}),
+              namazConfig: (r.class_id === "class10" || r.class_id === "ug")
+                ? (isSavedSlotConfig(loc.namazConfig) ? loc.namazConfig : (rem.namazConfig || loc.namazConfig))
+                : (loc.namazConfig || rem.namazConfig)
             });
+            if ((r.class_id === "class10" || r.class_id === "ug") && isSavedSlotConfig(merged.namazConfig)) {
+              saveClassDefaultSlot(r.class_id, merged.namazConfig);
+            }
             localStorage.setItem(key, JSON.stringify(merged));
           } catch (e) {}
         }
@@ -4126,26 +4995,32 @@ function renderCloudSyncPanelHtml() {
   const lastMsg = localStorage.getItem("amp_nts_last_sync_msg") || "";
   if (!s) {
     return `
-      <div class="row-between">
-        <div>
-          <div style="font-size:13px;font-weight:700;">Cloud Account &amp; Multi-Device Sync</div>
-          <div style="font-size:11.5px;color:var(--muted);">Sign in with Email to sync all child profiles</div>
+      <div class="stack-sm">
+        <div class="row-between">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:#0f172a;">Cloud Account &amp; Multi-Device Sync</div>
+            <div style="font-size:11.5px;color:#475569;">Sign in with Email to sync all child profiles</div>
+          </div>
+          <button type="button" id="cloudOpenAuthBtn" class="btn btn-primary btn-sm" style="background:#2563eb;color:#ffffff;">Sign In / Register</button>
         </div>
-        <button type="button" id="cloudOpenAuthBtn" class="btn btn-primary btn-sm">Sign In / Register</button>
+        <div class="row-between">
+          <span style="font-size:11px;color:#475569;">Local device storage is active</span>
+          <button type="button" id="cloudOfflineKeepBtn" class="btn btn-outline btn-sm" style="color:#0f172a;border-color:#cbd5e1;background:#ffffff;">Use without cloud backup</button>
+        </div>
       </div>`;
   }
   return `
     <div class="stack-sm">
       <div class="row-between">
         <div>
-          <div style="font-size:13px;font-weight:700;">Cloud Sync: ${escHtml(s.user.email)}</div>
-          <div id="cloudSyncStatusLine" style="font-size:11.5px;color:var(--emerald);">${escHtml(lastMsg || "Ready to sync")}</div>
-          <div style="font-size:11px;color:var(--muted);">Last backup: <strong>${escHtml(getFormattedLastBackup())}</strong></div>
+          <div style="font-size:13px;font-weight:700;color:#0f172a;">Cloud Sync: ${escHtml(s.user.email)}</div>
+          <div id="cloudSyncStatusLine" style="font-size:11.5px;color:#047857;">${escHtml(lastMsg || "Ready to sync")}</div>
+          <div style="font-size:11px;color:#475569;">Last backup: <strong>${escHtml(getFormattedLastBackup())}</strong></div>
         </div>
-        <button type="button" id="cloudSignOutBtn" class="btn btn-outline btn-sm">Sign Out</button>
+        <button type="button" id="cloudSignOutBtn" class="btn btn-outline btn-sm" style="color:#0f172a;border-color:#cbd5e1;background:#ffffff;">Sign Out</button>
       </div>
       <div class="row-between">
-        <span style="font-size:11.5px;color:var(--muted);">Manual uploads: <strong>${left} / ${MANUAL_LIMIT_PER_24H} left</strong> (24h)</span>
+        <span style="font-size:11.5px;color:#475569;">Manual uploads: <strong>${left} / ${MANUAL_LIMIT_PER_24H} left</strong> (24h)</span>
         <button type="button" id="cloudUploadNowBtn" class="btn btn-emerald btn-sm" ${left <= 0 ? 'disabled' : ''}>Upload My Data to Cloud</button>
       </div>
     </div>`;
@@ -4153,20 +5028,26 @@ function renderCloudSyncPanelHtml() {
 
 function wireCloudSyncSettingsEvents() {
   const authBtn = document.getElementById("cloudOpenAuthBtn");
-  if (authBtn) authBtn.onclick = () => { closeModal(); openAuthModal(currentClassId); };
+  if (authBtn) authBtn.onclick = () => { closeSettingsPage(true); openAuthModal(currentClassId); };
+  const offBtn = document.getElementById("cloudOfflineKeepBtn");
+  if (offBtn) offBtn.onclick = () => { safeSessionSet("amp_nts_offline_skip", "1"); closeSettingsPage(false); };
   const outBtn = document.getElementById("cloudSignOutBtn");
-  if (outBtn) outBtn.onclick = () => { saveSupabaseSession(null); openSettingsModal(); };
+  if (outBtn) outBtn.onclick = async () => {
+    outBtn.disabled = true;
+    await handleManualSignOut();
+    openSettingsModal(true);
+  };
   const upBtn = document.getElementById("cloudUploadNowBtn");
   if (upBtn) {
     upBtn.onclick = async () => {
       const st = document.getElementById("cloudSyncStatusLine");
       upBtn.disabled = true;
-      if (st) { st.style.color = "var(--muted)"; st.textContent = "Syncing..."; }
+      if (st) { st.style.color = "#475569"; st.textContent = "Syncing..."; }
       try {
         await syncAllToCloud(false);
-        openSettingsModal();
+        openSettingsModal(true);
       } catch (err) {
-        if (st) { st.style.color = "var(--rose)"; st.textContent = err.message; }
+        if (st) { st.style.color = "#dc2626"; st.textContent = err.message; }
         upBtn.disabled = false;
       }
     };

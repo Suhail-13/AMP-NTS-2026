@@ -89,15 +89,15 @@ jobs:
               TAG="v${VERSION_NAME}"
               TITLE="v${VERSION_NAME}"
             else
-              TAG="v3.0-${{ github.run_number }}"
-              TITLE="v3.0-${{ github.run_number }}"
+              TAG="v5.0-b6"
+              TITLE="v5.0 (Build 6)"
             fi
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
           echo "RELEASE_TITLE=$TITLE" >> "$GITHUB_ENV"
 
       - name: Publish Signed APK and AAB to GitHub Releases
-        if: hashFiles('app/build/outputs/apk/release/app-release.apk') != ''
+        if: hashFiles('app/build/outputs/apk/release/app-release.apk') != '' && hashFiles('app/build/outputs/bundle/release/app-release.aab') != ''
         uses: softprops/action-gh-release@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

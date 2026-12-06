@@ -3,11 +3,11 @@
 
 create extension if not exists pgcrypto;
 
--- 1. Accounts table (linked to auth.users)
+-- 1. Accounts table (linked strictly to auth.users by id; no blocking unique constraint on email)
 create table if not exists public.accounts (
   id uuid primary key references auth.users(id) on delete cascade,
   full_name text not null,
-  email text not null unique,
+  email text not null,
   created_at timestamptz not null default now()
 );
 
@@ -97,3 +97,58 @@ create policy "daily_sync_logs_update_own" on public.daily_sync_logs
 create index if not exists idx_child_profiles_account on public.child_profiles(account_id);
 create index if not exists idx_progress_reports_account on public.progress_reports(account_id);
 create index if not exists idx_daily_sync_logs_account_date on public.daily_sync_logs(account_id, sync_date);
+
+-- 5. Completed registration check for Register (only returns true once OTP confirmed AND public.accounts row completed)
+drop function if exists public.is_email_linked(text);
+
+create or replace function public.check_auth_user_exists_by_email(p_email text)
+returns boolean
+language sql
+security definer
+set search_path = public, auth, pg_temp
+as $$
+  SELECT EXISTS (
+    SELECT 1
+    FROM auth.users u
+    INNER JOIN public.accounts a ON a.id = u.id
+    WHERE lower(u.email) = lower(trim(p_email))
+      AND u.email_confirmed_at IS NOT NULL
+  );
+$$;
+
+revoke all on function public.check_auth_user_exists_by_email(text) from public;
+grant execute on function public.check_auth_user_exists_by_email(text) to anon, authenticated;
+
+-- 6. Remove any blocking UNIQUE(email) constraint so deleted/re-registered auth.uid() never collides with orphaned rows
+alter table public.accounts drop constraint if exists accounts_email_key;
+drop index if exists public.accounts_email_key;
+
+-- 7. Unlimited device tracking & remote session management (strictly isolated to user_id = auth.uid())
+create table if not exists public.user_devices (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  device_id text not null,
+  device_name text not null,
+  platform text not null,
+  is_active boolean not null default true,
+  last_active_at timestamptz not null default now(),
+  created_at timestamptz not null default now(),
+  logged_out_at timestamptz,
+  unique (user_id, device_id)
+);
+
+create index if not exists idx_user_devices_user on public.user_devices(user_id);
+
+alter table public.user_devices enable row level security;
+
+create policy "user_devices_select_own" on public.user_devices
+  for select using (auth.uid() = user_id);
+
+create policy "user_devices_insert_own" on public.user_devices
+  for insert with check (auth.uid() = user_id);
+
+create policy "user_devices_update_own" on public.user_devices
+  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+create policy "user_devices_delete_own" on public.user_devices
+  for delete using (auth.uid() = user_id);
