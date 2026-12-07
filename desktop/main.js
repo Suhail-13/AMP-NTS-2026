@@ -7,7 +7,8 @@ const desktopHostName = (process.env.COMPUTERNAME || os.hostname() || "").trim()
 ipcMain.on("amp-desktop-info-sync", (event) => {
   event.returnValue = {
     platform: process.platform === "darwin" ? "macOS" : (process.platform === "linux" ? "Linux" : "Windows"),
-    computerName: desktopHostName
+    computerName: desktopHostName,
+    appVersion: app.getVersion()
   };
 });
 
@@ -29,7 +30,7 @@ function createWindow() {
     minHeight: 600,
     show: false,
     backgroundColor: "#ffffff",
-    title: "AMP NTS 2026 — Offline Study Companion",
+    title: "AMP NTS 2026 v6.2 — Offline Study Companion",
     icon: path.join(__dirname, "icon.ico"),
     autoHideMenuBar: true,
     webPreferences: {

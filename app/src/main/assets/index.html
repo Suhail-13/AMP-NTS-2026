@@ -841,20 +841,20 @@
         </div>
         <div class="card">
           <h3 style="margin:0 0 4px; font-size:15px; font-weight:800;">Attempted Quizzes &amp; Exams</h3>
-          <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">Tap any attempt to review selected answers and step-by-step explanations.</p>
-          <div id="attemptsList" class="stack-sm" style="max-height:290px; overflow-y:auto;"></div>
+          <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">Organized day-wise (Day 1, Day 2, ...) in canonical sequence with ordered questions &amp; selected answers.</p>
+          <div id="attemptsList" class="stack-sm" style="max-height:480px; overflow-y:auto;"></div>
         </div>
       </div>
 
       <div class="card stack-sm" id="tryTheseReportCard">
         <div class="row-between">
           <div>
-            <h3 style="margin:0 0 4px; font-size:15.5px; font-weight:800;">Try These Practice Report (Sequence-Ordered)</h3>
-            <p style="margin:0; font-size:12px; color:var(--muted);">Final score is calculated strictly from your latest choice per question (Subject → Topic → Q1–Q7).</p>
+            <h3 style="margin:0 0 4px; font-size:15.5px; font-weight:800;">Try These Practice Report (Day-Wise &amp; Syllabus Order)</h3>
+            <p style="margin:0; font-size:12px; color:var(--muted);">Ordered Day 1 → Day 2 → ... in canonical syllabus sequence, showing all attempts (1st, 2nd, 3rd / Final) &amp; results.</p>
           </div>
           <div class="row">
             <span id="tryTheseScoreBadge" class="badge b-indigo">Final Score: 0 / 0 (0%)</span>
-            <button type="button" id="toggleTryHistoryBtn" class="btn btn-outline btn-sm">View All Selected Answers / History</button>
+            <button type="button" id="toggleTryHistoryBtn" class="btn btn-outline btn-sm">Show Attempt Timestamps</button>
           </div>
         </div>
         <div id="tryTheseReportList" class="stack-sm"></div>
@@ -1280,26 +1280,138 @@ function recordTryTheseSelection(topicId, qIdx, choiceIdx, ansIdx) {
   return existing;
 }
 
+function getCanonicalTopicOrderMap() {
+  const map = new Map();
+  const schedule = (APP_DATA && Array.isArray(APP_DATA.schedule)) ? APP_DATA.schedule : [];
+  const syllabus = (APP_DATA && Array.isArray(APP_DATA.syllabus)) ? APP_DATA.syllabus : [];
+  const syllabusIdxMap = new Map();
+  syllabus.forEach((tp, idx) => {
+    if (tp && tp.id && !syllabusIdxMap.has(tp.id)) syllabusIdxMap.set(tp.id, idx);
+  });
+
+  schedule.forEach(d => {
+    if (!d || d.type === "exam_day") return;
+    const mods = d.modules || {};
+    ["fajr", "asr", "isha_rev"].forEach((slotKey, sIdx) => {
+      const pairs = Array.isArray(mods[slotKey]) ? mods[slotKey] : [];
+      pairs.forEach((pair, mIdx) => {
+        const tid = Array.isArray(pair) ? pair[0] : pair;
+        if (tid && !map.has(tid)) {
+          map.set(tid, {
+            dayNum: Number(d.day) || 999,
+            dayLabel: `Day ${d.day}`,
+            dateLabel: d.date || d.label || "",
+            slotOrder: sIdx,
+            modOrder: mIdx,
+            syllabusIdx: syllabusIdxMap.has(tid) ? syllabusIdxMap.get(tid) : 9999
+          });
+        }
+      });
+    });
+    if (state.customPlanMap && typeof state.customPlanMap === "object") {
+      Object.keys(state.customPlanMap).forEach(ck => {
+        if (!ck.startsWith(`${d.day}_`)) return;
+        const arr = Array.isArray(state.customPlanMap[ck]) ? state.customPlanMap[ck] : [];
+        arr.forEach((pair, mIdx) => {
+          const tid = Array.isArray(pair) ? pair[0] : pair;
+          if (tid && !map.has(tid)) {
+            map.set(tid, {
+              dayNum: Number(d.day) || 999,
+              dayLabel: `Day ${d.day}`,
+              dateLabel: d.date || d.label || "",
+              slotOrder: 3,
+              modOrder: mIdx,
+              syllabusIdx: syllabusIdxMap.has(tid) ? syllabusIdxMap.get(tid) : 9999
+            });
+          }
+        });
+      });
+    }
+  });
+
+  syllabus.forEach((tp, idx) => {
+    if (tp && tp.id && !map.has(tp.id)) {
+      map.set(tp.id, {
+        dayNum: Number(tp.day) || 999,
+        dayLabel: tp.day ? `Day ${tp.day}` : "Additional Syllabus Topics",
+        dateLabel: tp.day ? "" : "Extra Topic Practice",
+        slotOrder: 99,
+        modOrder: idx,
+        syllabusIdx: idx
+      });
+    }
+  });
+  return map;
+}
+
+function getCanonicalTestOrderMap() {
+  const map = new Map();
+  let globalSeq = 0;
+  const register = (id, meta) => {
+    if (!id || map.has(id)) return;
+    map.set(id, Object.assign({ globalSeq: globalSeq++ }, meta));
+  };
+  const schedule = (APP_DATA && Array.isArray(APP_DATA.schedule)) ? APP_DATA.schedule : [];
+  schedule.forEach(d => {
+    if (!d || d.type === "exam_day") return;
+    const dayNum = Number(d.day) || 999;
+    const dayLabel = `Day ${dayNum}`;
+    const dateLabel = d.date || d.label || "";
+    if (d.type === "exam" && d.exam_id) {
+      register(d.exam_id, { dayNum, dayLabel, dateLabel, seqInDay: 0, kind: "exam" });
+    } else {
+      const q1 = `quiz_day_${dayNum}`;
+      const q2 = `quiz_day_${dayNum}_b`;
+      if (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[q1]) {
+        register(q1, { dayNum, dayLabel, dateLabel, seqInDay: 0, kind: "quiz" });
+      }
+      if (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[q2]) {
+        register(q2, { dayNum, dayLabel, dateLabel, seqInDay: 1, kind: "quiz" });
+      }
+    }
+  });
+  getAllQuizzesList().forEach((qz, idx) => {
+    if (!qz || !qz.id) return;
+    const dn = Number(qz.day) || 900;
+    register(qz.id, {
+      dayNum: dn,
+      dayLabel: qz.day ? `Day ${dn}` : (qz.is_custom ? "Custom Quizzes" : "Other Quizzes"),
+      dateLabel: qz.date || "",
+      seqInDay: 10 + idx,
+      kind: "quiz"
+    });
+  });
+  Object.values((APP_DATA && APP_DATA.full_exams) || {}).sort((a, b) => String(a.id || "").localeCompare(String(b.id || ""), undefined, { numeric: true })).forEach((ex, idx) => {
+    if (!ex || !ex.id) return;
+    register(ex.id, { dayNum: 920 + idx, dayLabel: "Full Mock Exams", dateLabel: ex.date || "", seqInDay: idx, kind: "exam" });
+  });
+  Object.values(getSamplePapersDict()).forEach((sp, idx) => {
+    if (!sp || !sp.id) return;
+    register(sp.id, { dayNum: 950 + idx, dayLabel: "Official Question Papers", dateLabel: sp.date || "", seqInDay: idx, kind: "sample" });
+  });
+  return map;
+}
+
 function getOrderedTryTheseRecords() {
   const entries = Object.values((state.tryThese && typeof state.tryThese === "object") ? state.tryThese : {})
     .filter(r => r && typeof r.finalChoice === "number");
+  const topicMap = getCanonicalTopicOrderMap();
   const syllabus = (APP_DATA && Array.isArray(APP_DATA.syllabus)) ? APP_DATA.syllabus : [];
   const subjectOrder = new Map();
-  const topicOrder = new Map();
-  syllabus.forEach((tp, idx) => {
+  syllabus.forEach(tp => {
     const sub = tp.subject || "General";
     if (!subjectOrder.has(sub)) subjectOrder.set(sub, subjectOrder.size);
-    if (!topicOrder.has(tp.id)) topicOrder.set(tp.id, idx);
   });
   return entries.sort((a, b) => {
+    const ma = topicMap.get(a.topicId) || { dayNum: 999, slotOrder: 99, modOrder: 9999, syllabusIdx: 9999 };
+    const mb = topicMap.get(b.topicId) || { dayNum: 999, slotOrder: 99, modOrder: 9999, syllabusIdx: 9999 };
+    if (ma.dayNum !== mb.dayNum) return ma.dayNum - mb.dayNum;
+    if (ma.slotOrder !== mb.slotOrder) return ma.slotOrder - mb.slotOrder;
+    if (ma.modOrder !== mb.modOrder) return ma.modOrder - mb.modOrder;
+    if (ma.syllabusIdx !== mb.syllabusIdx) return ma.syllabusIdx - mb.syllabusIdx;
     const sa = subjectOrder.has(a.subject) ? subjectOrder.get(a.subject) : 9999;
     const sb = subjectOrder.has(b.subject) ? subjectOrder.get(b.subject) : 9999;
     if (sa !== sb) return sa - sb;
-    const ta = topicOrder.has(a.topicId) ? topicOrder.get(a.topicId) : 9999;
-    const tb = topicOrder.has(b.topicId) ? topicOrder.get(b.topicId) : 9999;
-    if (ta !== tb) return ta - tb;
-    const subCmp = String(a.subject || "").localeCompare(String(b.subject || ""));
-    if (subCmp !== 0) return subCmp;
     const topCmp = String(a.topicTitle || "").localeCompare(String(b.topicTitle || ""), undefined, { numeric: true });
     if (topCmp !== 0) return topCmp;
     return (Number(a.qNum) || 0) - (Number(b.qNum) || 0);
@@ -1896,21 +2008,25 @@ function openSettingsModal(skipLoader = false) {
           "Confirm Permanent Delete",
           `<p>Are you sure you want to delete <strong>${escHtml(delName)}</strong> and permanently erase all their saved progress?</p>`,
           "Confirm Delete",
-          () => {
-            localStorage.removeItem(getProfileKey(currentClassId, delId));
-            const updated = getProfiles(currentClassId).filter(x => x.id !== delId);
+          async () => {
+            const delClassId = currentClassId;
+            localStorage.removeItem(getProfileKey(delClassId, delId));
+            const updated = getProfiles(delClassId).filter(x => x.id !== delId);
             if (updated.length > 0) {
               const nextStu = (delId === currentStudentId) ? updated[0] : (updated.find(x => x.id === currentStudentId) || updated[0]);
-              saveProfiles(currentClassId, updated, nextStu.id);
+              saveProfiles(delClassId, updated, nextStu.id);
               closeModal();
               closeSettingsPage(true);
-              activateStudentProfile(currentClassId, nextStu.id, nextStu.name);
+              activateStudentProfile(delClassId, nextStu.id, nextStu.name);
             } else {
-              saveProfiles(currentClassId, [], null);
+              saveProfiles(delClassId, [], null);
               currentStudentId = null;
               closeModal();
               closeSettingsPage(true);
-              openFirstTimeNamePrompt(currentClassId);
+              openFirstTimeNamePrompt(delClassId);
+            }
+            if (typeof handleDeletedProfileSync === "function") {
+              handleDeletedProfileSync(delClassId, delId, delName).catch(() => {});
             }
           },
           false
@@ -2033,6 +2149,7 @@ async function openDevicesManagerPage() {
               <span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#ffffff;color:#000000;border:1px solid #cbd5e1;">${escHtml(d.platform || "Web")}</span>
             </div>
           </div>
+          <button type="button" data-remove-dev="${escHtml(d.device_id)}" class="btn btn-rose-soft btn-sm" style="font-weight:700;white-space:nowrap;">Remove</button>
         </div>
         <div style="font-size:11.5px;color:#334155;">Logged out: <strong style="color:#000000;">${escHtml(formatDeviceTimestamp(d.logged_out_at || d.last_active_at))}</strong></div>
       </div>`).join("") : `<div style="padding:14px;border:1px dashed #cbd5e1;border-radius:12px;color:#475569;font-size:12.5px;text-align:center;">No inactive devices yet.</div>`;
@@ -2094,6 +2211,26 @@ async function openDevicesManagerPage() {
           errorMsg = (err && err.message) ? err.message : "Could not log out device.";
           btn.disabled = false;
           btn.textContent = "Log Out";
+          renderPage();
+        }
+      });
+    });
+
+    inner.querySelectorAll("[data-remove-dev]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const targetDevId = btn.dataset.removeDev;
+        btn.disabled = true;
+        btn.textContent = "Removing...";
+        errorMsg = "";
+        try {
+          const latestSess = (await ensureValidSession()) || s;
+          await permanentlyRemoveInactiveDevice(latestSess, targetDevId);
+          devices = await fetchUserDevices(latestSess);
+          renderPage();
+        } catch (err) {
+          errorMsg = (err && err.message) ? err.message : "Could not remove device.";
+          btn.disabled = false;
+          btn.textContent = "Remove";
           renderPage();
         }
       });
@@ -3689,7 +3826,9 @@ function renderReportQuestions() {
     const sel = attempt ? attempt.answers[i] : undefined;
     const status = sel === undefined ? "unanswered" : (sel === q.ans ? "correct" : "wrong");
     return { q, i, sel, status };
-  }).filter(item => state.reportFilter === "all" || item.status === state.reportFilter);
+  })
+  .sort((a, b) => (Number(a.q.num) || (a.i + 1)) - (Number(b.q.num) || (b.i + 1)))
+  .filter(item => state.reportFilter === "all" || item.status === state.reportFilter);
 
   if (items.length === 0) {
     list.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No questions match this filter.</div>`;
@@ -3759,9 +3898,26 @@ function renderReportQuestions() {
 }
 
 // --- TAB 6: REPORTS DASHBOARD ---
+const _expandedAttemptReportIds = new Set();
+
 function renderReportsDashboard() {
   if (typeof renderReportsCloudSyncBar === "function") renderReportsCloudSyncBar();
-  const allAttempts = Object.values(state.attempts);
+  const testOrderMap = getCanonicalTestOrderMap();
+  const getAttemptRank = (a) => {
+    const meta = testOrderMap.get(a.testId);
+    if (meta) return meta;
+    const dayMatch = String(a.testId || "").match(/quiz_day_(\d+)/);
+    const dn = dayMatch ? Number(dayMatch[1]) : 999;
+    return { dayNum: dn, dayLabel: dayMatch ? `Day ${dn}` : "Additional Tests", dateLabel: a.date || "", seqInDay: 99, globalSeq: dn * 100 + 99 };
+  };
+  const allAttempts = Object.values(state.attempts).sort((a, b) => {
+    const ra = getAttemptRank(a);
+    const rb = getAttemptRank(b);
+    if (ra.globalSeq !== rb.globalSeq) return ra.globalSeq - rb.globalSeq;
+    if (ra.dayNum !== rb.dayNum) return ra.dayNum - rb.dayNum;
+    if (ra.seqInDay !== rb.seqInDay) return ra.seqInDay - rb.seqInDay;
+    return String(a.testId || "").localeCompare(String(b.testId || ""), undefined, { numeric: true });
+  });
   const quizAttempts = allAttempts.filter(a => !a.is_full_exam);
   const examAttempts = allAttempts.filter(a => a.is_full_exam);
   const totalQuizzes = getAllQuizzesList().length;
@@ -3780,20 +3936,78 @@ function renderReportsDashboard() {
   if (allAttempts.length === 0) {
     attList.innerHTML = `<div style="padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;color:var(--muted);text-align:center;">No tests submitted yet.</div>`;
   } else {
-    attList.innerHTML = allAttempts.map(a => {
-      const lowScore = !a.is_full_exam && a.score < 10;
-      return `
-      <div class="row-between" style="padding:9px 11px;border:1px solid ${lowScore ? 'var(--rose-bd)' : 'var(--border)'};border-radius:12px;background:${lowScore ? 'var(--rose-bg)' : 'var(--surface)'};">
-        <div>
-          <div style="font-size:13.5px;font-weight:700;">${escHtml(a.title)}</div>
-          <div style="font-size:12px;color:var(--muted);">${escHtml(a.date || "")} · Score: <strong style="color:${lowScore ? 'var(--rose)' : 'var(--emerald)'};">${a.score}/${a.total} (${a.pct}%)</strong>${lowScore ? ' · Score < 10' : ''}</div>
+    const groups = [];
+    const groupMap = new Map();
+    allAttempts.forEach(a => {
+      const rk = getAttemptRank(a);
+      const gk = `${rk.dayNum}::${rk.dayLabel}`;
+      if (!groupMap.has(gk)) {
+        const g = { dayLabel: rk.dayLabel, dateLabel: rk.dateLabel, items: [] };
+        groupMap.set(gk, g);
+        groups.push(g);
+      }
+      groupMap.get(gk).items.push(a);
+    });
+
+    attList.innerHTML = groups.map(g => `
+      <div class="stack-xs" style="display:flex;flex-direction:column;gap:6px;">
+        <div class="row-between" style="padding:5px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);">
+          <strong style="font-size:12px;color:var(--primary);">${escHtml(g.dayLabel)}${g.dateLabel ? ` · ${escHtml(g.dateLabel)}` : ""}</strong>
+          <span style="font-size:11px;color:var(--muted);font-weight:700;">${g.items.length} ${g.items.length === 1 ? "Test" : "Tests"}</span>
         </div>
-        <div class="row">
-          ${lowScore ? `<button data-retake="${a.testId}" class="dash-retake-btn btn btn-rose-soft btn-sm">🔄 Retake Quiz</button>` : ""}
-          <button data-report="${a.testId}" class="dash-report-btn btn btn-primary btn-sm">Report</button>
-        </div>
-      </div>`;
-    }).join("");
+        ${g.items.map(a => {
+          const lowScore = !a.is_full_exam && a.score < 10;
+          const snap = getReportTestSnapshot(a.testId);
+          const orderedQs = snap && Array.isArray(snap.questions)
+            ? snap.questions.map((q, qi) => ({ q, qi })).sort((x, y) => (Number(x.q.num) || (x.qi + 1)) - (Number(y.q.num) || (y.qi + 1)))
+            : [];
+          const isExp = _expandedAttemptReportIds.has(a.testId);
+          const qSeqHtml = isExp && orderedQs.length ? `
+            <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:5px;">
+              ${orderedQs.map(({ q, qi }) => {
+                const qNo = Number(q.num) || (qi + 1);
+                const sel = a.answers ? a.answers[qi] : undefined;
+                const opts = Array.isArray(q.options) ? q.options : [];
+                const isCor = sel !== undefined && Number(sel) === Number(q.ans);
+                const selTxt = sel !== undefined ? `(${LETTERS[sel] || "?"}) ${opts[sel] != null ? opts[sel] : ""}` : "Not Answered";
+                const corrTxt = `(${LETTERS[q.ans] || "?"}) ${opts[q.ans] != null ? opts[q.ans] : ""}`;
+                return `
+                  <div style="padding:6px 8px;border-radius:8px;background:var(--surface-2);border:1px solid ${sel === undefined ? 'var(--border)' : (isCor ? 'var(--emerald-bd)' : 'var(--rose-bd)')};font-size:11.5px;">
+                    <div class="row-between" style="gap:6px;margin-bottom:2px;">
+                      <strong style="color:var(--primary);">Q${qNo} · ${escHtml(q.subject || "")}</strong>
+                      <span style="font-weight:700;color:${sel === undefined ? 'var(--muted)' : (isCor ? 'var(--emerald)' : 'var(--rose)')};">${sel === undefined ? "Skipped" : (isCor ? "✓ Correct" : "✗ Wrong")}</span>
+                    </div>
+                    <div class="math-font" style="color:var(--ink-2);margin-bottom:2px;">${escHtml(q.q || "")}</div>
+                    <div class="math-font" style="color:var(--ink);">
+                      <strong>Selected:</strong> ${escHtml(selTxt)}
+                      ${!isCor ? ` · <strong style="color:var(--emerald);">Correct:</strong> ${escHtml(corrTxt)}` : ""}
+                    </div>
+                  </div>`;
+              }).join("")}
+            </div>` : "";
+          return `
+          <div style="padding:9px 11px;border:1px solid ${lowScore ? 'var(--rose-bd)' : 'var(--border)'};border-radius:12px;background:${lowScore ? 'var(--rose-bg)' : 'var(--surface)'};">
+            <div class="row-between" style="gap:8px;">
+              <div>
+                <div style="font-size:13.5px;font-weight:700;">${escHtml(a.title)}</div>
+                <div style="font-size:12px;color:var(--muted);">${escHtml(a.date || "")} · Score: <strong style="color:${lowScore ? 'var(--rose)' : 'var(--emerald)'};">${a.score}/${a.total} (${a.pct}%)</strong>${lowScore ? ' · Score < 10' : ''}</div>
+              </div>
+              <div class="row" style="gap:6px;">
+                ${orderedQs.length ? `<button type="button" data-toggle-qseq="${escHtml(a.testId)}" class="dash-qseq-btn btn btn-outline btn-sm">${isExp ? "Hide Q1–Q" + orderedQs.length : "Q1–Q" + orderedQs.length + " Answers"}</button>` : ""}
+                ${lowScore ? `<button data-retake="${a.testId}" class="dash-retake-btn btn btn-rose-soft btn-sm">🔄 Retake Quiz</button>` : ""}
+                <button data-report="${a.testId}" class="dash-report-btn btn btn-primary btn-sm">Report</button>
+              </div>
+            </div>
+            ${qSeqHtml}
+          </div>`;
+        }).join("")}
+      </div>`).join("");
+    attList.querySelectorAll(".dash-qseq-btn").forEach(b => b.addEventListener("click", () => {
+      const tid = b.dataset.toggleQseq;
+      if (_expandedAttemptReportIds.has(tid)) _expandedAttemptReportIds.delete(tid);
+      else _expandedAttemptReportIds.add(tid);
+      renderReportsDashboard();
+    }));
     attList.querySelectorAll(".dash-report-btn").forEach(b => b.addEventListener("click", () => openReport(b.dataset.report)));
     attList.querySelectorAll(".dash-retake-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.retake)));
   }
@@ -3823,6 +4037,22 @@ function renderReportsDashboard() {
   renderTryTheseReport();
 }
 
+function formatOrdinalAttemptLabel(indexZero, totalCount) {
+  const n = indexZero + 1;
+  const mod100 = n % 100;
+  let suffix = "th";
+  if (mod100 < 11 || mod100 > 13) {
+    if (n % 10 === 1) suffix = "st";
+    else if (n % 10 === 2) suffix = "nd";
+    else if (n % 10 === 3) suffix = "rd";
+  }
+  const base = `${n}${suffix} Attempt`;
+  if (n === totalCount) {
+    return totalCount > 1 ? `${base} (Final Attempt)` : `${base} (Final)`;
+  }
+  return base;
+}
+
 function renderTryTheseReport() {
   const listEl = document.getElementById("tryTheseReportList");
   const badgeEl = document.getElementById("tryTheseScoreBadge");
@@ -3838,7 +4068,7 @@ function renderTryTheseReport() {
   badgeEl.className = `badge ${totalAttempted === 0 ? 'b-slate' : (accPct >= 60 ? 'b-green-soft' : 'b-rose-soft')}`;
 
   if (toggleBtn) {
-    toggleBtn.textContent = state.showTryHistory ? "Hide Selection History" : "View All Selected Answers / History";
+    toggleBtn.textContent = state.showTryHistory ? "Hide Timestamps" : "Show Attempt Timestamps";
     toggleBtn.className = `btn btn-sm ${state.showTryHistory ? 'btn-indigo' : 'btn-outline'}`;
   }
 
@@ -3847,54 +4077,87 @@ function renderTryTheseReport() {
     return;
   }
 
-  listEl.innerHTML = records.map(r => {
-    const fc = Number(r.finalChoice);
-    const ca = Number(r.correctAns);
-    const isRight = fc === ca;
-    const opts = Array.isArray(r.options) ? r.options : [];
-    const fcLetter = LETTERS[fc] || "?";
-    const caLetter = LETTERS[ca] || "?";
-    const fcText = opts[fc] != null ? opts[fc] : "";
-    const caText = opts[ca] != null ? opts[ca] : "";
-    const hist = Array.isArray(r.selectionHistory) ? r.selectionHistory : [];
+  const topicMap = getCanonicalTopicOrderMap();
+  const dayGroups = [];
+  const dayGroupMap = new Map();
+  records.forEach(r => {
+    const meta = topicMap.get(r.topicId) || { dayNum: 999, dayLabel: "Additional Syllabus Topics", dateLabel: "" };
+    const gk = `${meta.dayNum}::${meta.dayLabel}`;
+    if (!dayGroupMap.has(gk)) {
+      const g = { dayLabel: meta.dayLabel, dateLabel: meta.dateLabel, items: [] };
+      dayGroupMap.set(gk, g);
+      dayGroups.push(g);
+    }
+    dayGroupMap.get(gk).items.push(r);
+  });
 
-    const historyHtml = state.showTryHistory && hist.length > 0 ? `
-      <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px dashed var(--border);font-size:12px;">
-        <div style="font-weight:800;color:var(--ink-2);margin-bottom:4px;">All Selected Answers (${hist.length}):</div>
-        <div class="stack-xs" style="display:flex;flex-direction:column;gap:4px;">
-          ${hist.map((h, hi) => {
-            const hl = LETTERS[h.choice] || "?";
-            const ht = opts[h.choice] != null ? opts[h.choice] : "";
-            const ts = h.timestamp ? new Date(h.timestamp).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
-            return `
-              <div class="row-between" style="gap:8px;">
-                <span class="math-font" style="color:${h.isCorrect ? 'var(--emerald)' : 'var(--rose)'};font-weight:700;">
-                  #${hi + 1}: (${hl}) ${escHtml(ht)} ${h.isCorrect ? '✓' : '✗'}
-                </span>
-                ${ts ? `<span style="color:var(--muted);font-size:11px;white-space:nowrap;">${escHtml(ts)}</span>` : ""}
-              </div>`;
-          }).join("")}
-        </div>
-      </div>` : "";
+  listEl.innerHTML = dayGroups.map(g => {
+    const dayRight = g.items.filter(r => Number(r.finalChoice) === Number(r.correctAns)).length;
+    const cardsHtml = g.items.map(r => {
+      const fc = Number(r.finalChoice);
+      const ca = Number(r.correctAns);
+      const isRight = fc === ca;
+      const opts = Array.isArray(r.options) ? r.options : [];
+      const fcLetter = LETTERS[fc] || "?";
+      const caLetter = LETTERS[ca] || "?";
+      const fcText = opts[fc] != null ? opts[fc] : "";
+      const caText = opts[ca] != null ? opts[ca] : "";
+      const rawHist = (Array.isArray(r.selectionHistory) && r.selectionHistory.length > 0)
+        ? r.selectionHistory
+        : [{ choice: fc, isCorrect: isRight, timestamp: r.updatedAt || "" }];
+
+      const attemptsHtml = `
+        <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px dashed var(--border);font-size:12px;">
+          <div style="font-weight:800;color:var(--ink-2);margin-bottom:4px;">All Attempts &amp; Results (${rawHist.length}):</div>
+          <div class="stack-xs" style="display:flex;flex-direction:column;gap:4px;">
+            ${rawHist.map((h, hi) => {
+              const ch = Number(h.choice);
+              const ok = typeof h.isCorrect === "boolean" ? h.isCorrect : (ch === ca);
+              const hl = LETTERS[ch] || "?";
+              const ht = opts[ch] != null ? opts[ch] : "";
+              const attLabel = formatOrdinalAttemptLabel(hi, rawHist.length);
+              const ts = (state.showTryHistory && h.timestamp)
+                ? new Date(h.timestamp).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+                : "";
+              return `
+                <div class="row-between" style="gap:8px;padding:3px 6px;border-radius:6px;background:var(--surface);border:1px solid var(--border);">
+                  <span class="math-font" style="color:${ok ? 'var(--emerald)' : 'var(--rose)'};font-weight:700;">
+                    <strong>${escHtml(attLabel)}:</strong> (${hl}) ${escHtml(ht)} · ${ok ? 'Correct ✓' : 'Wrong ✗'}
+                  </span>
+                  ${ts ? `<span style="color:var(--muted);font-size:11px;white-space:nowrap;">${escHtml(ts)}</span>` : ""}
+                </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+
+      return `
+        <div style="padding:10px 12px;border-radius:12px;border:1px solid ${isRight ? 'var(--border)' : 'var(--rose-bd)'};background:${isRight ? 'var(--surface)' : 'var(--rose-bg)'};">
+          <div class="row-between" style="margin-bottom:4px;gap:6px;">
+            <div class="row" style="gap:6px;">
+              <span class="badge b-indigo">${escHtml(r.subject)}</span>
+              <span style="font-size:12.5px;font-weight:800;color:var(--ink);">${escHtml(r.topicTitle)} · Q${r.qNum}</span>
+            </div>
+            <div class="row" style="gap:6px;">
+              <span class="badge b-slate">${rawHist.length} ${rawHist.length === 1 ? "Attempt" : "Attempts"}</span>
+              <span class="badge ${isRight ? 'b-green-soft' : 'b-rose-soft'}">${isRight ? 'Final: Correct ✓' : 'Final: Wrong ✗'}</span>
+            </div>
+          </div>
+          ${r.qText ? `<div class="math-font" style="font-size:12.5px;color:var(--ink-2);margin-bottom:6px;">${escHtml(r.qText)}</div>` : ""}
+          <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;">
+            <span class="math-font"><strong style="color:${isRight ? 'var(--emerald)' : 'var(--rose)'};">Final Choice: (${fcLetter})</strong> ${escHtml(fcText)}</span>
+            <span class="math-font"><strong style="color:var(--emerald);">Correct Answer: (${caLetter})</strong> ${escHtml(caText)}</span>
+          </div>
+          ${attemptsHtml}
+        </div>`;
+    }).join("");
 
     return `
-      <div style="padding:10px 12px;border-radius:12px;border:1px solid ${isRight ? 'var(--border)' : 'var(--rose-bd)'};background:${isRight ? 'var(--surface)' : 'var(--rose-bg)'};">
-        <div class="row-between" style="margin-bottom:4px;gap:6px;">
-          <div class="row" style="gap:6px;">
-            <span class="badge b-indigo">${escHtml(r.subject)}</span>
-            <span style="font-size:12.5px;font-weight:800;color:var(--ink);">${escHtml(r.topicTitle)} · Q${r.qNum}</span>
-          </div>
-          <div class="row" style="gap:6px;">
-            ${hist.length > 1 ? `<span class="badge b-slate">${hist.length} selections</span>` : ""}
-            <span class="badge ${isRight ? 'b-green-soft' : 'b-rose-soft'}">${isRight ? 'Final: Correct ✓' : 'Final: Wrong ✗'}</span>
-          </div>
+      <div class="stack-xs" style="display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);">
+        <div class="row-between">
+          <strong style="font-size:13px;color:var(--primary);">${escHtml(g.dayLabel)}${g.dateLabel ? ` · ${escHtml(g.dateLabel)}` : ""}</strong>
+          <span class="badge ${dayRight === g.items.length ? 'b-green-soft' : 'b-indigo'}">${dayRight} / ${g.items.length} Final Correct</span>
         </div>
-        ${r.qText ? `<div class="math-font" style="font-size:12.5px;color:var(--ink-2);margin-bottom:6px;">${escHtml(r.qText)}</div>` : ""}
-        <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;">
-          <span class="math-font"><strong style="color:${isRight ? 'var(--emerald)' : 'var(--rose)'};">Final Choice: (${fcLetter})</strong> ${escHtml(fcText)}</span>
-          <span class="math-font"><strong style="color:var(--emerald);">Correct Answer: (${caLetter})</strong> ${escHtml(caText)}</span>
-        </div>
-        ${historyHtml}
+        ${cardsHtml}
       </div>`;
   }).join("");
 }
@@ -4188,15 +4451,20 @@ async function resolveDescriptiveDeviceInfo() {
   return getLocalDeviceInfo();
 }
 
-async function registerCurrentDeviceSession(sessionUser, explicitToken = null) {
+async function registerCurrentDeviceSession(sessionUser, explicitToken = null, opts = {}) {
   try {
+    const isFreshLogin = Boolean(opts && opts.isFreshLogin);
     const storedSess = getSupabaseSession();
     const userObj = (sessionUser && sessionUser.user) ? sessionUser.user : sessionUser;
     const uid = (userObj && userObj.id) || (storedSess && storedSess.user && storedSess.user.id) || null;
     const token = explicitToken || (sessionUser && sessionUser.access_token) || (storedSess && storedSess.access_token) || null;
     if (!uid || !token) return;
     const info = await resolveDescriptiveDeviceInfo();
-    const nowIso = new Date().toISOString();
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    if (isFreshLogin) {
+      recordReloggedDevice(uid, info.deviceId, nowMs);
+    }
     await sbFetch("/rest/v1/user_devices?on_conflict=user_id,device_id", {
       method: "POST",
       headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
@@ -4210,8 +4478,11 @@ async function registerCurrentDeviceSession(sessionUser, explicitToken = null) {
         logged_out_at: null
       })
     }, token);
+    if (isFreshLogin) {
+      await pushCloudAccountMeta({ user: { id: uid }, access_token: token });
+    }
     try {
-      localStorage.setItem(DEVICE_PING_AT_KEY, String(Date.now()));
+      localStorage.setItem(DEVICE_PING_AT_KEY, String(nowMs));
       localStorage.setItem(DEVICE_NAME_SENT_KEY, info.deviceName);
     } catch (e) {}
   } catch (err) {
@@ -4219,8 +4490,8 @@ async function registerCurrentDeviceSession(sessionUser, explicitToken = null) {
   }
 }
 
-async function registerCurrentDevice(session) {
-  return registerCurrentDeviceSession(session);
+async function registerCurrentDevice(session, isFreshLogin = false) {
+  return registerCurrentDeviceSession(session, null, { isFreshLogin });
 }
 
 async function markDeviceInactive(session, targetDeviceId) {
@@ -4233,12 +4504,34 @@ async function markDeviceInactive(session, targetDeviceId) {
   }, session.access_token);
 }
 
+async function deleteUserDeviceRow(session, targetDeviceId) {
+  if (!session || !session.access_token || !session.user || !session.user.id || !targetDeviceId) return;
+  await sbFetch(`/rest/v1/user_devices?user_id=eq.${session.user.id}&device_id=eq.${encodeURIComponent(targetDeviceId)}`, {
+    method: "DELETE",
+    headers: { "Prefer": "return=minimal" }
+  }, session.access_token);
+}
+
+async function permanentlyRemoveInactiveDevice(session, targetDeviceId) {
+  if (!session || !session.access_token || !session.user || !session.user.id || !targetDeviceId) return;
+  const uid = session.user.id;
+  await deleteUserDeviceRow(session, targetDeviceId);
+  await fetchCloudAccountMeta(session).catch(() => null);
+  recordRemovedDevice(uid, targetDeviceId, Date.now());
+  await pushCloudAccountMeta(session).catch(() => null);
+}
+
 async function fetchUserDevices(session) {
   if (!session || !session.access_token || !session.user || !session.user.id) return [];
-  const rows = await sbFetch(`/rest/v1/user_devices?user_id=eq.${session.user.id}&select=id,user_id,device_id,device_name,platform,is_active,last_active_at,created_at,logged_out_at&order=last_active_at.desc`, {
-    method: "GET"
-  }, session.access_token);
-  return Array.isArray(rows) ? rows : [];
+  const uid = session.user.id;
+  const [rows, meta] = await Promise.all([
+    sbFetch(`/rest/v1/user_devices?user_id=eq.${uid}&select=id,user_id,device_id,device_name,platform,is_active,last_active_at,created_at,logged_out_at&order=last_active_at.desc`, {
+      method: "GET"
+    }, session.access_token),
+    fetchCloudAccountMeta(session).catch(() => getLocalAccountMeta(uid))
+  ]);
+  const list = Array.isArray(rows) ? rows : [];
+  return list.filter(d => !isDeviceRemovedByMeta(d, meta || getLocalAccountMeta(uid)));
 }
 
 async function signOutScopeLocal(session = null) {
@@ -4279,20 +4572,40 @@ async function checkRemoteDeviceRevocation() {
     const s = await ensureValidSession();
     if (!s || !s.user || !s.user.id) return;
     const info = getLocalDeviceInfo();
-    const rows = await sbFetch(`/rest/v1/user_devices?user_id=eq.${s.user.id}&device_id=eq.${encodeURIComponent(info.deviceId)}&select=device_id,is_active,logged_out_at&limit=1`, {
-      method: "GET"
-    }, s.access_token);
-    if (Array.isArray(rows) && rows.length > 0 && rows[0].is_active === false) {
+    const [rows, meta] = await Promise.all([
+      sbFetch(`/rest/v1/user_devices?user_id=eq.${s.user.id}&device_id=eq.${encodeURIComponent(info.deviceId)}&select=device_id,is_active,logged_out_at,last_active_at&limit=1`, {
+        method: "GET"
+      }, s.access_token),
+      fetchCloudAccountMeta(s).catch(() => getLocalAccountMeta(s.user.id))
+    ]);
+    const activeMeta = meta || getLocalAccountMeta(s.user.id);
+    const remTs = Number((activeMeta.removedDevices && activeMeta.removedDevices[info.deviceId]) || 0);
+    const relogTs = Number((activeMeta.reloggedDevices && activeMeta.reloggedDevices[info.deviceId]) || 0);
+    const sessionLoginTs = Number(s.loggedInAt || 0);
+    const removedForThisSession = remTs > 0 && Math.max(sessionLoginTs, relogTs) <= remTs;
+
+    if ((Array.isArray(rows) && rows.length > 0 && rows[0].is_active === false) || removedForThisSession) {
       await signOutScopeLocal(s);
       closeDevicesPage(true);
       closePasswordUpdatePage(true);
       closeSettingsPage(true);
       closeModal();
-      openAuthModal(currentClassId, null, "signin", "This device was logged out from your device list. Please log in again.");
+      openAuthModal(currentClassId, null, "signin", "This device was logged out or removed from your device list. Please log in again.");
       return;
     }
     if (Array.isArray(rows) && rows.length === 0) {
-      await registerCurrentDeviceSession(s);
+      let hadPriorPing = false;
+      try { hadPriorPing = Boolean(localStorage.getItem(DEVICE_PING_AT_KEY)); } catch (e) {}
+      if (hadPriorPing || remTs > 0) {
+        await signOutScopeLocal(s);
+        closeDevicesPage(true);
+        closePasswordUpdatePage(true);
+        closeSettingsPage(true);
+        closeModal();
+        openAuthModal(currentClassId, null, "signin", "This device was removed from your account. Please log in again.");
+        return;
+      }
+      await registerCurrentDeviceSession(s, null, { isFreshLogin: false });
     } else if (Array.isArray(rows) && rows.length > 0 && rows[0].is_active === true) {
       let lastPing = 0;
       let lastSentName = "";
@@ -4302,7 +4615,7 @@ async function checkRemoteDeviceRevocation() {
       } catch (e) {}
       const resolvedInfo = await resolveDescriptiveDeviceInfo();
       if (resolvedInfo.deviceName !== lastSentName || (Date.now() - lastPing > 300000)) {
-        await registerCurrentDeviceSession(s);
+        await registerCurrentDeviceSession(s, null, { isFreshLogin: false });
       }
     }
   } catch (e) {
@@ -4320,6 +4633,211 @@ function initDeviceSessionMonitor() {
   window.addEventListener("online", () => checkRemoteDeviceRevocation());
 }
 
+const CLOUD_META_CLASS_ID = "class8";
+const CLOUD_META_CHILD_ID = "__amp_account_meta__";
+const CLOUD_META_ROW_ID = "class8___amp_account_meta__";
+
+function isCloudMetaReport(r) {
+  return Boolean(r && (r.child_id === CLOUD_META_CHILD_ID || r.id === CLOUD_META_ROW_ID));
+}
+
+function getAccountMetaKey(uid) {
+  return `amp_nts_account_meta_${uid || "guest"}`;
+}
+
+function normalizeAccountMeta(raw) {
+  const m = (raw && typeof raw === "object") ? raw : {};
+  return {
+    removedDevices: (m.removedDevices && typeof m.removedDevices === "object") ? { ...m.removedDevices } : {},
+    reloggedDevices: (m.reloggedDevices && typeof m.reloggedDevices === "object") ? { ...m.reloggedDevices } : {},
+    deletedProfiles: (m.deletedProfiles && typeof m.deletedProfiles === "object") ? { ...m.deletedProfiles } : {},
+    reprovisionedProfiles: (m.reprovisionedProfiles && typeof m.reprovisionedProfiles === "object") ? { ...m.reprovisionedProfiles } : {},
+    manualBackupQuota: (m.manualBackupQuota && typeof m.manualBackupQuota === "object")
+      ? { date: String(m.manualBackupQuota.date || ""), used: Number(m.manualBackupQuota.used || 0), updatedAt: Number(m.manualBackupQuota.updatedAt || 0) }
+      : { date: "", used: 0, updatedAt: 0 }
+  };
+}
+
+function getLocalAccountMeta(uid) {
+  try {
+    const raw = localStorage.getItem(getAccountMetaKey(uid));
+    if (raw) return normalizeAccountMeta(JSON.parse(raw));
+  } catch (e) {}
+  return normalizeAccountMeta(null);
+}
+
+function saveLocalAccountMeta(uid, meta) {
+  const clean = normalizeAccountMeta(meta);
+  try { localStorage.setItem(getAccountMetaKey(uid), JSON.stringify(clean)); } catch (e) {}
+  return clean;
+}
+
+function mergeAccountMeta(locRaw, remRaw) {
+  const loc = normalizeAccountMeta(locRaw);
+  const rem = normalizeAccountMeta(remRaw);
+  const removedDevices = {};
+  const reloggedDevices = {};
+  const allDevIds = new Set([
+    ...Object.keys(loc.removedDevices), ...Object.keys(rem.removedDevices),
+    ...Object.keys(loc.reloggedDevices), ...Object.keys(rem.reloggedDevices)
+  ]);
+  allDevIds.forEach(devId => {
+    const remTs = Math.max(Number(loc.removedDevices[devId]) || 0, Number(rem.removedDevices[devId]) || 0);
+    const relogTs = Math.max(Number(loc.reloggedDevices[devId]) || 0, Number(rem.reloggedDevices[devId]) || 0);
+    if (relogTs > remTs) {
+      reloggedDevices[devId] = relogTs;
+    } else if (remTs > 0) {
+      removedDevices[devId] = remTs;
+      if (relogTs > 0) reloggedDevices[devId] = relogTs;
+    }
+  });
+
+  const deletedProfiles = {};
+  const reprovisionedProfiles = {};
+  const allProfKeys = new Set([
+    ...Object.keys(loc.deletedProfiles), ...Object.keys(rem.deletedProfiles),
+    ...Object.keys(loc.reprovisionedProfiles), ...Object.keys(rem.reprovisionedProfiles)
+  ]);
+  allProfKeys.forEach(pk => {
+    const lDel = loc.deletedProfiles[pk];
+    const rDel = rem.deletedProfiles[pk];
+    const lDelTs = Number((lDel && lDel.deletedAt) || lDel || 0);
+    const rDelTs = Number((rDel && rDel.deletedAt) || rDel || 0);
+    const maxDelTs = Math.max(lDelTs, rDelTs);
+    const maxReprovTs = Math.max(Number(loc.reprovisionedProfiles[pk]) || 0, Number(rem.reprovisionedProfiles[pk]) || 0);
+    if (maxReprovTs > maxDelTs) {
+      reprovisionedProfiles[pk] = maxReprovTs;
+    } else if (maxDelTs > 0) {
+      const sample = (lDel && typeof lDel === "object") ? lDel : ((rDel && typeof rDel === "object") ? rDel : {});
+      const parts = pk.split("::");
+      deletedProfiles[pk] = {
+        classId: sample.classId || (parts.length > 1 ? parts[0] : ""),
+        profileId: sample.profileId || (parts.length > 1 ? parts[1] : pk),
+        deletedAt: maxDelTs
+      };
+      if (maxReprovTs > 0) reprovisionedProfiles[pk] = maxReprovTs;
+    }
+  });
+
+  const today = getTodayKey();
+  const lQ = (loc.manualBackupQuota && loc.manualBackupQuota.date === today) ? Number(loc.manualBackupQuota.used || 0) : 0;
+  const rQ = (rem.manualBackupQuota && rem.manualBackupQuota.date === today) ? Number(rem.manualBackupQuota.used || 0) : 0;
+  const quotaUsed = Math.max(0, Math.min(MANUAL_LIMIT_PER_24H, Math.max(lQ, rQ)));
+
+  return {
+    removedDevices,
+    reloggedDevices,
+    deletedProfiles,
+    reprovisionedProfiles,
+    manualBackupQuota: {
+      date: today,
+      used: quotaUsed,
+      updatedAt: Math.max(Number(loc.manualBackupQuota?.updatedAt) || 0, Number(rem.manualBackupQuota?.updatedAt) || 0)
+    }
+  };
+}
+
+function recordRemovedDevice(uid, deviceId, ts = Date.now()) {
+  if (!uid || !deviceId) return;
+  const meta = getLocalAccountMeta(uid);
+  meta.removedDevices[deviceId] = ts;
+  return saveLocalAccountMeta(uid, meta);
+}
+
+function recordReloggedDevice(uid, deviceId, ts = Date.now()) {
+  if (!uid || !deviceId) return;
+  const meta = getLocalAccountMeta(uid);
+  delete meta.removedDevices[deviceId];
+  meta.reloggedDevices[deviceId] = ts;
+  return saveLocalAccountMeta(uid, meta);
+}
+
+function isDeviceRemovedByMeta(deviceRow, meta) {
+  if (!deviceRow || !deviceRow.device_id || !meta) return false;
+  const remTs = Number((meta.removedDevices && meta.removedDevices[deviceRow.device_id]) || 0);
+  if (!remTs) return false;
+  const lastActTs = Date.parse(deviceRow.last_active_at || deviceRow.created_at || "") || 0;
+  const relogTs = Number((meta.reloggedDevices && meta.reloggedDevices[deviceRow.device_id]) || 0);
+  return Math.max(lastActTs, relogTs) <= remTs;
+}
+
+function recordDeletedProfile(uid, classId, profileId, ts = Date.now()) {
+  if (!uid || !classId || !profileId) return;
+  const meta = getLocalAccountMeta(uid);
+  const pk = `${classId}::${profileId}`;
+  meta.deletedProfiles[pk] = { classId, profileId, deletedAt: ts };
+  return saveLocalAccountMeta(uid, meta);
+}
+
+function recordReprovisionedProfile(uid, classId, profileId, ts = Date.now()) {
+  if (!uid || !classId || !profileId) return;
+  const meta = getLocalAccountMeta(uid);
+  const pk = `${classId}::${profileId}`;
+  delete meta.deletedProfiles[pk];
+  delete meta.deletedProfiles[profileId];
+  meta.reprovisionedProfiles[pk] = Math.max(ts, Date.now());
+  return saveLocalAccountMeta(uid, meta);
+}
+
+function getProfileDeletedAt(meta, classId, profileId) {
+  if (!meta || !meta.deletedProfiles || !profileId) return 0;
+  const pk = `${classId}::${profileId}`;
+  const entry = meta.deletedProfiles[pk] || meta.deletedProfiles[profileId];
+  if (!entry) return 0;
+  return Number(typeof entry === "object" ? entry.deletedAt : entry) || 0;
+}
+
+async function fetchCloudAccountMeta(session) {
+  if (!session || !session.access_token || !session.user || !session.user.id) return getLocalAccountMeta("guest");
+  const uid = session.user.id;
+  const localMeta = getLocalAccountMeta(uid);
+  try {
+    const rows = await sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&child_id=eq.${encodeURIComponent(CLOUD_META_CHILD_ID)}&select=progress_data&limit=1`, { method: "GET" }, session.access_token);
+    if (Array.isArray(rows) && rows.length > 0 && rows[0].progress_data) {
+      const merged = mergeAccountMeta(localMeta, rows[0].progress_data);
+      return saveLocalAccountMeta(uid, merged);
+    }
+  } catch (e) {}
+  return localMeta;
+}
+
+async function pushCloudAccountMeta(session) {
+  if (!session || !session.access_token || !session.user || !session.user.id) return;
+  const uid = session.user.id;
+  const meta = getLocalAccountMeta(uid);
+  await sbFetch("/rest/v1/progress_reports?on_conflict=account_id,class_id,child_id", {
+    method: "POST",
+    headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify([{
+      id: CLOUD_META_ROW_ID,
+      child_id: CLOUD_META_CHILD_ID,
+      account_id: uid,
+      class_id: CLOUD_META_CLASS_ID,
+      progress_data: meta,
+      updated_at: new Date().toISOString()
+    }])
+  }, session.access_token);
+}
+
+async function handleDeletedProfileSync(classId, profileId, profileName) {
+  const s = (await ensureValidSession()) || getSupabaseSession();
+  if (!s || !s.user || !s.user.id) return;
+  const uid = s.user.id;
+  recordDeletedProfile(uid, classId, profileId, Date.now());
+  if (!navigator.onLine) return;
+  try {
+    await Promise.all([
+      sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&class_id=eq.${encodeURIComponent(classId)}&id=eq.${encodeURIComponent(profileId)}`, {
+        method: "DELETE", headers: { "Prefer": "return=minimal" }
+      }, s.access_token).catch(() => null),
+      sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&class_id=eq.${encodeURIComponent(classId)}&child_id=eq.${encodeURIComponent(profileId)}`, {
+        method: "DELETE", headers: { "Prefer": "return=minimal" }
+      }, s.access_token).catch(() => null)
+    ]);
+    await pushCloudAccountMeta(s);
+  } catch (e) {}
+}
+
 function getSupabaseSession() {
   try {
     const raw = localStorage.getItem(SB_SESSION_KEY);
@@ -4330,8 +4848,12 @@ function getSupabaseSession() {
 }
 function saveSupabaseSession(s) {
   try {
-    if (s) localStorage.setItem(SB_SESSION_KEY, JSON.stringify(s));
-    else localStorage.removeItem(SB_SESSION_KEY);
+    if (s) {
+      if (!s.loggedInAt) s.loggedInAt = Date.now();
+      localStorage.setItem(SB_SESSION_KEY, JSON.stringify(s));
+    } else {
+      localStorage.removeItem(SB_SESSION_KEY);
+    }
   } catch (e) {}
 }
 function getTodayKey() {
@@ -4343,22 +4865,37 @@ function getAccountManualUsedKey(uid) {
 }
 function getManualSyncTracker() {
   const s = getSupabaseSession();
-  const key = getAccountManualUsedKey(s && s.user && s.user.id);
+  const uid = s && s.user && s.user.id;
+  const today = getTodayKey();
+  const key = getAccountManualUsedKey(uid);
   try {
     const raw = localStorage.getItem(key);
-    const parsed = Number(raw || 0);
-    if (!Number.isNaN(parsed) && parsed >= 0) {
-      return { count: Math.min(MANUAL_LIMIT_PER_24H, parsed) };
+    if (raw) {
+      if (raw.trim().startsWith("{")) {
+        const obj = JSON.parse(raw);
+        if (obj && obj.date === today) {
+          return { date: today, count: Math.max(0, Math.min(MANUAL_LIMIT_PER_24H, Number(obj.count) || 0)) };
+        }
+        return { date: today, count: 0 };
+      }
+      // Legacy bare integer without date resets cleanly on daily boundary check
+      return { date: today, count: 0 };
     }
   } catch (e) {}
-  return { count: 0 };
+  return { date: today, count: 0 };
 }
 function setManualSyncCount(cnt, uid = null) {
   const s = getSupabaseSession();
   const targetUid = uid || (s && s.user && s.user.id);
+  const today = getTodayKey();
   const clamped = Math.max(0, Math.min(MANUAL_LIMIT_PER_24H, Number(cnt) || 0));
   try {
-    localStorage.setItem(getAccountManualUsedKey(targetUid), String(clamped));
+    localStorage.setItem(getAccountManualUsedKey(targetUid), JSON.stringify({ date: today, count: clamped }));
+    if (targetUid) {
+      const meta = getLocalAccountMeta(targetUid);
+      meta.manualBackupQuota = { date: today, used: clamped, updatedAt: Date.now() };
+      saveLocalAccountMeta(targetUid, meta);
+    }
   } catch (e) {}
 }
 function getDeviceLastBackupKey() {
@@ -4372,34 +4909,43 @@ function setCurrentDeviceLastBackupTs(ts = Date.now()) {
 async function fetchAccountManualUsed(session) {
   if (!session || !session.user || !session.user.id || !session.access_token) return getManualSyncTracker().count;
   const uid = session.user.id;
+  const today = getTodayKey();
   try {
-    const rows = await sbFetch(`/rest/v1/accounts?id=eq.${uid}&select=manual_uploads_used&limit=1`, { method: "GET" }, session.access_token);
-    if (Array.isArray(rows) && rows.length > 0 && typeof rows[0].manual_uploads_used === "number") {
-      setManualSyncCount(rows[0].manual_uploads_used, uid);
-      return rows[0].manual_uploads_used;
-    }
+    const [logs, cloudMeta] = await Promise.all([
+      sbFetch(`/rest/v1/daily_sync_logs?account_id=eq.${uid}&sync_date=eq.${today}&select=manual_sync_count&limit=1`, { method: "GET" }, session.access_token).catch(() => []),
+      fetchCloudAccountMeta(session).catch(() => null)
+    ]);
+    const logCount = (Array.isArray(logs) && logs.length > 0) ? Math.max(0, Number(logs[0].manual_sync_count) || 0) : 0;
+    const metaQuota = (cloudMeta && cloudMeta.manualBackupQuota && cloudMeta.manualBackupQuota.date === today)
+      ? Math.max(0, Number(cloudMeta.manualBackupQuota.used) || 0)
+      : 0;
+    const used = Math.max(0, Math.min(MANUAL_LIMIT_PER_24H, Math.max(logCount, metaQuota)));
+    setManualSyncCount(used, uid);
+    return used;
   } catch (err) {
-    try {
-      const logs = await sbFetch(`/rest/v1/daily_sync_logs?account_id=eq.${uid}&select=manual_sync_count`, { method: "GET" }, session.access_token);
-      if (Array.isArray(logs)) {
-        const total = logs.reduce((s, x) => s + (Number(x.manual_sync_count) || 0), 0);
-        setManualSyncCount(total, uid);
-        return total;
-      }
-    } catch (e2) {}
+    return getManualSyncTracker().count;
   }
-  return getManualSyncTracker().count;
 }
 async function updateAccountManualUsed(session, newUsed) {
   if (!session || !session.user || !session.user.id || !session.access_token) return;
   const uid = session.user.id;
-  setManualSyncCount(newUsed, uid);
+  const today = getTodayKey();
+  const clamped = Math.max(0, Math.min(MANUAL_LIMIT_PER_24H, Number(newUsed) || 0));
+  setManualSyncCount(clamped, uid);
   try {
-    await sbFetch(`/rest/v1/accounts?id=eq.${uid}`, {
-      method: "PATCH",
-      headers: { "Prefer": "return=minimal" },
-      body: JSON.stringify({ manual_uploads_used: newUsed })
-    }, session.access_token);
+    await Promise.all([
+      sbFetch(`/rest/v1/accounts?id=eq.${uid}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ manual_uploads_used: clamped })
+      }, session.access_token).catch(() => null),
+      sbFetch("/rest/v1/daily_sync_logs?on_conflict=account_id,sync_date", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ account_id: uid, sync_date: today, manual_sync_count: clamped })
+      }, session.access_token).catch(() => null),
+      pushCloudAccountMeta(session).catch(() => null)
+    ]);
   } catch (err) {}
 }
 function refreshCloudCounterUi() {
@@ -4555,6 +5101,7 @@ async function ensureValidSession() {
       });
       if (refreshed && refreshed.access_token) {
         refreshed.expires_at = Math.floor(Date.now() / 1000) + (refreshed.expires_in || 3600);
+        refreshed.loggedInAt = s.loggedInAt || Date.now();
         saveSupabaseSession(refreshed);
         return refreshed;
       }
@@ -4720,8 +5267,9 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null, initialMode =
           }, loginOtpSession.access_token);
           if (updated && updated.id) loginOtpSession.user = updated;
           await upsertAccountRow(loginOtpSession, loginOtpSession.user?.user_metadata?.full_name || pendingEmail.split("@")[0]);
+          loginOtpSession.loggedInAt = Date.now();
           saveSupabaseSession(loginOtpSession);
-          await registerCurrentDevice(loginOtpSession);
+          await registerCurrentDevice(loginOtpSession, true);
           await fetchAndMergeCloudData(loginOtpSession);
           await finishAuth();
         } catch (err) {
@@ -4910,8 +5458,9 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null, initialMode =
             const updated = await sbFetch("/auth/v1/user", { method: "PUT", body: JSON.stringify({ password: pwCheck.trimmed, data: { full_name: fullName } }) }, verifiedSession.access_token);
             if (updated && updated.id) verifiedSession.user = updated;
             await upsertAccountRow(verifiedSession, fullName);
+            verifiedSession.loggedInAt = Date.now();
             saveSupabaseSession(verifiedSession);
-            await registerCurrentDevice(verifiedSession);
+            await registerCurrentDevice(verifiedSession, true);
             await fetchAndMergeCloudData(verifiedSession);
             await finishAuth();
           } else {
@@ -4929,7 +5478,8 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null, initialMode =
               const res = await sbFetch("/auth/v1/verify", { method: "POST", body: JSON.stringify({ email, token: otpCode, type: "email" }) });
               if (!res || !res.access_token) throw new Error("Invalid or expired OTP. Please click Get OTP again.");
               res.expires_at = Math.floor(Date.now() / 1000) + (res.expires_in || 3600);
-              await registerCurrentDeviceSession(res);
+              res.loggedInAt = Date.now();
+              await registerCurrentDeviceSession(res, null, { isFreshLogin: true });
               pendingEmail = email;
               loginOtpSession = res;
               mount();
@@ -4937,9 +5487,10 @@ function openAuthModal(targetClassId = null, onAuthSuccess = null, initialMode =
             }
             const res = await sbFetch("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email, password: credTrimmed }) });
             res.expires_at = Math.floor(Date.now() / 1000) + (res.expires_in || 3600);
+            res.loggedInAt = Date.now();
             await upsertAccountRow(res, res.user?.user_metadata?.full_name || email.split("@")[0]);
             saveSupabaseSession(res);
-            await registerCurrentDevice(res);
+            await registerCurrentDevice(res, true);
             await fetchAndMergeCloudData(res);
             await finishAuth();
           }
@@ -5021,8 +5572,29 @@ function mergeProfilePayloads(loc, rem, classId) {
     if (rt && lt) {
       const rTime = getRecordTimestamp(rt);
       const lTime = getRecordTimestamp(lt);
-      if (lTime !== rTime) mergedTry[k] = (lTime > rTime) ? lt : rt;
-      else mergedTry[k] = ((lt.attempts || 0) >= (rt.attempts || 0)) ? lt : rt;
+      const newer = (lTime !== rTime)
+        ? ((lTime > rTime) ? lt : rt)
+        : (((lt.selectionHistory?.length || lt.attempts || 0) >= (rt.selectionHistory?.length || rt.attempts || 0)) ? lt : rt);
+      const combinedHist = [];
+      const seenHist = new Set();
+      [
+        ...(Array.isArray(rt.selectionHistory) ? rt.selectionHistory : []),
+        ...(Array.isArray(lt.selectionHistory) ? lt.selectionHistory : [])
+      ]
+        .filter(h => h && typeof h === "object" && typeof h.choice === "number")
+        .sort((a, b) => (Date.parse(a.timestamp || "") || 0) - (Date.parse(b.timestamp || "") || 0))
+        .forEach(h => {
+          const sig = `${h.timestamp || ""}|${h.choice}`;
+          if (!seenHist.has(sig)) {
+            seenHist.add(sig);
+            combinedHist.push(h);
+          }
+        });
+      const lastHist = combinedHist.length ? combinedHist[combinedHist.length - 1] : null;
+      mergedTry[k] = Object.assign({}, newer, {
+        selectionHistory: combinedHist,
+        finalChoice: lastHist ? Number(lastHist.choice) : newer.finalChoice
+      });
     } else {
       mergedTry[k] = lt || rt;
     }
@@ -5098,38 +5670,105 @@ function mergeProfilePayloads(loc, rem, classId) {
   });
 }
 
-function applyCloudRecordsToLocal(children, reports) {
+function extractCloudMetaFromReports(reports, uid) {
+  let meta = getLocalAccountMeta(uid);
+  if (Array.isArray(reports)) {
+    const metaRow = reports.find(r => isCloudMetaReport(r) && r.progress_data && typeof r.progress_data === "object");
+    if (metaRow) {
+      meta = mergeAccountMeta(meta, metaRow.progress_data);
+    }
+  }
+  return saveLocalAccountMeta(uid, meta);
+}
+
+function applyCloudRecordsToLocal(children, reports, uid = null) {
+  const s = getSupabaseSession();
+  const targetUid = uid || (s && s.user && s.user.id) || "guest";
+  let meta = extractCloudMetaFromReports(reports, targetUid);
+
+  const reportByKey = new Map();
+  if (Array.isArray(reports)) {
+    reports.forEach(r => {
+      if (!r || isCloudMetaReport(r) || !r.class_id || !r.child_id) return;
+      reportByKey.set(`${r.class_id}::${r.child_id}`, r);
+    });
+  }
+
+  // Determine deleted vs explicitly re-provisioned profiles before modifying local storage
   if (Array.isArray(children)) {
-    ["class8", "class10", "ug"].forEach(cid => {
-      const localList = getProfiles(cid);
-      const map = {};
-      localList.forEach(p => { if (p && p.id) map[p.id] = p; });
-      children.filter(c => c.class_id === cid).forEach(c => {
-        if (c && c.id && !map[c.id]) map[c.id] = { id: c.id, name: c.child_name };
-      });
-      const merged = Object.values(map);
-      if (merged.length > 0) {
-        let activeId = null;
-        try { activeId = localStorage.getItem(`amp_nts_active_${cid}`); } catch (e) {}
-        if (!activeId || !merged.some(p => p.id === activeId)) activeId = merged[0].id;
-        saveProfiles(cid, merged, activeId);
+    children.forEach(c => {
+      if (!c || !c.id || !c.class_id) return;
+      const pk = `${c.class_id}::${c.id}`;
+      const delTs = getProfileDeletedAt(meta, c.class_id, c.id);
+      if (!delTs) return;
+      const rep = reportByKey.get(pk);
+      const pd = (rep && rep.progress_data && typeof rep.progress_data === "object") ? rep.progress_data : {};
+      const restoredTs = Number(pd.restoredAt || pd.restored_at || c.restored_at || 0) || 0;
+      const createdTs = Date.parse(c.created_at || "") || 0;
+      const explicitReprov = (pd.reprovisioned === true || pd.reActivated === true) && pd.deleted !== true;
+      if ((restoredTs > delTs || createdTs > delTs || explicitReprov) && pd.deleted !== true) {
+        meta = recordReprovisionedProfile(targetUid, c.class_id, c.id, Math.max(restoredTs, createdTs, Date.now()));
       }
     });
   }
+
+  reportByKey.forEach((r, pk) => {
+    const delTs = getProfileDeletedAt(meta, r.class_id, r.child_id);
+    if (!delTs) return;
+    const pd = (r.progress_data && typeof r.progress_data === "object") ? r.progress_data : {};
+    const restoredTs = Number(pd.restoredAt || pd.restored_at || 0) || 0;
+    const explicitReprov = (pd.reprovisioned === true || pd.reActivated === true) && pd.deleted !== true;
+    if ((restoredTs > delTs || explicitReprov) && pd.deleted !== true) {
+      meta = recordReprovisionedProfile(targetUid, r.class_id, r.child_id, Math.max(restoredTs, Date.now()));
+    }
+  });
+
+  // Ensure any deleted profiles are cleanly purged locally
+  ["class8", "class10", "ug"].forEach(cid => {
+    const localList = getProfiles(cid);
+    const activeFiltered = localList.filter(p => {
+      if (!p || !p.id) return false;
+      const delTs = getProfileDeletedAt(meta, cid, p.id);
+      if (delTs > 0) {
+        try { localStorage.removeItem(getProfileKey(cid, p.id)); } catch (e) {}
+        return false;
+      }
+      return true;
+    });
+
+    const map = {};
+    activeFiltered.forEach(p => { map[p.id] = p; });
+    if (Array.isArray(children)) {
+      children.filter(c => c && c.class_id === cid && c.id).forEach(c => {
+        if (getProfileDeletedAt(meta, cid, c.id) > 0) return;
+        const rep = reportByKey.get(`${cid}::${c.id}`);
+        if (rep && rep.progress_data && rep.progress_data.deleted === true) return;
+        if (!map[c.id]) map[c.id] = { id: c.id, name: c.child_name };
+      });
+    }
+    const merged = Object.values(map);
+    let activeId = null;
+    try { activeId = localStorage.getItem(`amp_nts_active_${cid}`); } catch (e) {}
+    if (!activeId || !merged.some(p => p.id === activeId)) {
+      activeId = merged.length > 0 ? merged[0].id : null;
+    }
+    saveProfiles(cid, merged, activeId);
+  });
+
   if (Array.isArray(reports)) {
     reports.forEach(r => {
-      if (r && r.progress_data && typeof r.progress_data === "object") {
-        const key = getProfileKey(r.class_id, r.child_id);
-        let merged = null;
-        try {
-          const existingRaw = localStorage.getItem(key);
-          const loc = existingRaw ? JSON.parse(existingRaw) : null;
-          merged = mergeProfilePayloads(loc, r.progress_data, r.class_id);
-          localStorage.setItem(key, JSON.stringify(merged));
-        } catch (e) {}
-        if (merged && (r.class_id === "class10" || r.class_id === "ug") && isSavedSlotConfig(merged.namazConfig)) {
-          saveClassDefaultSlot(r.class_id, merged.namazConfig);
-        }
+      if (!r || isCloudMetaReport(r) || !r.progress_data || typeof r.progress_data !== "object") return;
+      if (getProfileDeletedAt(meta, r.class_id, r.child_id) > 0 || r.progress_data.deleted === true) return;
+      const key = getProfileKey(r.class_id, r.child_id);
+      let merged = null;
+      try {
+        const existingRaw = localStorage.getItem(key);
+        const loc = existingRaw ? JSON.parse(existingRaw) : null;
+        merged = mergeProfilePayloads(loc, r.progress_data, r.class_id);
+        localStorage.setItem(key, JSON.stringify(merged));
+      } catch (e) {}
+      if (merged && (r.class_id === "class10" || r.class_id === "ug") && isSavedSlotConfig(merged.namazConfig)) {
+        saveClassDefaultSlot(r.class_id, merged.namazConfig);
       }
     });
   }
@@ -5170,7 +5809,7 @@ async function fetchAndMergeCloudData(session) {
     sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token),
     sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
   ]);
-  applyCloudRecordsToLocal(children, reports);
+  applyCloudRecordsToLocal(children, reports, uid);
   await fetchAccountManualUsed(session);
   refreshActiveAppUi();
   refreshCloudCounterUi();
@@ -5191,13 +5830,16 @@ async function restoreFromCloud() {
     sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
   ]);
   await fetchAccountManualUsed(session);
+  const realReports = Array.isArray(reports) ? reports.filter(r => !isCloudMetaReport(r)) : [];
   const hasChildren = Array.isArray(children) && children.length > 0;
-  const hasReports = Array.isArray(reports) && reports.length > 0;
+  const hasReports = realReports.length > 0;
   if (!hasChildren && !hasReports) {
+    applyCloudRecordsToLocal(children, reports, uid);
+    refreshActiveAppUi();
     refreshCloudCounterUi();
     return { restored: false, message: "No cloud backup found yet for this account." };
   }
-  applyCloudRecordsToLocal(children, reports);
+  applyCloudRecordsToLocal(children, reports, uid);
   refreshActiveAppUi();
   try {
     localStorage.setItem("amp_nts_last_sync_msg", "All classes restored from cloud!");
@@ -5215,23 +5857,38 @@ async function syncAllToCloud(isAuto = false) {
   const latestUsed = await fetchAccountManualUsed(session);
   if (!isAuto && latestUsed >= MANUAL_LIMIT_PER_24H) {
     refreshCloudCounterUi();
-    throw new Error(`Account manual upload limit reached (${MANUAL_LIMIT_PER_24H}/${MANUAL_LIMIT_PER_24H} used). Restore and daily auto-sync remain active.`);
+    throw new Error(`Account manual backup limit reached (${MANUAL_LIMIT_PER_24H}/${MANUAL_LIMIT_PER_24H} used today). Restore and daily auto-sync remain active, and quota resets after 12:00 AM.`);
   }
 
   if (currentClassId && currentStudentId) saveState();
 
-  // Fetch latest cloud records across all classes & profiles first, then deep-merge with local device state
+  // Fetch latest cloud records across all classes & profiles first, then deep-merge respecting tombstones
   const [remoteChildren, remoteReports] = await Promise.all([
     sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token),
     sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&select=*`, { method: "GET" }, session.access_token)
   ]);
-  applyCloudRecordsToLocal(remoteChildren, remoteReports);
+  applyCloudRecordsToLocal(remoteChildren, remoteReports, uid);
+  const meta = getLocalAccountMeta(uid);
+
+  // Clean up any stale deleted profile rows still lingering remotely on Supabase
+  const staleRemoteChildren = (Array.isArray(remoteChildren) ? remoteChildren : []).filter(c => c && c.id && c.class_id && getProfileDeletedAt(meta, c.class_id, c.id) > 0);
+  if (staleRemoteChildren.length > 0) {
+    await Promise.all(staleRemoteChildren.map(c => Promise.all([
+      sbFetch(`/rest/v1/child_profiles?account_id=eq.${uid}&class_id=eq.${encodeURIComponent(c.class_id)}&id=eq.${encodeURIComponent(c.id)}`, {
+        method: "DELETE", headers: { "Prefer": "return=minimal" }
+      }, session.access_token).catch(() => null),
+      sbFetch(`/rest/v1/progress_reports?account_id=eq.${uid}&class_id=eq.${encodeURIComponent(c.class_id)}&child_id=eq.${encodeURIComponent(c.id)}`, {
+        method: "DELETE", headers: { "Prefer": "return=minimal" }
+      }, session.access_token).catch(() => null)
+    ])));
+  }
 
   const childRows = [];
   const reportRows = [];
   const nowIso = new Date().toISOString();
   ["class8", "class10", "ug"].forEach(cid => {
     getProfiles(cid).forEach(p => {
+      if (!p || !p.id || getProfileDeletedAt(meta, cid, p.id) > 0) return;
       childRows.push({ id: p.id, account_id: uid, child_name: p.name, class_id: cid, updated_at: nowIso });
       try {
         const raw = localStorage.getItem(getProfileKey(cid, p.id));
@@ -5247,6 +5904,16 @@ async function syncAllToCloud(isAuto = false) {
         }
       } catch (e) {}
     });
+  });
+
+  // Always include account metadata row (removedDevices, deletedProfiles, daily quota)
+  reportRows.push({
+    id: CLOUD_META_ROW_ID,
+    child_id: CLOUD_META_CHILD_ID,
+    account_id: uid,
+    class_id: CLOUD_META_CLASS_ID,
+    progress_data: getLocalAccountMeta(uid),
+    updated_at: nowIso
   });
 
   if (childRows.length > 0) {
@@ -5268,26 +5935,38 @@ async function syncAllToCloud(isAuto = false) {
   if (!isAuto) {
     newTotalUsed = latestUsed + 1;
     await updateAccountManualUsed(session, newTotalUsed);
+  } else {
+    setManualSyncCount(newTotalUsed, uid);
   }
 
   try {
-    await sbFetch("/rest/v1/daily_sync_logs?on_conflict=account_id,sync_date", {
-      method: "POST",
-      headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
-      body: JSON.stringify({
-        account_id: uid,
-        sync_date: getTodayKey(),
-        manual_sync_count: newTotalUsed,
-        last_auto_sync_at: isAuto ? nowIso : undefined
-      })
-    }, session.access_token);
+    const today = getTodayKey();
+    await Promise.all([
+      sbFetch("/rest/v1/daily_sync_logs?on_conflict=account_id,sync_date", {
+        method: "POST",
+        headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({
+          account_id: uid,
+          sync_date: today,
+          manual_sync_count: newTotalUsed,
+          last_auto_sync_at: isAuto ? nowIso : undefined
+        })
+      }, session.access_token).catch(() => null),
+      isAuto ? sbFetch(`/rest/v1/accounts?id=eq.${uid}`, {
+        method: "PATCH",
+        headers: { "Prefer": "return=minimal" },
+        body: JSON.stringify({ manual_uploads_used: newTotalUsed })
+      }, session.access_token).catch(() => null) : Promise.resolve(null)
+    ]);
   } catch (e) {}
 
   if (isAuto) {
     try { localStorage.setItem(`amp_nts_last_auto_sync_date_${uid}`, getTodayKey()); } catch (e) {}
   }
   setCurrentDeviceLastBackupTs(Date.now());
-  try { localStorage.setItem("amp_nts_last_sync_msg", "Your data has been synced"); } catch (e) {}
+  try {
+    localStorage.setItem("amp_nts_last_sync_msg", isAuto ? "Auto backup & restore synced" : "Your data has been synced");
+  } catch (e) {}
   refreshActiveAppUi();
   refreshCloudCounterUi();
   return true;
@@ -5323,7 +6002,7 @@ function renderReportsCloudSyncBar() {
   }
   bar.innerHTML = `
     <div style="text-align:right;">
-      <div id="repCloudStatus" style="font-size:12px;color:var(--emerald);font-weight:700;">${escHtml(lastMsg || "Signed in")} · ${left}/${MANUAL_LIMIT_PER_24H} left</div>
+      <div id="repCloudStatus" style="font-size:12px;color:var(--emerald);font-weight:700;">${escHtml(lastMsg || "Signed in")} · Remaining backups: ${left}/${MANUAL_LIMIT_PER_24H}</div>
       <div style="font-size:11px;color:var(--muted);">Last backup: <strong>${escHtml(getFormattedLastBackup())}</strong></div>
     </div>
     <button type="button" id="repUploadCloudBtn" class="btn btn-emerald btn-sm" ${left <= 0 ? "disabled" : ""}>Upload My Data to Cloud</button>`;
@@ -5374,7 +6053,7 @@ function renderCloudSyncPanelHtml() {
         <button type="button" id="cloudSignOutBtn" class="btn btn-outline btn-sm" style="color:#0f172a;border-color:#cbd5e1;background:#ffffff;">Sign Out</button>
       </div>
       <div class="row-between" style="gap:8px;flex-wrap:wrap;">
-        <span style="font-size:11.5px;color:#475569;">Account manual uploads: <strong>${left} / ${MANUAL_LIMIT_PER_24H} left</strong></span>
+        <span style="font-size:11.5px;color:#475569;">Remaining manual backups today: <strong>${left} / ${MANUAL_LIMIT_PER_24H}</strong> (resets after 12:00 AM)</span>
         <div class="row" style="gap:6px;flex-wrap:wrap;">
           <button type="button" id="cloudRestoreNowBtn" class="btn btn-primary btn-sm" style="background:#1D4ED8;color:#ffffff;">Restore</button>
           <button type="button" id="cloudUploadNowBtn" class="btn btn-emerald btn-sm" ${left <= 0 ? 'disabled' : ''}>Upload My Data to Cloud</button>
@@ -5448,7 +6127,7 @@ function initCloudAutoSyncScheduler() {
           localStorage.setItem(`amp_nts_last_auto_sync_date_${s.user.id}`, getTodayKey());
           localStorage.setItem("amp_nts_last_auto_backup_at", String(Date.now()));
         } catch (e) {}
-        if (typeof renderReportsCloudSyncBar === "function") renderReportsCloudSyncBar();
+        refreshCloudCounterUi();
       })
       .catch(() => {})
       .finally(() => { autoSyncInFlight = false; });
@@ -5461,16 +6140,17 @@ function initCloudAutoSyncScheduler() {
     try {
       lastSyncDate = localStorage.getItem(`amp_nts_last_auto_sync_date_${s.user.id}`) || "";
     } catch (e) {}
+    // Unrestricted post-12:00 AM catch-up: runs whenever today's date != lastSyncDate (1, 2, ..., 30+ days later)
     if (lastSyncDate === today) return;
 
     const now = new Date();
     const mins = now.getHours() * 60 + now.getMinutes();
     if (mins <= 15) {
-      // Default 12:00 AM - 12:15 AM scheduled daily merge-upload + auto-restore window
-      const jitterMs = Math.floor(Math.random() * 15000);
+      // Mandatory 12:00 AM - 12:15 AM scheduled daily backup & auto-restore window
+      const jitterMs = Math.floor(Math.random() * 4000);
       setTimeout(runGuardedAutoSync, jitterMs);
     } else {
-      // Missed-window offline catch-up: immediately sync & restore upon opening/resuming/coming online
+      // Post-12:00 AM catch-up immediately upon opening, resuming, or reconnecting
       runGuardedAutoSync();
     }
   };
@@ -5483,8 +6163,11 @@ function initCloudAutoSyncScheduler() {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") handleOnlineOrResume();
   });
-  setInterval(checkAutoSync, 60000);
-  setTimeout(handleOnlineOrResume, 1500);
+  setInterval(() => {
+    if (document.visibilityState === "visible") refreshAccountCloudMetadata();
+    checkAutoSync();
+  }, 60000);
+  setTimeout(handleOnlineOrResume, 1200);
 }
 </script>
 </body>
