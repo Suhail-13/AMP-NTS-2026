@@ -1,8 +1,8 @@
 {
   "name": "amp-nts-2026",
-  "version": "7.0.0",
-  "codeVersion": 10,
-  "buildVersion": 10,
+  "version": "8.0.0",
+  "codeVersion": 11,
+  "buildVersion": 11,
   "description": "AMP National Talent Search 2026 (Class 8, Class 10 & UG) — Offline Study Companion",
   "main": "main.js",
   "scripts": {
@@ -17,7 +17,7 @@
   "build": {
     "appId": "com.ampnts.prep2026",
     "productName": "AMP NTS 2026",
-    "buildVersion": "7.0.0.10",
+    "buildVersion": "8.0.0.11",
     "asar": true,
     "compression": "normal",
     "electronLanguages": [

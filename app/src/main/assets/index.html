@@ -37,7 +37,10 @@
       --blue-bd: #93c5fd;
       --header-bg: rgba(252, 253, 255, 0.96);
     }
-    body.night-comfort {
+    :root[data-theme="dark"],
+    html.dark-mode,
+    body.night-comfort,
+    body.dark-mode {
       --bg: #0c1424;
       --surface: #131e33;
       --surface-2: #1a2842;
@@ -518,6 +521,133 @@
     }
 
     footer { background: var(--surface); border-top: 1px solid var(--border); padding: 14px; text-align: center; font-size: 12px; color: var(--muted); }
+
+    /* Comprehensive Dark Mode Overrides (Preserves Light Mode Unchanged) */
+    .theme-switch-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+    }
+    .theme-switch-track {
+      position: relative; width: 34px; height: 18px; border-radius: 999px;
+      background: #94a3b8; transition: background 0.15s ease; flex-shrink: 0; display: inline-block;
+    }
+    .theme-switch-knob {
+      position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+      border-radius: 999px; background: #ffffff; transition: transform 0.15s ease;
+    }
+    .theme-switch-btn[aria-pressed="true"] {
+      background: var(--blue-bg); border-color: var(--primary); color: var(--primary);
+    }
+    .theme-switch-btn[aria-pressed="true"] .theme-switch-track { background: #2563eb; }
+    .theme-switch-btn[aria-pressed="true"] .theme-switch-knob { transform: translateX(16px); }
+
+    html[data-theme="dark"], body.night-comfort, body.dark-mode {
+      color-scheme: dark;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    body.night-comfort .fullscreen-page,
+    body.night-comfort .fullscreen-page-inner,
+    body.night-comfort #devicesFullscreenPage,
+    body.night-comfort #devicesFullscreenInner,
+    body.night-comfort .modal-bg.auth-opaque {
+      background: var(--bg) !important;
+      color: var(--ink) !important;
+    }
+    body.night-comfort .modal-card,
+    body.night-comfort .welcome-card,
+    body.night-comfort .card,
+    body.night-comfort .ak-card,
+    body.night-comfort .ex-item,
+    body.night-comfort details.syl-acc,
+    body.night-comfort details.syl-acc > summary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    body.night-comfort .modal-card *,
+    body.night-comfort .fullscreen-page h1,
+    body.night-comfort .fullscreen-page h2,
+    body.night-comfort .fullscreen-page h3,
+    body.night-comfort .fullscreen-page h4 {
+      color: inherit;
+    }
+    body.night-comfort input.app-input,
+    body.night-comfort input.welcome-input,
+    body.night-comfort input:not([type="checkbox"]):not([type="radio"]),
+    body.night-comfort select,
+    body.night-comfort textarea {
+      background: var(--surface-2) !important;
+      color: var(--ink) !important;
+      border-color: var(--border) !important;
+    }
+    body.night-comfort input::placeholder,
+    body.night-comfort textarea::placeholder {
+      color: var(--muted); opacity: 0.7;
+    }
+    body.night-comfort .btn-outline,
+    body.night-comfort .pill-btn {
+      background: var(--surface-2);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    body.night-comfort .icon-btn[data-theme-toggle] {
+      background: var(--blue-bg); border-color: var(--primary); color: var(--primary);
+    }
+    body.night-comfort [style*="background:#ffffff"],
+    body.night-comfort [style*="background: #ffffff"],
+    body.night-comfort [style*="background:#fff"],
+    body.night-comfort [style*="background: #fff"] {
+      background: var(--surface) !important;
+    }
+    body.night-comfort [style*="background:#f8fafc"],
+    body.night-comfort [style*="background: #f8fafc"],
+    body.night-comfort [style*="background:#f1f5f9"],
+    body.night-comfort [style*="background: #f1f5f9"] {
+      background: var(--surface-2) !important;
+    }
+    body.night-comfort [style*="background:#eff6ff"],
+    body.night-comfort [style*="background: #eff6ff"] {
+      background: var(--blue-bg) !important;
+    }
+    body.night-comfort [style*="background:#ecfdf5"],
+    body.night-comfort [style*="background: #ecfdf5"] {
+      background: var(--emerald-bg) !important;
+    }
+    body.night-comfort [style*="background:#fef2f2"],
+    body.night-comfort [style*="background: #fef2f2"] {
+      background: var(--rose-bg) !important;
+    }
+    body.night-comfort [style*="color:#0f172a"],
+    body.night-comfort [style*="color: #0f172a"],
+    body.night-comfort [style*="color:#000000"],
+    body.night-comfort [style*="color: #000000"],
+    body.night-comfort [style*="color:#000"] {
+      color: var(--ink) !important;
+    }
+    body.night-comfort [style*="color:#334155"],
+    body.night-comfort [style*="color: #334155"],
+    body.night-comfort [style*="color:#475569"],
+    body.night-comfort [style*="color: #475569"],
+    body.night-comfort [style*="color:#64748b"],
+    body.night-comfort [style*="color: #64748b"] {
+      color: var(--ink-2) !important;
+    }
+    body.night-comfort [style*="border-color:#cbd5e1"],
+    body.night-comfort [style*="border-color:#e2e8f0"],
+    body.night-comfort [style*="border:1px solid #cbd5e1"],
+    body.night-comfort [style*="border:1px solid #e2e8f0"] {
+      border-color: var(--border) !important;
+    }
+    body.night-comfort [style*="border-top:1px solid #e2e8f0"] {
+      border-top-color: var(--border) !important;
+    }
+    body.night-comfort .svg-wrap svg {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: #fff; }
@@ -605,6 +735,7 @@
       <div class="header-actions">
         <button id="studentBadgeBtn" class="student-pill" title="Switch or Add Student">Student ✎</button>
         <button id="switchClassBtn" class="btn btn-outline btn-sm" title="Return to Class Selection">Class</button>
+        <button type="button" id="headerThemeToggleBtn" data-theme-toggle="1" class="icon-btn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode" aria-pressed="false">🌙</button>
         <button id="settingsBtn" class="icon-btn" title="Settings &amp; Profiles" aria-label="Settings">⚙️</button>
       </div>
     </div>
@@ -841,16 +972,16 @@
         </div>
         <div class="card">
           <h3 style="margin:0 0 4px; font-size:15px; font-weight:800;">Attempted Quizzes &amp; Exams</h3>
-          <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">Organized day-wise (Day 1, Day 2, ...) in canonical sequence with ordered questions &amp; selected answers.</p>
-          <div id="attemptsList" class="stack-sm" style="max-height:480px; overflow-y:auto;"></div>
+          <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">Day folders (collapsed by default) in canonical syllabus sequence. Tap any Day to view all attempts, questions in sequence &amp; final score.</p>
+          <div id="attemptsList" class="stack-sm"></div>
         </div>
       </div>
 
       <div class="card stack-sm" id="tryTheseReportCard">
         <div class="row-between">
           <div>
-            <h3 style="margin:0 0 4px; font-size:15.5px; font-weight:800;">Try These Practice Report (Day-Wise &amp; Syllabus Order)</h3>
-            <p style="margin:0; font-size:12px; color:var(--muted);">Ordered Day 1 → Day 2 → ... in canonical syllabus sequence, showing all attempts (1st, 2nd, 3rd / Final) &amp; results.</p>
+            <h3 style="margin:0 0 4px; font-size:15.5px; font-weight:800;">Try These Practice Report (Day Folders &amp; Syllabus Sequence)</h3>
+            <p style="margin:0; font-size:12px; color:var(--muted);">Tap any Day folder (Dec 6–Dec 16 for Class 8; scheduled timetable days for Class 10 &amp; UG) to see all attempts (Attempt 1, 2, 3...) and final-attempt score.</p>
           </div>
           <div class="row">
             <span id="tryTheseScoreBadge" class="badge b-indigo">Final Score: 0 / 0 (0%)</span>
@@ -1109,17 +1240,20 @@ function migrateLegacyClass8IfNeeded() {
     const sid = "stu_legacy_1";
     const profList = [{ id: sid, name }];
     saveProfiles("class8", profList, sid);
-    localStorage.setItem(getProfileKey("class8", sid), JSON.stringify({
+    localStorage.setItem(getProfileKey("class8", sid), JSON.stringify(normalizeLegacyStudentPayload({
       studentName: name,
       slotsChecked: p.slotsChecked || {},
       topicsDone: p.topicsDone || {},
       revisionsDone: p.revisionsDone || {},
       attempts: p.attempts || {},
+      tryThese: p.tryThese || {},
+      seenQuizQs: Array.isArray(p.seenQuizQs) ? p.seenQuizQs : [],
+      quizRetakeCounts: p.quizRetakeCounts || {},
       doubts: p.doubts || [],
       namazConfig: p.namazConfig || defaultNamazConfig("class8"),
       customPlanMap: p.customPlanMap || {},
       strategyDismissed: Boolean(p.strategyDismissed)
-    }));
+    }, "class8", (window.__AMP_CLASS_DATA__ && window.__AMP_CLASS_DATA__.class8) || null).payload));
   } catch (e) {}
 }
 
@@ -1187,7 +1321,13 @@ function loadStudentState(classId, studentId, fallbackName) {
   try {
     const raw = localStorage.getItem(getProfileKey(classId, studentId));
     if (raw) {
-      const p = JSON.parse(raw);
+      const parsedRaw = JSON.parse(raw);
+      const classDataForNorm = (typeof APP_DATA !== "undefined" && APP_DATA) || (window.__AMP_CLASS_DATA__ && window.__AMP_CLASS_DATA__[classId]) || null;
+      const normRes = normalizeLegacyStudentPayload(parsedRaw, classId, classDataForNorm);
+      const p = normRes.payload;
+      if (normRes.changed) {
+        try { localStorage.setItem(getProfileKey(classId, studentId), JSON.stringify(p)); } catch (e2) {}
+      }
       state.studentName = p.studentName || fallbackName || "";
       state.slotsChecked = p.slotsChecked || {};
       state.topicsDone = p.topicsDone || {};
@@ -1261,6 +1401,7 @@ function recordTryTheseSelection(topicId, qIdx, choiceIdx, ansIdx) {
     selectionHistory: []
   };
   const nowIso = new Date().toISOString();
+  const topicMeta = getCanonicalTopicOrderMap().get(topicId) || null;
   existing.subject = (tp && tp.subject) || existing.subject || "General";
   existing.topicTitle = (tp && tp.title) || existing.topicTitle || topicId;
   existing.qNum = Number(qIdx) + 1;
@@ -1269,21 +1410,396 @@ function recordTryTheseSelection(topicId, qIdx, choiceIdx, ansIdx) {
   existing.correctAns = Number(ansIdx);
   existing.finalChoice = Number(choiceIdx);
   existing.updatedAt = nowIso;
-  if (!Array.isArray(existing.selectionHistory)) existing.selectionHistory = [];
-  existing.selectionHistory.push({
+  if (topicMeta) {
+    existing.dayNum = topicMeta.dayNum;
+    existing.dayLabel = topicMeta.dayLabel;
+    existing.dateLabel = topicMeta.dateLabel || "";
+    existing.slotOrder = topicMeta.slotOrder;
+    existing.modOrder = topicMeta.modOrder;
+    existing.syllabusIdx = topicMeta.syllabusIdx;
+    existing.syllabusSeq = (topicMeta.dayNum * 10000) + (topicMeta.slotOrder * 1000) + (topicMeta.modOrder * 10) + existing.qNum;
+  }
+  const baseHist = (Array.isArray(existing.selectionHistory) && existing.selectionHistory.length)
+    ? existing.selectionHistory
+    : (Array.isArray(existing.attempts) ? existing.attempts : []);
+  baseHist.push({
     choice: Number(choiceIdx),
     isCorrect: Number(choiceIdx) === Number(ansIdx),
     timestamp: nowIso
   });
+  const totalLen = baseHist.length;
+  const formattedHist = baseHist.map((h, hi) => {
+    const ok = typeof h.isCorrect === "boolean" ? h.isCorrect : (Number(h.choice) === Number(ansIdx));
+    return {
+      attemptNum: hi + 1,
+      attemptLabel: formatOrdinalAttemptLabel(hi, totalLen),
+      choice: Number(h.choice),
+      isCorrect: ok,
+      status: ok ? "Correct ✓" : "Wrong ✗",
+      timestamp: h.timestamp || nowIso
+    };
+  });
+  existing.selectionHistory = formattedHist;
+  existing.attempts = formattedHist;
+  existing.attemptCount = formattedHist.length;
   state.tryThese[key] = existing;
   saveState();
   return existing;
 }
 
-function getCanonicalTopicOrderMap() {
+function getLessonByIdFromData(dataObj, lid) {
+  if (!dataObj || !lid) return null;
+  if (dataObj.lessons && dataObj.lessons[lid]) return dataObj.lessons[lid];
+  if (Array.isArray(dataObj.syllabus)) {
+    const tp = dataObj.syllabus.find(x => x && x.id === lid);
+    if (tp) {
+      return {
+        subject: tp.subject,
+        title: tp.title,
+        mcqs: tp.mcqs || [],
+        day: tp.day
+      };
+    }
+  }
+  return null;
+}
+
+function getTestByIdFromData(dataObj, id) {
+  if (!dataObj || !id) return null;
+  if (dataObj.daily_quizzes && dataObj.daily_quizzes[id]) return dataObj.daily_quizzes[id];
+  if (dataObj.full_exams && dataObj.full_exams[id]) return dataObj.full_exams[id];
+  if (dataObj.custom_quizzes) {
+    const raw = dataObj.custom_quizzes;
+    const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([k, v]) => ({ id: (v && v.id) || k, ...v }));
+    const found = list.find((q, idx) => q && (q.id || ("custom_quiz_" + (idx + 1))) === id);
+    if (found) return found;
+  }
+  if (dataObj.sample_papers) {
+    const raw = dataObj.sample_papers;
+    const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([k, v]) => ({ id: (v && v.id) || (v && v.paperId) || k, ...v }));
+    const found = list.find((p, idx) => p && (p.id || p.paperId || ("sample_paper_" + (idx + 1))) === id);
+    if (found) return found;
+  }
+  return null;
+}
+
+function inferLegacyDayFromText(text, classId) {
+  const txt = String(text || "");
+  const dayM = txt.match(/(?:quiz_day_|day[\s_-]*)(\d+)/i);
+  if (dayM) {
+    const dn = Number(dayM[1]);
+    if (dn >= 1 && dn <= 30) return dn;
+  }
+  const decM = txt.match(/Dec(?:ember)?\s+(\d{1,2})/i);
+  if (decM) {
+    const calDay = Number(decM[1]);
+    const startCal = classId === "class8" ? 6 : 2;
+    const dn = (calDay - startCal) + 1;
+    if (dn >= 1 && dn <= 20) return dn;
+  }
+  const exM = txt.match(/^exam(\d+)$/i);
+  if (exM) {
+    const idx = Number(exM[1]);
+    if (classId === "class8") return Math.min(11, idx * 4);
+    return Math.min(15, idx * 5);
+  }
+  return null;
+}
+
+function parseTryTheseKeyOrRecord(rawKey, rawVal) {
+  const keyStr = String(rawKey || "");
+  let topicId = (rawVal && typeof rawVal === "object" && rawVal.topicId) ? String(rawVal.topicId) : "";
+  let qNum = (rawVal && typeof rawVal === "object" && rawVal.qNum != null) ? Number(rawVal.qNum) : 0;
+  if (!topicId || !qNum) {
+    let m = keyStr.match(/^(.+?)::q_(\d+)$/);
+    if (m) {
+      topicId = topicId || m[1];
+      qNum = qNum || Number(m[2]);
+    } else if ((m = keyStr.match(/^(.+?)::(\d+)$/))) {
+      topicId = topicId || m[1];
+      qNum = qNum || (Number(m[2]) + 1);
+    } else if ((m = keyStr.match(/^(.+?)_q(\d+)$/i))) {
+      topicId = topicId || m[1];
+      qNum = qNum || Number(m[2]);
+    } else {
+      topicId = topicId || keyStr;
+      qNum = qNum || 1;
+    }
+  }
+  return { topicId, qNum: Math.max(1, qNum || 1), qIdx: Math.max(0, (qNum || 1) - 1) };
+}
+
+function reorderAttemptQuestionsCanonical(targetObj, baseTest) {
+  if (!targetObj || typeof targetObj !== "object" || !Array.isArray(targetObj.questions) || targetObj.questions.length === 0) return false;
+  const oldAns = (targetObj.answers && typeof targetObj.answers === "object") ? targetObj.answers : {};
+  const baseStemIdx = new Map();
+  if (baseTest && Array.isArray(baseTest.questions)) {
+    baseTest.questions.forEach((bq, bi) => {
+      if (bq && bq.q && !baseStemIdx.has(bq.q)) baseStemIdx.set(bq.q, Number(bq.num) || (bi + 1));
+    });
+  }
+  const pairs = targetObj.questions.map((q, qi) => {
+    const stemNum = (q && q.q && baseStemIdx.has(q.q)) ? baseStemIdx.get(q.q) : 0;
+    const qNum = stemNum || (q && Number(q.num)) || (qi + 1);
+    return { q: Object.assign({}, q, { num: Number(q && q.num) || qNum }), origIdx: qi, sortKey: qNum };
+  });
+  const alreadySorted = pairs.every((x, idx) => idx === 0 || (pairs[idx - 1].sortKey <= x.sortKey && x.q.num === (idx + 1)));
+  if (alreadySorted) return false;
+  pairs.sort((a, b) => (a.sortKey - b.sortKey) || (a.origIdx - b.origIdx));
+  const remappedAns = {};
+  pairs.forEach((x, newIdx) => {
+    if (oldAns[x.origIdx] !== undefined) remappedAns[newIdx] = oldAns[x.origIdx];
+    else if (oldAns[String(x.origIdx)] !== undefined) remappedAns[newIdx] = oldAns[String(x.origIdx)];
+  });
+  targetObj.questions = pairs.map((x, idx) => Object.assign({}, x.q, { num: Number(x.q.num) || (idx + 1) }));
+  targetObj.answers = remappedAns;
+  return true;
+}
+
+function normalizeLegacyStudentPayload(rawPayload, classId, classDataOpt = null) {
+  const p = (rawPayload && typeof rawPayload === "object") ? Object.assign({}, rawPayload) : {};
+  let changed = false;
+  const effectiveData = classDataOpt || (window.__AMP_CLASS_DATA__ && window.__AMP_CLASS_DATA__[classId]) || null;
+  const topicMap = effectiveData ? getCanonicalTopicOrderMap(effectiveData, p.customPlanMap) : null;
+  const testMap = effectiveData ? getCanonicalTestOrderMap(effectiveData) : null;
+
+  // 1. Normalize legacy Attempted Quizzes & Exams into Day-wise + Canonical Question Sequence
+  let rawAttempts = p.attempts;
+  if (Array.isArray(rawAttempts)) {
+    const mapAtt = {};
+    rawAttempts.forEach((a, idx) => {
+      if (a && typeof a === "object") mapAtt[a.testId || a.id || `legacy_test_${idx + 1}`] = a;
+    });
+    rawAttempts = mapAtt;
+    changed = true;
+  }
+  if (!rawAttempts || typeof rawAttempts !== "object") {
+    rawAttempts = {};
+  }
+
+  const normAttempts = {};
+  Object.entries(rawAttempts).forEach(([tidKey, rawAtt]) => {
+    if (!rawAtt || typeof rawAtt !== "object") return;
+    const att = Object.assign({}, rawAtt);
+    const tid = String(att.testId || att.id || tidKey);
+    att.testId = tid;
+    const canonicalMeta = testMap ? testMap.get(tid) : null;
+    const baseTest = getTestByIdFromData(effectiveData, tid);
+
+    if (!att.title && baseTest && baseTest.title) { att.title = baseTest.title; changed = true; }
+    if (!att.date && baseTest && baseTest.date) { att.date = baseTest.date; changed = true; }
+    if (att.is_full_exam === undefined && baseTest && baseTest.is_full_exam !== undefined) {
+      att.is_full_exam = Boolean(baseTest.is_full_exam);
+      changed = true;
+    }
+
+    const fallbackDay = inferLegacyDayFromText(tid, classId) || inferLegacyDayFromText(att.title, classId) || inferLegacyDayFromText(att.date, classId);
+    const resolvedDayNum = canonicalMeta ? canonicalMeta.dayNum : (Number(baseTest && baseTest.day) || Number(att.dayNum) || fallbackDay || 999);
+    const resolvedDayLabel = canonicalMeta
+      ? canonicalMeta.dayLabel
+      : (att.dayLabel || (resolvedDayNum < 900 ? `Day ${resolvedDayNum}` : (att.is_full_exam ? "Full Mock Exams" : "Additional Tests")));
+    const resolvedDateLabel = (canonicalMeta && canonicalMeta.dateLabel) || att.dateLabel || att.date || "";
+    const resolvedSeqInDay = canonicalMeta ? canonicalMeta.seqInDay : (tid.endsWith("_b") ? 1 : 0);
+    const resolvedGlobalSeq = canonicalMeta ? canonicalMeta.globalSeq : (resolvedDayNum * 100 + resolvedSeqInDay);
+
+    if (att.dayNum !== resolvedDayNum || att.dayLabel !== resolvedDayLabel || att.globalSeq !== resolvedGlobalSeq || !att.canonicalMigrated) {
+      att.dayNum = resolvedDayNum;
+      att.dayLabel = resolvedDayLabel;
+      att.dateLabel = resolvedDateLabel;
+      att.seqInDay = resolvedSeqInDay;
+      att.globalSeq = resolvedGlobalSeq;
+      att.syllabusSeq = resolvedGlobalSeq;
+      att.canonicalMigrated = true;
+      changed = true;
+    }
+
+    // Reorder questions inside legacy quiz/exam into canonical Q1..Qn sequence without losing selected answers
+    if (reorderAttemptQuestionsCanonical(att, baseTest)) {
+      changed = true;
+    }
+
+    // Ensure attemptHistory array wraps legacy single-attempt entries cleanly and preserves multi-attempt records
+    if (!Array.isArray(att.attemptHistory) || att.attemptHistory.length === 0) {
+      att.attemptHistory = [{
+        attemptNum: 1,
+        title: att.title || tid,
+        date: att.date || resolvedDateLabel,
+        score: Number(att.score) || 0,
+        total: Number(att.total) || (Array.isArray(att.questions) ? att.questions.length : 0),
+        correct: Number(att.correct) || 0,
+        wrong: Number(att.wrong) || 0,
+        unanswered: Number(att.unanswered) || 0,
+        pct: Number(att.pct) || 0,
+        timeTakenSecs: Number(att.timeTakenSecs) || 0,
+        answers: Object.assign({}, att.answers || {}),
+        questions: Array.isArray(att.questions) ? att.questions.map(q => ({ ...q })) : [],
+        submittedAt: att.submittedAt || "",
+        submittedTs: Number(att.submittedTs) || 0
+      }];
+      changed = true;
+    } else {
+      att.attemptHistory = att.attemptHistory.map((ah, hi) => {
+        if (!ah || typeof ah !== "object") return null;
+        const entry = Object.assign({}, ah);
+        if (reorderAttemptQuestionsCanonical(entry, baseTest)) changed = true;
+        entry.attemptNum = hi + 1;
+        return entry;
+      }).filter(Boolean);
+    }
+    normAttempts[tid] = att;
+  });
+  p.attempts = normAttempts;
+
+  // 2. Normalize legacy Try These records into Day-wise syllabus order & structured attempts array
+  let rawTry = p.tryThese;
+  if (Array.isArray(rawTry)) {
+    const objTry = {};
+    rawTry.forEach((item, idx) => {
+      if (item && typeof item === "object") {
+        const parsed = parseTryTheseKeyOrRecord(item.key || `${item.topicId || "topic"}::q_${item.qNum || (idx + 1)}`, item);
+        objTry[`${parsed.topicId}::q_${parsed.qNum}`] = item;
+      }
+    });
+    rawTry = objTry;
+    changed = true;
+  }
+  if (!rawTry || typeof rawTry !== "object") {
+    rawTry = {};
+  }
+
+  const normTry = {};
+  Object.entries(rawTry).forEach(([rawKey, rawVal]) => {
+    if (rawVal == null) return;
+    const isScalar = (typeof rawVal === "number" || (typeof rawVal === "string" && /^\d+$/.test(rawVal.trim())));
+    const baseObj = isScalar ? { finalChoice: Number(rawVal) } : ((typeof rawVal === "object") ? Object.assign({}, rawVal) : null);
+    if (!baseObj) return;
+
+    const { topicId, qNum, qIdx } = parseTryTheseKeyOrRecord(rawKey, baseObj);
+    const canonKey = `${topicId}::q_${qNum}`;
+    if (canonKey !== rawKey) changed = true;
+
+    const tp = getLessonByIdFromData(effectiveData, topicId);
+    const mq = tp && Array.isArray(tp.mcqs) ? tp.mcqs[qIdx] : null;
+    const correctAns = (baseObj.correctAns !== undefined && !Number.isNaN(Number(baseObj.correctAns)))
+      ? Number(baseObj.correctAns)
+      : ((mq && mq.ans !== undefined) ? Number(mq.ans) : 0);
+
+    const rawHistSource = Array.isArray(baseObj.attempts) && baseObj.attempts.length
+      ? baseObj.attempts
+      : (Array.isArray(baseObj.selectionHistory) && baseObj.selectionHistory.length
+        ? baseObj.selectionHistory
+        : (Array.isArray(baseObj.history) && baseObj.history.length
+          ? baseObj.history
+          : (Array.isArray(baseObj.selections) && baseObj.selections.length ? baseObj.selections : null)));
+
+    let attemptItems = [];
+    if (rawHistSource) {
+      attemptItems = rawHistSource.map(h => {
+        if (typeof h === "number" || (typeof h === "string" && /^\d+$/.test(h.trim()))) {
+          return { choice: Number(h), timestamp: baseObj.updatedAt || "" };
+        }
+        if (h && typeof h === "object") {
+          const ch = h.choice !== undefined ? h.choice : (h.selected !== undefined ? h.selected : (h.answer !== undefined ? h.answer : h.finalChoice));
+          if (ch !== undefined && !Number.isNaN(Number(ch))) {
+            return { choice: Number(ch), timestamp: h.timestamp || h.ts || h.date || "" };
+          }
+        }
+        return null;
+      }).filter(Boolean);
+    }
+
+    const singleChoiceCandidate = baseObj.finalChoice !== undefined ? baseObj.finalChoice
+      : (baseObj.choice !== undefined ? baseObj.choice
+      : (baseObj.selected !== undefined ? baseObj.selected
+      : (baseObj.selectedChoice !== undefined ? baseObj.selectedChoice : baseObj.answer)));
+
+    if (attemptItems.length === 0 && singleChoiceCandidate !== undefined && !Number.isNaN(Number(singleChoiceCandidate))) {
+      attemptItems.push({
+        choice: Number(singleChoiceCandidate),
+        timestamp: baseObj.updatedAt || (p.updatedAt ? new Date(p.updatedAt).toISOString() : "")
+      });
+      changed = true;
+    }
+
+    if (attemptItems.length === 0) return;
+
+    const totalAtt = attemptItems.length;
+    const normalizedAttempts = attemptItems.map((h, hi) => {
+      const ok = Number(h.choice) === correctAns;
+      return {
+        attemptNum: hi + 1,
+        attemptLabel: formatOrdinalAttemptLabel(hi, totalAtt),
+        choice: Number(h.choice),
+        isCorrect: ok,
+        status: ok ? "Correct ✓" : "Wrong ✗",
+        timestamp: h.timestamp || ""
+      };
+    });
+    const lastAttempt = normalizedAttempts[normalizedAttempts.length - 1];
+    const tMeta = topicMap ? topicMap.get(topicId) : null;
+    const inferredDay = tMeta ? tMeta.dayNum : (Number(baseObj.dayNum) || inferLegacyDayFromText(topicId, classId) || inferLegacyDayFromText(baseObj.dateLabel, classId) || 999);
+    const resolvedDayLabel = tMeta ? tMeta.dayLabel : (baseObj.dayLabel || (inferredDay < 900 ? `Day ${inferredDay}` : "Additional Syllabus Topics"));
+    const resolvedSlotOrder = tMeta ? tMeta.slotOrder : (Number(baseObj.slotOrder) || 99);
+    const resolvedModOrder = tMeta ? tMeta.modOrder : (Number(baseObj.modOrder) || 999);
+    const resolvedSylIdx = tMeta ? tMeta.syllabusIdx : (Number(baseObj.syllabusIdx) || 9999);
+    const resolvedSeq = (inferredDay * 10000) + (resolvedSlotOrder * 1000) + (resolvedModOrder * 10) + qNum;
+
+    if (!Array.isArray(baseObj.attempts) || !Array.isArray(baseObj.selectionHistory) || baseObj.dayNum !== inferredDay || !baseObj.canonicalMigrated) {
+      changed = true;
+    }
+
+    normTry[canonKey] = Object.assign({}, baseObj, {
+      key: canonKey,
+      topicId,
+      subject: (tp && tp.subject) || baseObj.subject || "General",
+      topicTitle: (tp && tp.title) || baseObj.topicTitle || topicId,
+      qNum,
+      qText: (mq && mq.q) || baseObj.qText || "",
+      options: (mq && Array.isArray(mq.options) && mq.options.length) ? mq.options : (Array.isArray(baseObj.options) ? baseObj.options : []),
+      correctAns,
+      finalChoice: Number(lastAttempt.choice),
+      attempts: normalizedAttempts,
+      selectionHistory: normalizedAttempts,
+      attemptCount: normalizedAttempts.length,
+      dayNum: inferredDay,
+      dayLabel: resolvedDayLabel,
+      dateLabel: (tMeta && tMeta.dateLabel) || baseObj.dateLabel || "",
+      slotOrder: resolvedSlotOrder,
+      modOrder: resolvedModOrder,
+      syllabusIdx: resolvedSylIdx,
+      syllabusSeq: resolvedSeq,
+      canonicalMigrated: true
+    });
+  });
+  p.tryThese = normTry;
+
+  return { payload: p, changed };
+}
+
+function migrateAllStoredProfiles(classIdOpt = null, classDataOpt = null) {
+  const classes = classIdOpt ? [classIdOpt] : ["class8", "class10", "ug"];
+  classes.forEach(cid => {
+    const dataObj = (cid === classIdOpt && classDataOpt) ? classDataOpt : ((window.__AMP_CLASS_DATA__ && window.__AMP_CLASS_DATA__[cid]) || null);
+    getProfiles(cid).forEach(prof => {
+      if (!prof || !prof.id) return;
+      const pk = getProfileKey(cid, prof.id);
+      try {
+        const raw = localStorage.getItem(pk);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const res = normalizeLegacyStudentPayload(parsed, cid, dataObj);
+        if (res.changed) {
+          localStorage.setItem(pk, JSON.stringify(res.payload));
+        }
+      } catch (e) {}
+    });
+  });
+}
+
+function getCanonicalTopicOrderMap(classDataOpt = APP_DATA, customPlanMapOpt = state.customPlanMap) {
   const map = new Map();
-  const schedule = (APP_DATA && Array.isArray(APP_DATA.schedule)) ? APP_DATA.schedule : [];
-  const syllabus = (APP_DATA && Array.isArray(APP_DATA.syllabus)) ? APP_DATA.syllabus : [];
+  const schedule = (classDataOpt && Array.isArray(classDataOpt.schedule)) ? classDataOpt.schedule : [];
+  const syllabus = (classDataOpt && Array.isArray(classDataOpt.syllabus)) ? classDataOpt.syllabus : [];
   const syllabusIdxMap = new Map();
   syllabus.forEach((tp, idx) => {
     if (tp && tp.id && !syllabusIdxMap.has(tp.id)) syllabusIdxMap.set(tp.id, idx);
@@ -1308,10 +1824,10 @@ function getCanonicalTopicOrderMap() {
         }
       });
     });
-    if (state.customPlanMap && typeof state.customPlanMap === "object") {
-      Object.keys(state.customPlanMap).forEach(ck => {
+    if (customPlanMapOpt && typeof customPlanMapOpt === "object") {
+      Object.keys(customPlanMapOpt).forEach(ck => {
         if (!ck.startsWith(`${d.day}_`)) return;
-        const arr = Array.isArray(state.customPlanMap[ck]) ? state.customPlanMap[ck] : [];
+        const arr = Array.isArray(customPlanMapOpt[ck]) ? customPlanMapOpt[ck] : [];
         arr.forEach((pair, mIdx) => {
           const tid = Array.isArray(pair) ? pair[0] : pair;
           if (tid && !map.has(tid)) {
@@ -1344,14 +1860,14 @@ function getCanonicalTopicOrderMap() {
   return map;
 }
 
-function getCanonicalTestOrderMap() {
+function getCanonicalTestOrderMap(classDataOpt = APP_DATA) {
   const map = new Map();
   let globalSeq = 0;
   const register = (id, meta) => {
     if (!id || map.has(id)) return;
     map.set(id, Object.assign({ globalSeq: globalSeq++ }, meta));
   };
-  const schedule = (APP_DATA && Array.isArray(APP_DATA.schedule)) ? APP_DATA.schedule : [];
+  const schedule = (classDataOpt && Array.isArray(classDataOpt.schedule)) ? classDataOpt.schedule : [];
   schedule.forEach(d => {
     if (!d || d.type === "exam_day") return;
     const dayNum = Number(d.day) || 999;
@@ -1362,33 +1878,52 @@ function getCanonicalTestOrderMap() {
     } else {
       const q1 = `quiz_day_${dayNum}`;
       const q2 = `quiz_day_${dayNum}_b`;
-      if (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[q1]) {
+      if (classDataOpt.daily_quizzes && classDataOpt.daily_quizzes[q1]) {
         register(q1, { dayNum, dayLabel, dateLabel, seqInDay: 0, kind: "quiz" });
       }
-      if (APP_DATA.daily_quizzes && APP_DATA.daily_quizzes[q2]) {
+      if (classDataOpt.daily_quizzes && classDataOpt.daily_quizzes[q2]) {
         register(q2, { dayNum, dayLabel, dateLabel, seqInDay: 1, kind: "quiz" });
       }
     }
   });
-  getAllQuizzesList().forEach((qz, idx) => {
+  Object.values((classDataOpt && classDataOpt.daily_quizzes) || {}).sort((a, b) => {
+    const dayDiff = (Number(a.day) || 999) - (Number(b.day) || 999);
+    if (dayDiff !== 0) return dayDiff;
+    return String(a.id || "").localeCompare(String(b.id || ""), undefined, { numeric: true });
+  }).forEach((qz, idx) => {
     if (!qz || !qz.id) return;
     const dn = Number(qz.day) || 900;
     register(qz.id, {
       dayNum: dn,
-      dayLabel: qz.day ? `Day ${dn}` : (qz.is_custom ? "Custom Quizzes" : "Other Quizzes"),
+      dayLabel: qz.day ? `Day ${dn}` : "Other Quizzes",
       dateLabel: qz.date || "",
       seqInDay: 10 + idx,
       kind: "quiz"
     });
   });
-  Object.values((APP_DATA && APP_DATA.full_exams) || {}).sort((a, b) => String(a.id || "").localeCompare(String(b.id || ""), undefined, { numeric: true })).forEach((ex, idx) => {
+  if (classDataOpt && classDataOpt.custom_quizzes) {
+    const rawCq = classDataOpt.custom_quizzes;
+    const cqList = Array.isArray(rawCq) ? rawCq : Object.entries(rawCq).map(([k, v]) => ({ id: (v && v.id) || k, ...v }));
+    cqList.forEach((qz, idx) => {
+      if (!qz) return;
+      const cid = qz.id || ("custom_quiz_" + (idx + 1));
+      const dn = Number(qz.day) || 900;
+      register(cid, { dayNum: dn, dayLabel: qz.day ? `Day ${dn}` : "Custom Quizzes", dateLabel: qz.date || "", seqInDay: 20 + idx, kind: "quiz" });
+    });
+  }
+  Object.values((classDataOpt && classDataOpt.full_exams) || {}).sort((a, b) => String(a.id || "").localeCompare(String(b.id || ""), undefined, { numeric: true })).forEach((ex, idx) => {
     if (!ex || !ex.id) return;
     register(ex.id, { dayNum: 920 + idx, dayLabel: "Full Mock Exams", dateLabel: ex.date || "", seqInDay: idx, kind: "exam" });
   });
-  Object.values(getSamplePapersDict()).forEach((sp, idx) => {
-    if (!sp || !sp.id) return;
-    register(sp.id, { dayNum: 950 + idx, dayLabel: "Official Question Papers", dateLabel: sp.date || "", seqInDay: idx, kind: "sample" });
-  });
+  if (classDataOpt && classDataOpt.sample_papers) {
+    const rawSp = classDataOpt.sample_papers;
+    const spList = Array.isArray(rawSp) ? rawSp : Object.entries(rawSp).map(([k, v]) => ({ id: (v && v.id) || (v && v.paperId) || k, ...v }));
+    spList.forEach((sp, idx) => {
+      if (!sp) return;
+      const sid = sp.id || sp.paperId || ("sample_paper_" + (idx + 1));
+      register(sid, { dayNum: 950 + idx, dayLabel: "Official Question Papers", dateLabel: sp.year ? `Official ${sp.year}` : "Official Paper", seqInDay: idx, kind: "sample" });
+    });
+  }
   return map;
 }
 
@@ -1418,15 +1953,70 @@ function getOrderedTryTheseRecords() {
   });
 }
 
-function loadThemePref() {
-  const nc = localStorage.getItem("amp_nts_night_comfort") === "1";
-  state.nightComfort = nc;
-  document.body.classList.toggle("night-comfort", nc);
+function syncThemeToggleUi() {
+  const isDark = Boolean(state.nightComfort);
+  const hdrBtn = document.getElementById("headerThemeToggleBtn");
+  if (hdrBtn) {
+    hdrBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    hdrBtn.title = isDark ? "Switch to Light Mode" : "Switch to Dark Mode";
+    hdrBtn.textContent = isDark ? "☀️" : "🌙";
+  }
+  const modalBtn = document.getElementById("modalThemeToggleBtn");
+  if (modalBtn) {
+    modalBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    modalBtn.dataset.checked = isDark ? "true" : "false";
+    const lbl = modalBtn.querySelector(".theme-switch-label");
+    if (lbl) lbl.textContent = isDark ? "Dark Mode: ON" : "Light Mode";
+  }
 }
+
+function applyThemePref(isDark, persist = true) {
+  const dark = Boolean(isDark);
+  state.nightComfort = dark;
+  const rootEl = document.documentElement;
+  if (rootEl) {
+    rootEl.classList.toggle("night-comfort", dark);
+    rootEl.classList.toggle("dark-mode", dark);
+    rootEl.setAttribute("data-theme", dark ? "dark" : "light");
+  }
+  if (document.body) {
+    document.body.classList.toggle("night-comfort", dark);
+    document.body.classList.toggle("dark-mode", dark);
+    document.body.setAttribute("data-theme", dark ? "dark" : "light");
+  }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", dark ? "#0c1424" : "#1e3a8a");
+  if (persist) {
+    try {
+      localStorage.setItem("amp_nts_night_comfort", dark ? "1" : "0");
+      localStorage.setItem("amp_nts_theme", dark ? "dark" : "light");
+    } catch (e) {}
+  }
+  syncThemeToggleUi();
+}
+
+function loadThemePref() {
+  let nc = false;
+  try {
+    const legacy = localStorage.getItem("amp_nts_night_comfort");
+    const themeStr = localStorage.getItem("amp_nts_theme");
+    nc = legacy === "1" || (legacy == null && themeStr === "dark");
+  } catch (e) {}
+  applyThemePref(nc, false);
+}
+
 function toggleNightComfort() {
-  state.nightComfort = !state.nightComfort;
-  document.body.classList.toggle("night-comfort", state.nightComfort);
-  localStorage.setItem("amp_nts_night_comfort", state.nightComfort ? "1" : "0");
+  applyThemePref(!state.nightComfort, true);
+}
+
+if (!window.__ampThemeDelegatedBound) {
+  window.__ampThemeDelegatedBound = true;
+  document.addEventListener("click", (e) => {
+    const target = e.target && typeof e.target.closest === "function" ? e.target.closest("[data-theme-toggle]") : null;
+    if (!target) return;
+    e.preventDefault();
+    toggleNightComfort();
+  });
 }
 
 // --- ON-DEMAND SCRIPT INJECTION (LOW-RAM <2GB SUPPORT) ---
@@ -1470,6 +2060,7 @@ async function loadClassDataAndEnter(classId) {
     }
     currentClassId = classId;
     APP_DATA = window.__AMP_CLASS_DATA__[classId];
+    migrateAllStoredProfiles(classId, APP_DATA);
     animateHide(document.getElementById("classGatewayOverlay"));
     loading.classList.add("hidden");
 
@@ -1543,6 +2134,11 @@ function createStudentProfile(classId, name) {
 
 function activateStudentProfile(classId, studentId, name) {
   currentStudentId = studentId;
+  _openedAttemptDayKeys.clear();
+  _openedTryDayKeys.clear();
+  _expandedAttemptReportIds.clear();
+  Object.keys(_selectedAttemptHistoryIdx).forEach(k => delete _selectedAttemptHistoryIdx[k]);
+  state.reportAttemptIdx = null;
   const list = getProfiles(classId);
   saveProfiles(classId, list, studentId);
   loadStudentState(classId, studentId, name);
@@ -1963,10 +2559,13 @@ function openSettingsModal(skipLoader = false) {
         <div style="padding:12px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:14px;" class="stack-sm">
           <div class="row-between">
             <div>
-              <div style="font-size:13.5px;font-weight:700;color:#0f172a;">Eye-Comfort Study Theme</div>
-              <div style="font-size:11.5px;color:#475569;">Soft low-glare daylight or Night Study dark mode</div>
+              <div style="font-size:13.5px;font-weight:700;color:#0f172a;">Appearance (Light / Dark Mode)</div>
+              <div style="font-size:11.5px;color:#475569;">Switch seamlessly between Daylight and Dark Study Mode</div>
             </div>
-            <button type="button" id="modalThemeToggleBtn" class="btn btn-primary btn-sm" style="background:#2563eb;color:#ffffff;">${state.nightComfort ? "☀️ Soft Light" : "🌙 Night Comfort"}</button>
+            <button type="button" id="modalThemeToggleBtn" data-theme-toggle="1" class="theme-switch-btn" aria-pressed="${state.nightComfort ? "true" : "false"}" data-checked="${state.nightComfort ? "true" : "false"}">
+              <span class="theme-switch-track"><span class="theme-switch-knob"></span></span>
+              <span class="theme-switch-label">${state.nightComfort ? "Dark Mode: ON" : "Light Mode"}</span>
+            </button>
           </div>
           <hr style="border:none;border-top:1px solid #e2e8f0;margin:2px 0;" />
           <div class="row-between">
@@ -2053,10 +2652,6 @@ function openSettingsModal(skipLoader = false) {
       setTimeout(() => document.getElementById("newStuNameInp")?.focus(), 50);
     });
 
-    document.getElementById("modalThemeToggleBtn").addEventListener("click", () => {
-      toggleNightComfort();
-      openSettingsModal(true);
-    });
     document.getElementById("modalEditSlotsBtn").addEventListener("click", () => {
       closeSettingsPage(true);
       openNamazSlotBuilder(false);
@@ -3706,15 +4301,50 @@ function finalizeTestSubmission() {
     markQuestionsAsSeen(qs);
     if (r.test.is_retake) state.quizRetakeCounts[r.testId] = r.test.retake_num || ((state.quizRetakeCounts[r.testId] || 0) + 1);
   }
+  const tMeta = getCanonicalTestOrderMap().get(r.testId) || null;
+  const fallbackDay = inferLegacyDayFromText(r.testId, currentClassId) || inferLegacyDayFromText(r.test.title, currentClassId) || inferLegacyDayFromText(r.test.date, currentClassId);
+  const resolvedDay = tMeta ? tMeta.dayNum : (Number(r.test.day) || fallbackDay || 999);
+  const prevAtt = state.attempts[r.testId] || null;
+  const prevHist = prevAtt
+    ? (Array.isArray(prevAtt.attemptHistory) && prevAtt.attemptHistory.length
+      ? prevAtt.attemptHistory.map(h => Object.assign({}, h))
+      : [Object.assign({}, prevAtt, { attemptNum: 1 })])
+    : [];
+  const nowTs = Date.now();
+  const nowStr = new Date().toLocaleString();
+  const currentEntry = {
+    attemptNum: prevHist.length + 1,
+    title: r.test.title,
+    date: r.test.date,
+    score: correct,
+    total: qs.length,
+    correct,
+    wrong,
+    unanswered,
+    pct: Math.round((correct / qs.length) * 100),
+    timeTakenSecs: elapsed,
+    answers: { ...r.answers },
+    questions: qs.map((q, idx) => ({ ...q, num: Number(q.num) || (idx + 1) })),
+    submittedAt: nowStr,
+    submittedTs: nowTs
+  };
+  const attemptHistory = [...prevHist, currentEntry];
   state.attempts[r.testId] = {
     testId: r.testId, title: r.test.title, date: r.test.date,
     is_full_exam: Boolean(r.test.is_full_exam),
     score: correct, total: qs.length, correct, wrong, unanswered,
-    pct: Math.round((correct / qs.length) * 100),
+    pct: currentEntry.pct,
     timeTakenSecs: elapsed, answers: { ...r.answers },
-    questions: qs.map(q => ({ ...q })),
-    submittedAt: new Date().toLocaleString(),
-    submittedTs: Date.now()
+    questions: currentEntry.questions,
+    submittedAt: nowStr,
+    submittedTs: nowTs,
+    attemptHistory,
+    dayNum: resolvedDay,
+    dayLabel: tMeta ? tMeta.dayLabel : (resolvedDay < 900 ? `Day ${resolvedDay}` : "Additional Tests"),
+    dateLabel: (tMeta && tMeta.dateLabel) || r.test.date || "",
+    seqInDay: tMeta ? tMeta.seqInDay : 0,
+    globalSeq: tMeta ? tMeta.globalSeq : (resolvedDay * 100),
+    canonicalMigrated: true
   };
   saveState();
   const tid = r.testId;
@@ -3723,24 +4353,58 @@ function finalizeTestSubmission() {
 }
 
 // --- DETAILED REPORT VIEW (NO HORIZONTAL TABLE SCROLL) ---
-function getReportTestSnapshot(testId) {
-  const base = getTestById(testId);
-  if (!base) return null;
+function getTestAttemptHistoryList(attempt) {
+  if (!attempt || typeof attempt !== "object") return [];
+  if (Array.isArray(attempt.attemptHistory) && attempt.attemptHistory.length > 0) {
+    return attempt.attemptHistory;
+  }
+  return [attempt];
+}
+
+function getEffectiveAttemptSnapshot(testId, attemptIdxOpt = null) {
   const attempt = state.attempts[testId] || null;
+  if (!attempt) return null;
+  const hist = getTestAttemptHistoryList(attempt);
+  const idx = (typeof attemptIdxOpt === "number" && attemptIdxOpt >= 0 && attemptIdxOpt < hist.length)
+    ? attemptIdxOpt
+    : (hist.length - 1);
+  const chosen = hist[idx] || attempt;
+  return Object.assign({}, attempt, chosen, {
+    _attemptIndex: idx,
+    _totalAttempts: hist.length,
+    _isFinalAttempt: idx === hist.length - 1
+  });
+}
+
+function getReportTestSnapshot(testId, attemptIdxOpt = null) {
+  const base = getTestById(testId);
+  const attempt = getEffectiveAttemptSnapshot(testId, attemptIdxOpt);
+  if (!base) {
+    if (attempt && Array.isArray(attempt.questions) && attempt.questions.length) {
+      return { id: testId, title: attempt.title || testId, date: attempt.date || "", is_full_exam: Boolean(attempt.is_full_exam), questions: attempt.questions };
+    }
+    return null;
+  }
   if (attempt && Array.isArray(attempt.questions) && attempt.questions.length) {
     return { ...base, title: attempt.title || base.title, questions: attempt.questions };
   }
   return base;
 }
 
-function openReport(testId) {
+function openReport(testId, attemptIdxOpt = null) {
   stopTimer(); stopTopicTimer();
-  const test = getReportTestSnapshot(testId);
+  const attemptMeta = state.attempts[testId] || null;
+  const hist = getTestAttemptHistoryList(attemptMeta);
+  const resolvedIdx = (typeof attemptIdxOpt === "number" && attemptIdxOpt >= 0 && attemptIdxOpt < hist.length)
+    ? attemptIdxOpt
+    : (hist.length > 0 ? hist.length - 1 : null);
+  const test = getReportTestSnapshot(testId, resolvedIdx);
   if (!test) return;
   state.reportTestId = testId;
+  state.reportAttemptIdx = resolvedIdx;
   state.reportFilter = "all";
   state.reportMode = "key";
-  const attempt = state.attempts[testId] || null;
+  const attempt = getEffectiveAttemptSnapshot(testId, resolvedIdx);
   hideAllViews();
   replayOpenAnim(document.getElementById("view-report"));
 
@@ -3754,19 +4418,32 @@ function openReport(testId) {
   if (attempt) {
     const grade = attempt.pct >= 85 ? "Excellent — National Merit Pace" : attempt.pct >= 65 ? "Strong Progress — Keep Polishing" : "Needs Targeted Revision";
     const gCls = attempt.pct >= 85 ? "b-green-soft" : attempt.pct >= 65 ? "b-indigo" : "b-amber";
+    const attemptPillsHtml = hist.length > 1 ? `
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;">
+        <span style="font-size:12px;font-weight:700;color:var(--muted);">Attempts (${hist.length}):</span>
+        ${hist.map((h, hi) => {
+          const isActive = hi === attempt._attemptIndex;
+          const isFinal = hi === hist.length - 1;
+          return `<button type="button" data-pick-report-att="${hi}" class="btn btn-sm ${isActive ? 'btn-primary' : 'btn-outline'}">${isFinal ? `Attempt ${hi + 1} (Final)` : `Attempt ${hi + 1}`} · ${h.score}/${h.total}</button>`;
+        }).join("")}
+      </div>` : "";
     sumCard.innerHTML = `
       <div class="row-between">
         <div>
-          <span class="badge ${gCls}">${grade}</span>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <span class="badge ${gCls}">${grade}</span>
+            ${hist.length > 1 ? `<span class="badge ${attempt._isFinalAttempt ? 'b-indigo' : 'b-slate'}">${attempt._isFinalAttempt ? `Attempt ${attempt._attemptIndex + 1} (Final Score)` : `Viewing Attempt ${attempt._attemptIndex + 1} of ${hist.length}`}</span>` : ""}
+          </div>
           <h2 style="margin:8px 0 4px;font-size:clamp(18px, 4.5vw, 21px);font-weight:800;">${escHtml(test.title)}</h2>
           <p style="margin:0 0 3px;font-size:13.5px;font-weight:700;color:var(--primary);">Student: ${escHtml(state.studentName)} · ${escHtml(APP_DATA.label)}</p>
-          <p style="margin:0;font-size:12.5px;color:var(--muted);">${escHtml(test.date || "")} · Time: ${formatTime(attempt.timeTakenSecs)}</p>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">${escHtml(test.date || "")} · Time: ${formatTime(attempt.timeTakenSecs || 0)}</p>
         </div>
         <div style="background:#172554;color:#fff;padding:12px 18px;border-radius:14px;text-align:center;">
           <div style="font-size:24px;font-weight:800;">${attempt.score} / ${attempt.total}</div>
-          <div style="font-size:12px;color:#bfdbfe;font-weight:600;">Score (${attempt.pct}%)</div>
+          <div style="font-size:12px;color:#bfdbfe;font-weight:600;">${attempt._isFinalAttempt ? `Final Score (${attempt.pct}%)` : `Attempt ${attempt._attemptIndex + 1} (${attempt.pct}%)`}</div>
         </div>
       </div>
+      ${attemptPillsHtml}
       ${lowScore ? `
         <div class="retake-callout" style="margin-top:12px;">
           <div>
@@ -3780,6 +4457,9 @@ function openReport(testId) {
         <div style="background:var(--rose-bg);border:1px solid var(--rose-bd);border-radius:12px;padding:9px;"><div style="font-size:19px;font-weight:800;color:#be123c;">${attempt.wrong}</div><div style="font-size:12px;font-weight:700;">Wrong</div></div>
         <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:9px;"><div style="font-size:19px;font-weight:800;">${attempt.unanswered}</div><div style="font-size:12px;font-weight:700;color:var(--muted);">Unanswered</div></div>
       </div>`;
+    sumCard.querySelectorAll("[data-pick-report-att]").forEach(btn => {
+      btn.addEventListener("click", () => openReport(testId, Number(btn.dataset.pickReportAtt)));
+    });
     const inlineBtn = document.getElementById("inlineLowScoreRetakeBtn");
     if (inlineBtn) inlineBtn.addEventListener("click", () => startTest(testId));
   } else {
@@ -3818,9 +4498,10 @@ function openReport(testId) {
 }
 
 function renderReportQuestions() {
-  const test = getReportTestSnapshot(state.reportTestId);
+  const attIdx = (typeof state.reportAttemptIdx === "number") ? state.reportAttemptIdx : null;
+  const test = getReportTestSnapshot(state.reportTestId, attIdx);
   if (!test) return;
-  const attempt = state.attempts[state.reportTestId] || null;
+  const attempt = getEffectiveAttemptSnapshot(state.reportTestId, attIdx);
   const list = document.getElementById("reportQuestionsList");
   const items = test.questions.map((q, i) => {
     const sel = attempt ? attempt.answers[i] : undefined;
@@ -3899,74 +4580,195 @@ function renderReportQuestions() {
 
 // --- TAB 6: REPORTS DASHBOARD ---
 const _expandedAttemptReportIds = new Set();
+const _openedAttemptDayKeys = new Set();
+const _openedTryDayKeys = new Set();
+const _selectedAttemptHistoryIdx = {};
+
+function isTargetReportClass(cid = currentClassId) {
+  return cid === "class8" || cid === "class10" || cid === "ug";
+}
+
+function formatReportShortDate(rawDate, dayNum, classId) {
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const s = String(rawDate || "").trim();
+  const isoM = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoM) {
+    const mon = MONTHS[Math.max(0, Math.min(11, Number(isoM[2]) - 1))];
+    return `${mon} ${Number(isoM[3])}`;
+  }
+  const monM = s.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})/i);
+  if (monM) return `${monM[1].slice(0, 3)} ${Number(monM[2])}`;
+  if (Number(dayNum) >= 1 && Number(dayNum) < 900) {
+    const startCal = classId === "class8" ? 6 : 2;
+    return `Dec ${startCal + Number(dayNum) - 1}`;
+  }
+  return s;
+}
+
+function getReportDayFolderDefs(classId = currentClassId, classDataOpt = APP_DATA) {
+  if (!isTargetReportClass(classId)) return [];
+  const totalDays = classId === "class8" ? 11 : 15;
+  const sched = (classDataOpt && Array.isArray(classDataOpt.schedule)) ? classDataOpt.schedule : [];
+  const defs = [];
+  const seenDays = new Set();
+  sched.forEach(d => {
+    if (!d || d.day == null) return;
+    const dn = Number(d.day);
+    if (!dn || seenDays.has(dn)) return;
+    seenDays.add(dn);
+    const shortDate = formatReportShortDate(d.date, dn, classId);
+    defs.push({
+      key: `day_${dn}`,
+      dayNum: dn,
+      title: `Day ${dn}`,
+      shortDate,
+      folderTitle: shortDate ? `Day ${dn} • ${shortDate}` : `Day ${dn}`,
+      subtitle: d.type === "exam_day" ? "Official Exam Day" : (d.type === "exam" ? "Full 90-Min Mock Exam Day" : (d.milestone || ""))
+    });
+  });
+  for (let dn = 1; dn <= totalDays; dn++) {
+    if (!seenDays.has(dn)) {
+      const shortDate = formatReportShortDate("", dn, classId);
+      defs.push({
+        key: `day_${dn}`,
+        dayNum: dn,
+        title: `Day ${dn}`,
+        shortDate,
+        folderTitle: `Day ${dn} • ${shortDate}`,
+        subtitle: ""
+      });
+    }
+  }
+  return defs.sort((a, b) => a.dayNum - b.dayNum);
+}
 
 function renderReportsDashboard() {
   if (typeof renderReportsCloudSyncBar === "function") renderReportsCloudSyncBar();
+  if (!isTargetReportClass(currentClassId)) return;
+
   const testOrderMap = getCanonicalTestOrderMap();
   const getAttemptRank = (a) => {
     const meta = testOrderMap.get(a.testId);
     if (meta) return meta;
-    const dayMatch = String(a.testId || "").match(/quiz_day_(\d+)/);
-    const dn = dayMatch ? Number(dayMatch[1]) : 999;
-    return { dayNum: dn, dayLabel: dayMatch ? `Day ${dn}` : "Additional Tests", dateLabel: a.date || "", seqInDay: 99, globalSeq: dn * 100 + 99 };
+    if (Number(a.dayNum) > 0 && Number(a.dayNum) < 999) {
+      return {
+        dayNum: Number(a.dayNum),
+        dayLabel: a.dayLabel || `Day ${a.dayNum}`,
+        dateLabel: a.dateLabel || a.date || "",
+        seqInDay: Number(a.seqInDay) || 0,
+        globalSeq: Number(a.globalSeq) || (Number(a.dayNum) * 100 + (Number(a.seqInDay) || 0))
+      };
+    }
+    const infDay = inferLegacyDayFromText(a.testId, currentClassId) || inferLegacyDayFromText(a.title, currentClassId) || inferLegacyDayFromText(a.date, currentClassId);
+    const dn = infDay || 999;
+    return { dayNum: dn, dayLabel: infDay ? `Day ${dn}` : "Additional Tests", dateLabel: a.date || "", seqInDay: 99, globalSeq: dn * 100 + 99 };
   };
-  const allAttempts = Object.values(state.attempts).sort((a, b) => {
+
+  // All KPIs & scores reflect each test's FINAL attempt
+  const allAttempts = Object.values(state.attempts).map(rawA => {
+    const eff = getEffectiveAttemptSnapshot(rawA.testId, null) || rawA;
+    return Object.assign({}, rawA, eff);
+  }).sort((a, b) => {
     const ra = getAttemptRank(a);
     const rb = getAttemptRank(b);
     if (ra.globalSeq !== rb.globalSeq) return ra.globalSeq - rb.globalSeq;
     if (ra.dayNum !== rb.dayNum) return ra.dayNum - rb.dayNum;
     if (ra.seqInDay !== rb.seqInDay) return ra.seqInDay - rb.seqInDay;
+    const tDiff = getRecordTimestamp(a) - getRecordTimestamp(b);
+    if (tDiff !== 0) return tDiff;
     return String(a.testId || "").localeCompare(String(b.testId || ""), undefined, { numeric: true });
   });
+
   const quizAttempts = allAttempts.filter(a => !a.is_full_exam);
   const examAttempts = allAttempts.filter(a => a.is_full_exam);
   const totalQuizzes = getAllQuizzesList().length;
-  const totalCorrect = allAttempts.reduce((s, a) => s + a.correct, 0);
-  const totalQs = allAttempts.reduce((s, a) => s + a.total, 0);
+  const totalCorrect = allAttempts.reduce((s, a) => s + (Number(a.correct) || 0), 0);
+  const totalQs = allAttempts.reduce((s, a) => s + (Number(a.total) || 0), 0);
   const avgAcc = totalQs > 0 ? Math.round((totalCorrect / totalQs) * 100) : 0;
-  const bestExam = examAttempts.length ? Math.max(...examAttempts.map(a => a.score)) + "/100" : "—";
+  const bestExam = examAttempts.length ? Math.max(...examAttempts.map(a => Number(a.score) || 0)) + "/100" : "—";
 
   document.getElementById("kpiRow").innerHTML = `
     <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;">Daily Quizzes Done</div><div style="font-size:23px;font-weight:800;color:var(--indigo);margin-top:4px;">${quizAttempts.length} / ${totalQuizzes}</div></div>
     <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;">Full 90-Min Exams</div><div style="font-size:23px;font-weight:800;color:var(--primary);margin-top:4px;">${examAttempts.length} / 3</div></div>
-    <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;">Overall Accuracy</div><div style="font-size:23px;font-weight:800;color:#059669;margin-top:4px;">${avgAcc}%</div></div>
-    <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;">Best Full Exam</div><div style="font-size:23px;font-weight:800;color:var(--amber);margin-top:4px;">${bestExam}</div></div>`;
+    <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;">Overall Accuracy (Final)</div><div style="font-size:23px;font-weight:800;color:#059669;margin-top:4px;">${avgAcc}%</div></div>
+    <div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;">Best Full Exam (Final)</div><div style="font-size:23px;font-weight:800;color:var(--amber);margin-top:4px;">${bestExam}</div></div>`;
 
-  const attList = document.getElementById("attemptsList");
-  if (allAttempts.length === 0) {
-    attList.innerHTML = `<div style="padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;color:var(--muted);text-align:center;">No tests submitted yet.</div>`;
-  } else {
-    const groups = [];
-    const groupMap = new Map();
-    allAttempts.forEach(a => {
-      const rk = getAttemptRank(a);
-      const gk = `${rk.dayNum}::${rk.dayLabel}`;
-      if (!groupMap.has(gk)) {
-        const g = { dayLabel: rk.dayLabel, dateLabel: rk.dateLabel, items: [] };
-        groupMap.set(gk, g);
-        groups.push(g);
+  const dayDefs = getReportDayFolderDefs(currentClassId, APP_DATA);
+  const folderMap = new Map();
+  dayDefs.forEach(def => {
+    folderMap.set(def.key, { ...def, items: [] });
+  });
+  const extraFolders = [];
+  const extraMap = new Map();
+
+  allAttempts.forEach(a => {
+    const rk = getAttemptRank(a);
+    const key = `day_${rk.dayNum}`;
+    if (folderMap.has(key)) {
+      folderMap.get(key).items.push(a);
+    } else {
+      const ek = `extra_${rk.dayNum}_${rk.dayLabel}`;
+      if (!extraMap.has(ek)) {
+        const ef = {
+          key: ek,
+          dayNum: rk.dayNum,
+          title: rk.dayLabel || "Additional Tests",
+          shortDate: formatReportShortDate(rk.dateLabel, rk.dayNum, currentClassId),
+          folderTitle: rk.dayLabel || "Additional Tests",
+          subtitle: "",
+          items: []
+        };
+        extraMap.set(ek, ef);
+        extraFolders.push(ef);
       }
-      groupMap.get(gk).items.push(a);
-    });
+      extraMap.get(ek).items.push(a);
+    }
+  });
 
-    attList.innerHTML = groups.map(g => `
-      <div class="stack-xs" style="display:flex;flex-direction:column;gap:6px;">
-        <div class="row-between" style="padding:5px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);">
-          <strong style="font-size:12px;color:var(--primary);">${escHtml(g.dayLabel)}${g.dateLabel ? ` · ${escHtml(g.dateLabel)}` : ""}</strong>
-          <span style="font-size:11px;color:var(--muted);font-weight:700;">${g.items.length} ${g.items.length === 1 ? "Test" : "Tests"}</span>
-        </div>
-        ${g.items.map(a => {
-          const lowScore = !a.is_full_exam && a.score < 10;
-          const snap = getReportTestSnapshot(a.testId);
+  const allFolders = [...folderMap.values(), ...extraFolders];
+  const attList = document.getElementById("attemptsList");
+
+  attList.innerHTML = allFolders.map(folder => {
+    const isOpen = _openedAttemptDayKeys.has(folder.key);
+    const count = folder.items.length;
+    const fRight = folder.items.reduce((s, x) => s + (Number(x.correct) || 0), 0);
+    const fTotal = folder.items.reduce((s, x) => s + (Number(x.total) || 0), 0);
+    const fPct = fTotal > 0 ? Math.round((fRight / fTotal) * 100) : 0;
+
+    const bodyHtml = isOpen ? `
+      <div style="padding:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;background:var(--surface);">
+        ${count === 0 ? `<div style="padding:10px;border-radius:8px;background:var(--surface-2);font-size:12px;color:var(--muted);text-align:center;">No quizzes or exams attempted for ${escHtml(folder.folderTitle)} yet.</div>` : folder.items.map(a => {
+          const hist = getTestAttemptHistoryList(state.attempts[a.testId] || a);
+          const finalIdx = hist.length - 1;
+          const activeIdx = (typeof _selectedAttemptHistoryIdx[a.testId] === "number" && _selectedAttemptHistoryIdx[a.testId] >= 0 && _selectedAttemptHistoryIdx[a.testId] < hist.length)
+            ? _selectedAttemptHistoryIdx[a.testId]
+            : finalIdx;
+          const activeAttempt = hist[activeIdx] || a;
+          const finalAttempt = hist[finalIdx] || a;
+          const lowScore = !a.is_full_exam && (Number(finalAttempt.score) || 0) < 10;
+          const snap = getReportTestSnapshot(a.testId, activeIdx);
           const orderedQs = snap && Array.isArray(snap.questions)
             ? snap.questions.map((q, qi) => ({ q, qi })).sort((x, y) => (Number(x.q.num) || (x.qi + 1)) - (Number(y.q.num) || (y.qi + 1)))
             : [];
           const isExp = _expandedAttemptReportIds.has(a.testId);
+
+          const attemptBtnsHtml = hist.length > 0 ? `
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--muted);">Attempts (${hist.length}):</span>
+              ${hist.map((h, hi) => {
+                const isSel = hi === activeIdx;
+                const isFin = hi === finalIdx;
+                const hScore = `${h.score}/${h.total} (${h.pct}%)`;
+                return `<button type="button" data-att-tid="${escHtml(a.testId)}" data-att-idx="${hi}" class="btn btn-sm ${isSel ? 'btn-indigo' : 'btn-outline'}" style="padding:3px 8px;font-size:11px;">${isFin ? `Attempt ${hi + 1} (Final)` : `Attempt ${hi + 1}`}: ${escHtml(hScore)}</button>`;
+              }).join("")}
+            </div>` : "";
+
           const qSeqHtml = isExp && orderedQs.length ? `
             <div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);display:flex;flex-direction:column;gap:5px;">
+              <div style="font-size:11.5px;font-weight:800;color:var(--primary);">Questions in Canonical Sequence — ${activeIdx === finalIdx ? `Attempt ${activeIdx + 1} (Final)` : `Attempt ${activeIdx + 1}`}:</div>
               ${orderedQs.map(({ q, qi }) => {
                 const qNo = Number(q.num) || (qi + 1);
-                const sel = a.answers ? a.answers[qi] : undefined;
+                const sel = activeAttempt.answers ? activeAttempt.answers[qi] : undefined;
                 const opts = Array.isArray(q.options) ? q.options : [];
                 const isCor = sel !== undefined && Number(sel) === Number(q.ans);
                 const selTxt = sel !== undefined ? `(${LETTERS[sel] || "?"}) ${opts[sel] != null ? opts[sel] : ""}` : "Not Answered";
@@ -3985,38 +4787,81 @@ function renderReportsDashboard() {
                   </div>`;
               }).join("")}
             </div>` : "";
+
           return `
-          <div style="padding:9px 11px;border:1px solid ${lowScore ? 'var(--rose-bd)' : 'var(--border)'};border-radius:12px;background:${lowScore ? 'var(--rose-bg)' : 'var(--surface)'};">
-            <div class="row-between" style="gap:8px;">
-              <div>
-                <div style="font-size:13.5px;font-weight:700;">${escHtml(a.title)}</div>
-                <div style="font-size:12px;color:var(--muted);">${escHtml(a.date || "")} · Score: <strong style="color:${lowScore ? 'var(--rose)' : 'var(--emerald)'};">${a.score}/${a.total} (${a.pct}%)</strong>${lowScore ? ' · Score < 10' : ''}</div>
+            <div style="padding:9px 11px;border:1px solid ${lowScore ? 'var(--rose-bd)' : 'var(--border)'};border-radius:12px;background:${lowScore ? 'var(--rose-bg)' : 'var(--surface)'};">
+              <div class="row-between" style="gap:8px;">
+                <div>
+                  <div style="font-size:13.5px;font-weight:700;">${escHtml(finalAttempt.title || a.title)}</div>
+                  <div style="font-size:12px;color:var(--muted);">
+                    Final Score: <strong style="color:${lowScore ? 'var(--rose)' : 'var(--emerald)'};">${finalAttempt.score}/${finalAttempt.total} (${finalAttempt.pct}%)</strong>
+                    ${hist.length > 1 ? ` · ${hist.length} Attempts` : ""}
+                    ${lowScore ? ' · Score < 10' : ''}
+                  </div>
+                </div>
+                <div class="row" style="gap:6px;">
+                  ${orderedQs.length ? `<button type="button" data-toggle-qseq="${escHtml(a.testId)}" class="dash-qseq-btn btn btn-outline btn-sm">${isExp ? "Hide Q1–Q" + orderedQs.length : "Q1–Q" + orderedQs.length + " Answers"}</button>` : ""}
+                  ${lowScore ? `<button data-retake="${a.testId}" class="dash-retake-btn btn btn-rose-soft btn-sm">🔄 Retake</button>` : ""}
+                  <button data-report="${a.testId}" data-report-att="${activeIdx}" class="dash-report-btn btn btn-primary btn-sm">Final Report</button>
+                </div>
               </div>
-              <div class="row" style="gap:6px;">
-                ${orderedQs.length ? `<button type="button" data-toggle-qseq="${escHtml(a.testId)}" class="dash-qseq-btn btn btn-outline btn-sm">${isExp ? "Hide Q1–Q" + orderedQs.length : "Q1–Q" + orderedQs.length + " Answers"}</button>` : ""}
-                ${lowScore ? `<button data-retake="${a.testId}" class="dash-retake-btn btn btn-rose-soft btn-sm">🔄 Retake Quiz</button>` : ""}
-                <button data-report="${a.testId}" class="dash-report-btn btn btn-primary btn-sm">Report</button>
-              </div>
-            </div>
-            ${qSeqHtml}
-          </div>`;
+              ${attemptBtnsHtml}
+              ${qSeqHtml}
+            </div>`;
         }).join("")}
-      </div>`).join("");
-    attList.querySelectorAll(".dash-qseq-btn").forEach(b => b.addEventListener("click", () => {
-      const tid = b.dataset.toggleQseq;
-      if (_expandedAttemptReportIds.has(tid)) _expandedAttemptReportIds.delete(tid);
-      else _expandedAttemptReportIds.add(tid);
+      </div>` : "";
+
+    return `
+      <div style="border:1px solid ${isOpen ? 'var(--primary)' : 'var(--border)'};border-radius:12px;background:var(--surface-2);overflow:hidden;">
+        <button type="button" data-att-folder="${escHtml(folder.key)}" style="width:100%;text-align:left;border:none;background:${isOpen ? 'var(--blue-bg)' : 'var(--surface-2)'};padding:10px 12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink);">📁 ${escHtml(folder.folderTitle)}</div>
+            ${folder.shortDate ? `<div style="font-size:11px;color:var(--muted);font-weight:600;">Scheduled Date: ${escHtml(folder.shortDate)}${folder.subtitle ? ` · ${escHtml(folder.subtitle)}` : ""}</div>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            ${count > 0
+              ? `<span class="badge ${fPct >= 60 ? 'b-green-soft' : 'b-amber'}">Final: ${fRight}/${fTotal} (${fPct}%)</span>`
+              : `<span class="badge b-slate">No attempts</span>`}
+            <span class="badge b-indigo" style="min-width:56px;justify-content:center;">${isOpen ? '▾ Hide' : '▸ Open'}</span>
+          </div>
+        </button>
+        ${bodyHtml}
+      </div>`;
+  }).join("");
+
+  attList.querySelectorAll("[data-att-folder]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.attFolder;
+      if (_openedAttemptDayKeys.has(k)) _openedAttemptDayKeys.delete(k);
+      else _openedAttemptDayKeys.add(k);
       renderReportsDashboard();
-    }));
-    attList.querySelectorAll(".dash-report-btn").forEach(b => b.addEventListener("click", () => openReport(b.dataset.report)));
-    attList.querySelectorAll(".dash-retake-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.retake)));
-  }
+    });
+  });
+  attList.querySelectorAll("[data-att-tid]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tid = btn.dataset.attTid;
+      _selectedAttemptHistoryIdx[tid] = Number(btn.dataset.attIdx);
+      _expandedAttemptReportIds.add(tid);
+      renderReportsDashboard();
+    });
+  });
+  attList.querySelectorAll(".dash-qseq-btn").forEach(b => b.addEventListener("click", () => {
+    const tid = b.dataset.toggleQseq;
+    if (_expandedAttemptReportIds.has(tid)) _expandedAttemptReportIds.delete(tid);
+    else _expandedAttemptReportIds.add(tid);
+    renderReportsDashboard();
+  }));
+  attList.querySelectorAll(".dash-report-btn").forEach(b => b.addEventListener("click", () => {
+    // Open the final attempt report by default
+    openReport(b.dataset.report, null);
+  }));
+  attList.querySelectorAll(".dash-retake-btn").forEach(b => b.addEventListener("click", () => startTest(b.dataset.retake)));
 
   const palette = ["#1e3a8a", "#2563eb", "#059669", "#0d9488", "#d97706", "#7c3aed", "#db2777"];
   const subNames = Array.from(new Set((APP_DATA.syllabus || []).map(x => x.subject)));
   const stats = Object.fromEntries(subNames.map(s => [s, { c: 0, t: 0 }]));
   allAttempts.forEach(a => {
-    const test = getReportTestSnapshot(a.testId);
+    const test = getReportTestSnapshot(a.testId, null);
     if (!test) return;
     test.questions.forEach((q, i) => {
       if (!stats[q.subject]) stats[q.subject] = { c: 0, t: 0 };
@@ -4039,14 +4884,7 @@ function renderReportsDashboard() {
 
 function formatOrdinalAttemptLabel(indexZero, totalCount) {
   const n = indexZero + 1;
-  const mod100 = n % 100;
-  let suffix = "th";
-  if (mod100 < 11 || mod100 > 13) {
-    if (n % 10 === 1) suffix = "st";
-    else if (n % 10 === 2) suffix = "nd";
-    else if (n % 10 === 3) suffix = "rd";
-  }
-  const base = `${n}${suffix} Attempt`;
+  const base = `Attempt ${n}`;
   if (n === totalCount) {
     return totalCount > 1 ? `${base} (Final Attempt)` : `${base} (Final)`;
   }
@@ -4057,7 +4895,7 @@ function renderTryTheseReport() {
   const listEl = document.getElementById("tryTheseReportList");
   const badgeEl = document.getElementById("tryTheseScoreBadge");
   const toggleBtn = document.getElementById("toggleTryHistoryBtn");
-  if (!listEl || !badgeEl) return;
+  if (!listEl || !badgeEl || !isTargetReportClass(currentClassId)) return;
 
   const records = getOrderedTryTheseRecords();
   const totalAttempted = records.length;
@@ -4072,94 +4910,138 @@ function renderTryTheseReport() {
     toggleBtn.className = `btn btn-sm ${state.showTryHistory ? 'btn-indigo' : 'btn-outline'}`;
   }
 
-  if (totalAttempted === 0) {
-    listEl.innerHTML = `<div style="padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;color:var(--muted);text-align:center;">No "Try These" questions attempted yet. Open any topic in the Study Plan or Syllabus Browser and select an option to record your answer permanently.</div>`;
-    return;
-  }
-
+  const dayDefs = getReportDayFolderDefs(currentClassId, APP_DATA);
+  const folderMap = new Map();
+  dayDefs.forEach(def => {
+    folderMap.set(def.key, { ...def, items: [] });
+  });
+  const extraFolders = [];
+  const extraMap = new Map();
   const topicMap = getCanonicalTopicOrderMap();
-  const dayGroups = [];
-  const dayGroupMap = new Map();
+
   records.forEach(r => {
-    const meta = topicMap.get(r.topicId) || { dayNum: 999, dayLabel: "Additional Syllabus Topics", dateLabel: "" };
-    const gk = `${meta.dayNum}::${meta.dayLabel}`;
-    if (!dayGroupMap.has(gk)) {
-      const g = { dayLabel: meta.dayLabel, dateLabel: meta.dateLabel, items: [] };
-      dayGroupMap.set(gk, g);
-      dayGroups.push(g);
+    const tMeta = topicMap.get(r.topicId);
+    const infDay = tMeta ? tMeta.dayNum : (Number(r.dayNum) || inferLegacyDayFromText(r.topicId, currentClassId) || 999);
+    const key = `day_${infDay}`;
+    if (folderMap.has(key)) {
+      folderMap.get(key).items.push(r);
+    } else {
+      const ek = `extra_${infDay}`;
+      if (!extraMap.has(ek)) {
+        const ef = {
+          key: ek,
+          dayNum: infDay,
+          title: (tMeta && tMeta.dayLabel) || r.dayLabel || "Additional Syllabus Topics",
+          shortDate: formatReportShortDate((tMeta && tMeta.dateLabel) || r.dateLabel || "", infDay, currentClassId),
+          folderTitle: (tMeta && tMeta.dayLabel) || r.dayLabel || "Additional Syllabus Topics",
+          subtitle: "",
+          items: []
+        };
+        extraMap.set(ek, ef);
+        extraFolders.push(ef);
+      }
+      extraMap.get(ek).items.push(r);
     }
-    dayGroupMap.get(gk).items.push(r);
   });
 
-  listEl.innerHTML = dayGroups.map(g => {
-    const dayRight = g.items.filter(r => Number(r.finalChoice) === Number(r.correctAns)).length;
-    const cardsHtml = g.items.map(r => {
-      const fc = Number(r.finalChoice);
-      const ca = Number(r.correctAns);
-      const isRight = fc === ca;
-      const opts = Array.isArray(r.options) ? r.options : [];
-      const fcLetter = LETTERS[fc] || "?";
-      const caLetter = LETTERS[ca] || "?";
-      const fcText = opts[fc] != null ? opts[fc] : "";
-      const caText = opts[ca] != null ? opts[ca] : "";
-      const rawHist = (Array.isArray(r.selectionHistory) && r.selectionHistory.length > 0)
-        ? r.selectionHistory
-        : [{ choice: fc, isCorrect: isRight, timestamp: r.updatedAt || "" }];
+  const allFolders = [...folderMap.values(), ...extraFolders];
 
-      const attemptsHtml = `
-        <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px dashed var(--border);font-size:12px;">
-          <div style="font-weight:800;color:var(--ink-2);margin-bottom:4px;">All Attempts &amp; Results (${rawHist.length}):</div>
-          <div class="stack-xs" style="display:flex;flex-direction:column;gap:4px;">
-            ${rawHist.map((h, hi) => {
-              const ch = Number(h.choice);
-              const ok = typeof h.isCorrect === "boolean" ? h.isCorrect : (ch === ca);
-              const hl = LETTERS[ch] || "?";
-              const ht = opts[ch] != null ? opts[ch] : "";
-              const attLabel = formatOrdinalAttemptLabel(hi, rawHist.length);
-              const ts = (state.showTryHistory && h.timestamp)
-                ? new Date(h.timestamp).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
-                : "";
-              return `
-                <div class="row-between" style="gap:8px;padding:3px 6px;border-radius:6px;background:var(--surface);border:1px solid var(--border);">
-                  <span class="math-font" style="color:${ok ? 'var(--emerald)' : 'var(--rose)'};font-weight:700;">
-                    <strong>${escHtml(attLabel)}:</strong> (${hl}) ${escHtml(ht)} · ${ok ? 'Correct ✓' : 'Wrong ✗'}
-                  </span>
-                  ${ts ? `<span style="color:var(--muted);font-size:11px;white-space:nowrap;">${escHtml(ts)}</span>` : ""}
-                </div>`;
-            }).join("")}
-          </div>
-        </div>`;
+  listEl.innerHTML = allFolders.map(folder => {
+    const isOpen = _openedTryDayKeys.has(folder.key);
+    const items = folder.items;
+    const dayRight = items.filter(r => Number(r.finalChoice) === Number(r.correctAns)).length;
+    const dayPct = items.length > 0 ? Math.round((dayRight / items.length) * 100) : 0;
 
-      return `
-        <div style="padding:10px 12px;border-radius:12px;border:1px solid ${isRight ? 'var(--border)' : 'var(--rose-bd)'};background:${isRight ? 'var(--surface)' : 'var(--rose-bg)'};">
-          <div class="row-between" style="margin-bottom:4px;gap:6px;">
-            <div class="row" style="gap:6px;">
-              <span class="badge b-indigo">${escHtml(r.subject)}</span>
-              <span style="font-size:12.5px;font-weight:800;color:var(--ink);">${escHtml(r.topicTitle)} · Q${r.qNum}</span>
-            </div>
-            <div class="row" style="gap:6px;">
-              <span class="badge b-slate">${rawHist.length} ${rawHist.length === 1 ? "Attempt" : "Attempts"}</span>
-              <span class="badge ${isRight ? 'b-green-soft' : 'b-rose-soft'}">${isRight ? 'Final: Correct ✓' : 'Final: Wrong ✗'}</span>
-            </div>
-          </div>
-          ${r.qText ? `<div class="math-font" style="font-size:12.5px;color:var(--ink-2);margin-bottom:6px;">${escHtml(r.qText)}</div>` : ""}
-          <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;">
-            <span class="math-font"><strong style="color:${isRight ? 'var(--emerald)' : 'var(--rose)'};">Final Choice: (${fcLetter})</strong> ${escHtml(fcText)}</span>
-            <span class="math-font"><strong style="color:var(--emerald);">Correct Answer: (${caLetter})</strong> ${escHtml(caText)}</span>
-          </div>
-          ${attemptsHtml}
-        </div>`;
-    }).join("");
+    const bodyHtml = isOpen ? `
+      <div style="padding:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;background:var(--surface);">
+        ${items.length === 0 ? `<div style="padding:10px;border-radius:8px;background:var(--surface-2);font-size:12px;color:var(--muted);text-align:center;">No "Try These" questions attempted for ${escHtml(folder.folderTitle)} yet.</div>` : items.map(r => {
+          const fc = Number(r.finalChoice);
+          const ca = Number(r.correctAns);
+          const isRight = fc === ca;
+          const opts = Array.isArray(r.options) ? r.options : [];
+          const fcLetter = LETTERS[fc] || "?";
+          const caLetter = LETTERS[ca] || "?";
+          const fcText = opts[fc] != null ? opts[fc] : "";
+          const caText = opts[ca] != null ? opts[ca] : "";
+          const histSource = (Array.isArray(r.attempts) && r.attempts.length > 0)
+            ? r.attempts
+            : ((Array.isArray(r.selectionHistory) && r.selectionHistory.length > 0) ? r.selectionHistory : []);
+          const rawHist = histSource.length > 0
+            ? histSource
+            : [{ choice: fc, isCorrect: isRight, timestamp: r.updatedAt || "" }];
+
+          const attemptsHtml = `
+            <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px dashed var(--border);font-size:12px;">
+              <div style="font-weight:800;color:var(--ink-2);margin-bottom:4px;">All Attempts (${rawHist.length}) &amp; Results:</div>
+              <div class="stack-xs" style="display:flex;flex-direction:column;gap:4px;">
+                ${rawHist.map((h, hi) => {
+                  const ch = Number(h.choice);
+                  const ok = typeof h.isCorrect === "boolean" ? h.isCorrect : (ch === ca);
+                  const hl = LETTERS[ch] || "?";
+                  const ht = opts[ch] != null ? opts[ch] : "";
+                  const attLabel = formatOrdinalAttemptLabel(hi, rawHist.length);
+                  const ts = (state.showTryHistory && h.timestamp)
+                    ? new Date(h.timestamp).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+                    : "";
+                  return `
+                    <div class="row-between" style="gap:8px;padding:3px 6px;border-radius:6px;background:var(--surface);border:1px solid var(--border);">
+                      <span class="math-font" style="color:${ok ? 'var(--emerald)' : 'var(--rose)'};font-weight:700;">
+                        <strong>${escHtml(attLabel)}:</strong> (${hl}) ${escHtml(ht)} · ${ok ? 'Correct ✓' : 'Wrong ✗'}
+                      </span>
+                      ${ts ? `<span style="color:var(--muted);font-size:11px;white-space:nowrap;">${escHtml(ts)}</span>` : ""}
+                    </div>`;
+                }).join("")}
+              </div>
+            </div>`;
+
+          return `
+            <div style="padding:10px 12px;border-radius:12px;border:1px solid ${isRight ? 'var(--border)' : 'var(--rose-bd)'};background:${isRight ? 'var(--surface)' : 'var(--rose-bg)'};">
+              <div class="row-between" style="margin-bottom:4px;gap:6px;">
+                <div class="row" style="gap:6px;">
+                  <span class="badge b-indigo">${escHtml(r.subject)}</span>
+                  <span style="font-size:12.5px;font-weight:800;color:var(--ink);">${escHtml(r.topicTitle)} · Q${r.qNum}</span>
+                </div>
+                <div class="row" style="gap:6px;">
+                  <span class="badge b-slate">${rawHist.length} ${rawHist.length === 1 ? "Attempt" : "Attempts"}</span>
+                  <span class="badge ${isRight ? 'b-green-soft' : 'b-rose-soft'}">${isRight ? 'Final: Correct ✓' : 'Final: Wrong ✗'}</span>
+                </div>
+              </div>
+              ${r.qText ? `<div class="math-font" style="font-size:12.5px;color:var(--ink-2);margin-bottom:6px;">${escHtml(r.qText)}</div>` : ""}
+              <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;">
+                <span class="math-font"><strong style="color:${isRight ? 'var(--emerald)' : 'var(--rose)'};">Final Choice: (${fcLetter})</strong> ${escHtml(fcText)}</span>
+                <span class="math-font"><strong style="color:var(--emerald);">Correct Answer: (${caLetter})</strong> ${escHtml(caText)}</span>
+              </div>
+              ${attemptsHtml}
+            </div>`;
+        }).join("")}
+      </div>` : "";
 
     return `
-      <div class="stack-xs" style="display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);">
-        <div class="row-between">
-          <strong style="font-size:13px;color:var(--primary);">${escHtml(g.dayLabel)}${g.dateLabel ? ` · ${escHtml(g.dateLabel)}` : ""}</strong>
-          <span class="badge ${dayRight === g.items.length ? 'b-green-soft' : 'b-indigo'}">${dayRight} / ${g.items.length} Final Correct</span>
-        </div>
-        ${cardsHtml}
+      <div style="border:1px solid ${isOpen ? 'var(--primary)' : 'var(--border)'};border-radius:12px;background:var(--surface-2);overflow:hidden;">
+        <button type="button" data-try-folder="${escHtml(folder.key)}" style="width:100%;text-align:left;border:none;background:${isOpen ? 'var(--blue-bg)' : 'var(--surface-2)'};padding:10px 12px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+            <div style="font-size:13.5px;font-weight:800;color:var(--ink);">📁 ${escHtml(folder.folderTitle)}</div>
+            ${folder.shortDate ? `<div style="font-size:11px;color:var(--muted);font-weight:600;">Date: ${escHtml(folder.shortDate)}</div>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+            ${items.length > 0
+              ? `<span class="badge ${dayPct >= 60 ? 'b-green-soft' : 'b-rose-soft'}">Final: ${dayRight}/${items.length} (${dayPct}%)</span>`
+              : `<span class="badge b-slate">No attempts</span>`}
+            <span class="badge b-indigo" style="min-width:56px;justify-content:center;">${isOpen ? '▾ Hide' : '▸ Open'}</span>
+          </div>
+        </button>
+        ${bodyHtml}
       </div>`;
   }).join("");
+
+  listEl.querySelectorAll("[data-try-folder]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.tryFolder;
+      if (_openedTryDayKeys.has(k)) _openedTryDayKeys.delete(k);
+      else _openedTryDayKeys.add(k);
+      renderTryTheseReport();
+    });
+  });
 }
 
 // --- EVENT WIRING ---
@@ -4319,6 +5201,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("modalCloseXBtn").addEventListener("click", closeModal);
   document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
   document.getElementById("modalConfirmBtn").addEventListener("click", () => { if (typeof modalAction === "function") modalAction(); });
+  migrateAllStoredProfiles();
   initCloudAutoSyncScheduler();
   initDeviceSessionMonitor();
 });
@@ -5541,10 +6424,11 @@ function getRecordTimestamp(rec) {
 }
 
 function mergeProfilePayloads(loc, rem, classId) {
-  const l = (loc && typeof loc === "object") ? loc : null;
-  const r = (rem && typeof rem === "object") ? rem : null;
-  if (!l) return r ? Object.assign({}, r) : {};
-  if (!r) return Object.assign({}, l);
+  const classDataOpt = (window.__AMP_CLASS_DATA__ && window.__AMP_CLASS_DATA__[classId]) || null;
+  const l = (loc && typeof loc === "object") ? normalizeLegacyStudentPayload(loc, classId, classDataOpt).payload : null;
+  const r = (rem && typeof rem === "object") ? normalizeLegacyStudentPayload(rem, classId, classDataOpt).payload : null;
+  if (!l) return r ? normalizeLegacyStudentPayload(r, classId, classDataOpt).payload : {};
+  if (!r) return normalizeLegacyStudentPayload(l, classId, classDataOpt).payload;
 
   const lTs = getRecordTimestamp(l);
   const rTs = getRecordTimestamp(r);
@@ -5557,7 +6441,20 @@ function mergeProfilePayloads(loc, rem, classId) {
     const ra = remAtt[tid];
     const la = locAtt[tid];
     if (ra && la) {
-      mergedAttempts[tid] = (getRecordTimestamp(la) >= getRecordTimestamp(ra)) ? la : ra;
+      const primary = (getRecordTimestamp(la) >= getRecordTimestamp(ra)) ? la : ra;
+      const seenAtt = new Set();
+      const combinedAttHist = [...getTestAttemptHistoryList(ra), ...getTestAttemptHistoryList(la)]
+        .filter(h => h && typeof h === "object")
+        .sort((a, b) => (Number(a.submittedTs) || 0) - (Number(b.submittedTs) || 0))
+        .filter(h => {
+          const sig = `${Number(h.submittedTs) || 0}|${h.score}|${h.total}`;
+          if (seenAtt.has(sig)) return false;
+          seenAtt.add(sig);
+          return true;
+        })
+        .map((h, hi) => Object.assign({}, h, { attemptNum: hi + 1 }));
+      const latest = combinedAttHist.length ? combinedAttHist[combinedAttHist.length - 1] : primary;
+      mergedAttempts[tid] = Object.assign({}, primary, latest, { attemptHistory: combinedAttHist });
     } else {
       mergedAttempts[tid] = la || ra;
     }
@@ -5572,15 +6469,14 @@ function mergeProfilePayloads(loc, rem, classId) {
     if (rt && lt) {
       const rTime = getRecordTimestamp(rt);
       const lTime = getRecordTimestamp(lt);
+      const rArr = (Array.isArray(rt.attempts) && rt.attempts.length) ? rt.attempts : (Array.isArray(rt.selectionHistory) ? rt.selectionHistory : []);
+      const lArr = (Array.isArray(lt.attempts) && lt.attempts.length) ? lt.attempts : (Array.isArray(lt.selectionHistory) ? lt.selectionHistory : []);
       const newer = (lTime !== rTime)
         ? ((lTime > rTime) ? lt : rt)
-        : (((lt.selectionHistory?.length || lt.attempts || 0) >= (rt.selectionHistory?.length || rt.attempts || 0)) ? lt : rt);
+        : ((lArr.length >= rArr.length) ? lt : rt);
       const combinedHist = [];
       const seenHist = new Set();
-      [
-        ...(Array.isArray(rt.selectionHistory) ? rt.selectionHistory : []),
-        ...(Array.isArray(lt.selectionHistory) ? lt.selectionHistory : [])
-      ]
+      [...rArr, ...lArr]
         .filter(h => h && typeof h === "object" && typeof h.choice === "number")
         .sort((a, b) => (Date.parse(a.timestamp || "") || 0) - (Date.parse(b.timestamp || "") || 0))
         .forEach(h => {
@@ -5590,9 +6486,22 @@ function mergeProfilePayloads(loc, rem, classId) {
             combinedHist.push(h);
           }
         });
-      const lastHist = combinedHist.length ? combinedHist[combinedHist.length - 1] : null;
+      const corrNum = Number(newer.correctAns);
+      const totalMerged = combinedHist.length;
+      const relabeledHist = combinedHist.map((h, hi) => {
+        const ok = !Number.isNaN(corrNum) ? (Number(h.choice) === corrNum) : Boolean(h.isCorrect);
+        return Object.assign({}, h, {
+          attemptNum: hi + 1,
+          attemptLabel: formatOrdinalAttemptLabel(hi, totalMerged),
+          isCorrect: ok,
+          status: ok ? "Correct ✓" : "Wrong ✗"
+        });
+      });
+      const lastHist = relabeledHist.length ? relabeledHist[relabeledHist.length - 1] : null;
       mergedTry[k] = Object.assign({}, newer, {
-        selectionHistory: combinedHist,
+        attempts: relabeledHist,
+        selectionHistory: relabeledHist,
+        attemptCount: relabeledHist.length,
         finalChoice: lastHist ? Number(lastHist.choice) : newer.finalChoice
       });
     } else {
@@ -5653,7 +6562,7 @@ function mergeProfilePayloads(loc, rem, classId) {
     mergedNamaz = (lSlotTs >= rSlotTs) ? l.namazConfig : r.namazConfig;
   }
 
-  return Object.assign({}, preferLocal ? r : l, preferLocal ? l : r, {
+  return normalizeLegacyStudentPayload(Object.assign({}, preferLocal ? r : l, preferLocal ? l : r, {
     studentName: (preferLocal ? (l.studentName || r.studentName) : (r.studentName || l.studentName)) || "",
     slotsChecked: mergeBooleanTrueMaps(r.slotsChecked, l.slotsChecked),
     topicsDone: mergeBooleanTrueMaps(r.topicsDone, l.topicsDone),
@@ -5667,7 +6576,7 @@ function mergeProfilePayloads(loc, rem, classId) {
     namazConfig: mergedNamaz,
     strategyDismissed: Boolean(l.strategyDismissed || r.strategyDismissed),
     updatedAt: Math.max(lTs, rTs, Date.now())
-  });
+  }), classId, classDataOpt).payload;
 }
 
 function extractCloudMetaFromReports(reports, uid) {
@@ -5764,7 +6673,8 @@ function applyCloudRecordsToLocal(children, reports, uid = null) {
       try {
         const existingRaw = localStorage.getItem(key);
         const loc = existingRaw ? JSON.parse(existingRaw) : null;
-        merged = mergeProfilePayloads(loc, r.progress_data, r.class_id);
+        const classDataOpt = (window.__AMP_CLASS_DATA__ && window.__AMP_CLASS_DATA__[r.class_id]) || null;
+        merged = normalizeLegacyStudentPayload(mergeProfilePayloads(loc, r.progress_data, r.class_id), r.class_id, classDataOpt).payload;
         localStorage.setItem(key, JSON.stringify(merged));
       } catch (e) {}
       if (merged && (r.class_id === "class10" || r.class_id === "ug") && isSavedSlotConfig(merged.namazConfig)) {
@@ -5772,6 +6682,7 @@ function applyCloudRecordsToLocal(children, reports, uid = null) {
       }
     });
   }
+  migrateAllStoredProfiles();
 }
 
 function refreshActiveAppUi() {
