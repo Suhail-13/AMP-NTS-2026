@@ -3,6 +3,9 @@ name: Build AMP NTS 2026 Windows Desktop EXE
 on:
   push:
     branches: [ main, master ]
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/build-desktop-exe.yml'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +35,7 @@ jobs:
       - name: Verify Portable Windows EXE Output
         shell: pwsh
         run: |
+          if (-not (Test-Path "desktop/node_modules/electron/dist/ffmpeg.dll")) { throw "Missing Electron ffmpeg.dll runtime dependency" }
           $exe = "desktop/dist/AMP-NTS-2026-Desktop.exe"
           if (-not (Test-Path $exe)) { throw "Missing $exe" }
           Get-Item $exe | Select-Object Name, Length
@@ -46,14 +50,14 @@ jobs:
       - name: Extract Windows Release Version Tag
         shell: bash
         run: |
-          VERSION_NAME=$(grep -E 'versionName[[:space:]]+"' app/build.gradle | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
-          VERSION_CODE=$(grep -E 'versionCode[[:space:]]+[0-9]+' app/build.gradle | head -n1 | sed -E 's/.*versionCode[[:space:]]+([0-9]+).*/\1/')
+          VERSION_NAME=$(node -p "const v=String(require('./desktop/package.json').version||'7.0.0');const p=v.split('.');(p.length===3&&p[2]==='0')?(p[0]+'.'+p[1]):v")
+          VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||10)")
           if [ -n "$VERSION_NAME" ] && [ -n "$VERSION_CODE" ]; then
             TAG="v${VERSION_NAME}-b${VERSION_CODE}-win"
             TITLE="AMP NTS 2026 Desktop v${VERSION_NAME} (Build ${VERSION_CODE})"
           else
-            TAG="v6.2-b9-win"
-            TITLE="AMP NTS 2026 Desktop v6.2 (Build 9)"
+            TAG="v7.0-b10-win"
+            TITLE="AMP NTS 2026 Desktop v7.0 (Build 10)"
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
           echo "RELEASE_TITLE=$TITLE" >> "$GITHUB_ENV"
