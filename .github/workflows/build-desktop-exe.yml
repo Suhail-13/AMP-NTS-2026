@@ -51,14 +51,14 @@ jobs:
       - name: Extract Windows Release Version Tag
         shell: bash
         run: |
-          VERSION_NAME=$(node -p "const v=String(require('./desktop/package.json').version||'8.0.0');const p=v.split('.');(p.length===3&&p[2]==='0')?(p[0]+'.'+p[1]):v")
-          VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||11)")
+          VERSION_NAME=$(node -p "const v=String(require('./desktop/package.json').version||'8.1.0');const p=v.split('.');(p.length===3&&p[2]==='0')?(p[0]+'.'+p[1]):v")
+          VERSION_CODE=$(node -p "const p=require('./desktop/package.json');String(p.codeVersion||p.buildVersion||12)")
           if [ -n "$VERSION_NAME" ] && [ -n "$VERSION_CODE" ]; then
             TAG="v${VERSION_NAME}-b${VERSION_CODE}-win"
             TITLE="AMP NTS 2026 Desktop v${VERSION_NAME} (Build ${VERSION_CODE})"
           else
-            TAG="v8.0-b11-win"
-            TITLE="AMP NTS 2026 Desktop v8.0 (Build 11)"
+            TAG="v8.1-b12-win"
+            TITLE="AMP NTS 2026 Desktop v8.1 (Build 12)"
           fi
           echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
           echo "RELEASE_TITLE=$TITLE" >> "$GITHUB_ENV"
