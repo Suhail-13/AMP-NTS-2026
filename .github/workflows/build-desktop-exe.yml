@@ -36,6 +36,7 @@ jobs:
       - name: Verify Portable Windows EXE Output
         shell: pwsh
         run: |
+          if (-not (Test-Path "desktop/assets/data/class8_hindi_data.js") -or ((Get-Item "desktop/assets/data/class8_hindi_data.js").Length -le 0)) { throw "Missing bundled desktop/assets/data/class8_hindi_data.js" }
           if (-not (Test-Path "desktop/node_modules/electron/dist/ffmpeg.dll")) { throw "Missing Electron ffmpeg.dll runtime dependency" }
           $exe = "desktop/dist/AMP-NTS-2026-Desktop.exe"
           if (-not (Test-Path $exe)) { throw "Missing $exe" }

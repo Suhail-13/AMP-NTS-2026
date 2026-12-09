@@ -45,6 +45,16 @@ jobs:
             printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > app/release-key.jks
           fi
 
+      - name: Verify Offline Class Data Assets
+        run: |
+          for f in class8_data.js class8_hindi_data.js class10_data.js ug_data.js; do
+            if [ ! -s "app/src/main/assets/data/$f" ]; then
+              echo "Missing or empty asset: app/src/main/assets/data/$f"
+              exit 1
+            fi
+          done
+          ls -lh app/src/main/assets/data/
+
       - name: Build Offline Debug APK
         run: ./gradlew assembleDebug --stacktrace
 
